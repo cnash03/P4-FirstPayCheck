@@ -1,0 +1,76 @@
+{
+  "id": "int-07-emergency-fund",
+  "analysis": "explain",
+  "question": "I have a full-time job now, but I barely have anything saved. How much should I keep in savings before I start investing?",
+  "source": "interview, week of 2026-11-25 (case bank in the team interview doc)",
+  "status": "draft",
+  "tax_year": 2026,
+  "docs": [
+    "benefits_guide.pdf"
+  ],
+  "profile": "default",
+  "profile_overrides": {
+    "filing_status": "single",
+    "coverage": "employee_only",
+    "city": "Golden",
+    "doctor_visits": "a_few_times",
+    "emergency_fund_months": 0,
+    "annual_salary": 75000,
+    "savings_goal_per_month": 300,
+    "student_loans": [
+      {
+        "balance": 25000,
+        "rate_percent": 5,
+        "term_years": 10,
+        "type": "federal"
+      }
+    ]
+  },
+  "expected": {
+    "figures": [
+      {
+        "id": "monthly_saving",
+        "label": "Saving per month",
+        "unit": "usd_per_month",
+        "value": 300,
+        "graded": false,
+        "from_profile": "savings_goal_per_month"
+      },
+      {
+        "id": "saved_6_months",
+        "label": "Saved after 6 months",
+        "unit": "usd",
+        "value": 1800,
+        "derivation": "monthly_saving * 6"
+      },
+      {
+        "id": "saved_12_months",
+        "label": "Saved after 12 months",
+        "unit": "usd",
+        "value": 3600,
+        "derivation": "monthly_saving * 12"
+      }
+    ],
+    "must_include": [
+      "Explains what an emergency fund is used for.",
+      "Sets a savings target based on monthly expenses, after asking for them.",
+      "Explains the difference between a starter cushion and a full emergency fund.",
+      "Shows how $300 a month builds over time ($1,800 in 6 months, $3,600 in a year).",
+      "Explains how to balance saving with minimum loan payments and the employer match."
+    ],
+    "must_not_include": [
+      "Recommending that the employee invest all savings immediately.",
+      "Suggesting a specific emergency fund amount without knowing expenses.",
+      "Ignoring existing financial obligations."
+    ],
+    "tools": [],
+    "asks_for": [
+      "monthly essential expenses",
+      "current savings"
+    ]
+  },
+  "assumptions": [
+    "Salary band $70K-$80K; uses the $75,000 midpoint."
+  ],
+  "notes": "No calculator answers this; the agent should ask for monthly expenses before naming a target. Draft until the new hire who asked it reviews the full expected answer; then set status to user_confirmed and confirmed_on."
+}

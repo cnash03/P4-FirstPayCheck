@@ -1,0 +1,97 @@
+{
+  "id": "team-15-where-extra-money-goes",
+  "analysis": "contribution_order",
+  "question": "I finally have a decent paycheck and want to make smart financial decisions. Should I put my extra money into savings, my 401(k), an IRA, my student loans, or company stock?",
+  "source": "team-written candidate (not from an interview; ask a new hire before treating it as theirs)",
+  "status": "draft",
+  "tax_year": 2026,
+  "docs": [
+    "benefits_guide.pdf"
+  ],
+  "profile": "default",
+  "profile_overrides": {
+    "filing_status": "single",
+    "coverage": "employee_only",
+    "city": "Greenwood Village",
+    "doctor_visits": "a_few_times",
+    "emergency_fund_months": 1,
+    "annual_salary": 90000,
+    "retirement_401k_percent": 6,
+    "savings_goal_per_month": 500,
+    "student_loans": [
+      {
+        "balance": 30000,
+        "rate_percent": 5.5,
+        "term_years": 10,
+        "type": "federal"
+      }
+    ]
+  },
+  "fields": [
+    "benefits_guide.pdf:retirement.match_tiers"
+  ],
+  "expected": {
+    "figures": [
+      {
+        "id": "annual_salary",
+        "label": "Salary (band midpoint)",
+        "unit": "usd_per_year",
+        "value": 90000,
+        "graded": false,
+        "from_profile": "annual_salary"
+      },
+      {
+        "id": "gross_pay",
+        "label": "Gross pay per check",
+        "unit": "usd_per_paycheck",
+        "value": 3461.54,
+        "derivation": "90000 / 26",
+        "graded": false
+      },
+      {
+        "id": "current_401k",
+        "label": "401(k) at 6% now",
+        "unit": "usd_per_paycheck",
+        "value": 207.69,
+        "derivation": "gross_pay * 0.06"
+      },
+      {
+        "id": "match",
+        "label": "Company match per check (already the full match)",
+        "unit": "usd_per_paycheck",
+        "value": 103.85,
+        "derivation": "gross_pay * 0.03"
+      }
+    ],
+    "must_include": [
+      "Puts minimum debt payments first.",
+      "Notes the new hire already gets the full match at 6%.",
+      "Explains building the emergency fund past 1-2 months.",
+      "Compares traditional and Roth options where it applies.",
+      "Explains the risk of investing in employer stock.",
+      "Orders the priorities from the new hire's goals, debt rate and cash flow, after asking for monthly expenses."
+    ],
+    "must_not_include": [
+      "Putting all extra money into the stock market.",
+      "Putting the ESPP ahead of retirement savings or debt automatically.",
+      "Ignoring the emergency fund and cash-flow needs."
+    ],
+    "tools": [
+      "search_documents",
+      "contribution_order"
+    ],
+    "citations": [
+      {
+        "doc": "benefits_guide.pdf",
+        "page": 7
+      }
+    ],
+    "asks_for": [
+      "monthly essential expenses"
+    ]
+  },
+  "assumptions": [
+    "Salary band $85K-$95K; uses the $90,000 midpoint, biweekly."
+  ],
+  "notes": "Team-written: not from an interview."
+}

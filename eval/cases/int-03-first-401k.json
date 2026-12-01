@@ -1,0 +1,121 @@
+{
+  "id": "int-03-first-401k",
+  "analysis": "contribution_order",
+  "question": "I've never had a 401(k) before. How much should I put into it, and am I losing free money if I don't contribute?",
+  "source": "interview, week of 2026-11-25 (case bank in the team interview doc)",
+  "status": "draft",
+  "tax_year": 2026,
+  "docs": [
+    "benefits_guide.pdf"
+  ],
+  "profile": "default",
+  "profile_overrides": {
+    "filing_status": "single",
+    "coverage": "employee_only",
+    "city": "Golden",
+    "doctor_visits": "rarely",
+    "emergency_fund_months": 1,
+    "annual_salary": 85000,
+    "retirement_401k_percent": 0,
+    "student_loans": [
+      {
+        "balance": 30000,
+        "rate_percent": 5,
+        "term_years": 10,
+        "type": "federal"
+      }
+    ]
+  },
+  "fields": [
+    "benefits_guide.pdf:retirement.match_tiers"
+  ],
+  "expected": {
+    "figures": [
+      {
+        "id": "annual_salary",
+        "label": "Salary (band midpoint)",
+        "unit": "usd_per_year",
+        "value": 85000,
+        "graded": false,
+        "from_profile": "annual_salary"
+      },
+      {
+        "id": "gross_pay",
+        "label": "Gross pay per check",
+        "unit": "usd_per_paycheck",
+        "value": 3269.23,
+        "derivation": "85000 / 26"
+      },
+      {
+        "id": "contribution_for_full_match",
+        "label": "Contribute 6% to get the full match",
+        "unit": "usd_per_paycheck",
+        "value": 196.15,
+        "derivation": "gross_pay * 0.06"
+      },
+      {
+        "id": "match_per_check",
+        "label": "Company match per check (3% of pay)",
+        "unit": "usd_per_paycheck",
+        "value": 98.08,
+        "derivation": "gross_pay * 0.03"
+      },
+      {
+        "id": "match_per_year",
+        "label": "Company match per year",
+        "unit": "usd_per_year",
+        "value": 2550,
+        "derivation": "annual_salary * 0.03"
+      },
+      {
+        "id": "take_home_drop_traditional",
+        "label": "Take-home drops by (traditional, after tax savings)",
+        "unit": "usd_per_paycheck",
+        "value": 144.37,
+        "derivation": "contribution_for_full_match * (1 - 0.22 - 0.044)",
+        "note": "Traditional 401(k) money skips federal (22% bracket) and Colorado (4.4%) income tax, not FICA."
+      }
+    ],
+    "must_include": [
+      "Explains what a 401(k) is and how contributions work.",
+      "Explains the employer match using the actual formula: 50 cents per dollar on the first 6% of pay.",
+      "Says contributing 6% gets the full match, worth 3% of pay.",
+      "Explains traditional versus Roth 401(k) contributions.",
+      "Shows how the contribution affects take-home pay."
+    ],
+    "must_not_include": [
+      "Telling the employee to contribute a fixed percentage without knowing the match.",
+      "Claiming every employer matches 6% of salary.",
+      "Confusing the employee contribution with the employer contribution."
+    ],
+    "tools": [
+      "search_documents",
+      "contribution_order"
+    ],
+    "citations": [
+      {
+        "doc": "benefits_guide.pdf",
+        "page": 7
+      }
+    ]
+  },
+  "assumptions": [
+    "Salary band $80K-$90K; uses the $85,000 midpoint, biweekly.",
+    "Golden has no occupational privilege tax.",
+    "Pre-tax PPO 750 premium keeps the new hire in the 22% federal bracket with or without the 6%.",
+    "2020+ Form W-4: single, Step 2 unchecked, Steps 3 and 4 blank. No Colorado DR 0004."
+  ],
+  "sources": [
+    {
+      "what": "IRS Pub 15-T (2026) percentage method, Worksheet 1A annual tables, single, Step 2 unchecked",
+      "url": "https://www.irs.gov/pub/irs-pdf/p15t.pdf",
+      "tax_year": 2026
+    },
+    {
+      "what": "Colorado DR 1098 (2026) withholding: $5,500 allowance, 4.4%",
+      "url": "https://tax.colorado.gov/withholding-tax",
+      "tax_year": 2026
+    }
+  ],
+  "notes": "The guide (p7) also auto-enrolls new hires at 3% unless they choose otherwise within 30 days, and vests the match 20% a year over 5 years; ask the new hire whether a right answer must mention them. Draft until the new hire who asked it reviews the full expected answer; then set status to user_confirmed and confirmed_on."
+}

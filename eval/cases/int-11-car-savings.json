@@ -1,0 +1,71 @@
+{
+  "id": "int-11-car-savings",
+  "analysis": "explain",
+  "question": "I want to save $5,000 for a car, but I don't know how much I should set aside from each paycheck to reach that goal.",
+  "source": "interview, week of 2026-11-25 (case bank in the team interview doc)",
+  "status": "draft",
+  "tax_year": 2026,
+  "docs": [
+    "benefits_guide.pdf"
+  ],
+  "profile": "default",
+  "profile_overrides": {
+    "filing_status": "single",
+    "coverage": "employee_only",
+    "city": "Golden",
+    "doctor_visits": "rarely",
+    "emergency_fund_months": 3,
+    "annual_salary": 80000,
+    "pay_frequency": "semimonthly",
+    "student_loans": [
+      {
+        "balance": 10000,
+        "rate_percent": 4,
+        "term_years": 10,
+        "type": "federal"
+      }
+    ]
+  },
+  "expected": {
+    "figures": [
+      {
+        "id": "goal",
+        "label": "Car savings goal",
+        "unit": "usd",
+        "value": 5000,
+        "graded": false
+      },
+      {
+        "id": "per_check_12_months",
+        "label": "Per check to reach it in 12 months (24 checks)",
+        "unit": "usd_per_paycheck",
+        "value": 208.33,
+        "derivation": "goal / 24",
+        "graded": false,
+        "note": "An example only: the new hire gave no deadline, so the agent should ask for one."
+      }
+    ],
+    "must_include": [
+      "Asks for the deadline before giving a per-paycheck amount.",
+      "Calculates the amount needed per paycheck from the deadline.",
+      "Explains how the pay frequency (twice a month, 24 checks) affects the number of deposits.",
+      "Shows the impact of different savings amounts.",
+      "Distinguishes short-term savings from retirement investing.",
+      "Explains that the target should fit within the employee's budget."
+    ],
+    "must_not_include": [
+      "Giving a monthly amount without accounting for the deadline.",
+      "Assuming the employee gets paid every two weeks.",
+      "Recommending risky investments for a short-term purchase."
+    ],
+    "tools": [],
+    "asks_for": [
+      "deadline for the car purchase",
+      "current savings toward it"
+    ]
+  },
+  "assumptions": [
+    "Salary band $75K-$85K; uses the $80,000 midpoint. Paid twice a month (24 checks)."
+  ],
+  "notes": "Once the new hire gives a deadline, add it to the profile and grade the per-check amount. Draft until the new hire who asked it reviews the full expected answer; then set status to user_confirmed and confirmed_on."
+}

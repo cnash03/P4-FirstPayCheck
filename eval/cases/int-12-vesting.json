@@ -1,0 +1,113 @@
+{
+  "id": "int-12-vesting",
+  "analysis": "explain",
+  "question": "My company says their 401(k) match takes three years to fully vest. What does that actually mean if I leave before then?",
+  "source": "interview, week of 2026-11-25 (case bank in the team interview doc)",
+  "status": "draft",
+  "tax_year": 2026,
+  "docs": [
+    "benefits_guide.pdf"
+  ],
+  "profile": "default",
+  "profile_overrides": {
+    "filing_status": "single",
+    "coverage": "employee_only",
+    "city": "Denver",
+    "doctor_visits": "rarely",
+    "emergency_fund_months": 3,
+    "annual_salary": 85000,
+    "retirement_401k_percent": 6,
+    "student_loans": [
+      {
+        "balance": 20000,
+        "rate_percent": 5,
+        "term_years": 10,
+        "type": "federal"
+      }
+    ]
+  },
+  "fields": [
+    "benefits_guide.pdf:retirement.match_tiers"
+  ],
+  "expected": {
+    "figures": [
+      {
+        "id": "annual_salary",
+        "label": "Salary (band midpoint)",
+        "unit": "usd_per_year",
+        "value": 85000,
+        "graded": false,
+        "from_profile": "annual_salary"
+      },
+      {
+        "id": "match_per_year",
+        "label": "Company match per year at 6%",
+        "unit": "usd_per_year",
+        "value": 2550,
+        "derivation": "85000 * 0.03"
+      },
+      {
+        "id": "vest_rate",
+        "label": "Vests per year of service",
+        "unit": "percent",
+        "value": 20
+      },
+      {
+        "id": "years_to_vest",
+        "label": "Years to full vesting (per the guide)",
+        "unit": "count",
+        "value": 5
+      },
+      {
+        "id": "match_after_2_years",
+        "label": "Match deposited after 2 years",
+        "unit": "usd",
+        "value": 5100,
+        "derivation": "match_per_year * 2",
+        "graded": false
+      },
+      {
+        "id": "kept_after_2_years",
+        "label": "Kept if leaving after 2 years (40% vested)",
+        "unit": "usd",
+        "value": 2040,
+        "derivation": "match_after_2_years * 0.4",
+        "graded": false
+      },
+      {
+        "id": "lost_after_2_years",
+        "label": "Forfeited if leaving after 2 years",
+        "unit": "usd",
+        "value": 3060,
+        "derivation": "match_after_2_years - kept_after_2_years",
+        "graded": false
+      }
+    ],
+    "must_include": [
+      "Explains the difference between the employee's contributions and the employer's.",
+      "Explains vesting in plain language.",
+      "Says the employee's own contributions are always theirs.",
+      "Explains that unvested employer money is forfeited when leaving.",
+      "Uses the actual vesting schedule from the guide: 20% per year, fully vested after 5 years, not 3."
+    ],
+    "must_not_include": [
+      "Saying the employee loses all their retirement savings if they leave.",
+      "Assuming employer contributions vest immediately.",
+      "Ignoring the specific plan rules."
+    ],
+    "tools": [
+      "search_documents"
+    ],
+    "citations": [
+      {
+        "doc": "benefits_guide.pdf",
+        "page": 7
+      }
+    ]
+  },
+  "assumptions": [
+    "Salary band $80K-$90K; uses the $85,000 midpoint.",
+    "The new hire's 'three years' is what they were told; the sample guide (p7) says 20% a year over 5 years, so the right answer corrects it from the document, like ex3's '6% match'."
+  ],
+  "notes": "Leaving-after-2-years figures are an example for the reviewer, not graded. Draft until the new hire who asked it reviews the full expected answer; then set status to user_confirmed and confirmed_on."
+}

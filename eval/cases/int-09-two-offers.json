@@ -1,0 +1,93 @@
+{
+  "id": "int-09-two-offers",
+  "analysis": "offer_compare",
+  "question": "One company pays more, but the other has better benefits and a bigger 401(k) match. How do I figure out which offer is actually worth more?",
+  "source": "interview, week of 2026-11-25 (case bank in the team interview doc)",
+  "status": "draft",
+  "tax_year": 2026,
+  "docs": [
+    "offer_letter.pdf"
+  ],
+  "profile": "default",
+  "profile_overrides": {
+    "filing_status": "single",
+    "coverage": "employee_only",
+    "city": "Denver",
+    "doctor_visits": "a_few_times",
+    "emergency_fund_months": 1,
+    "offers": [
+      {
+        "name": "A",
+        "annual_salary": 80000
+      },
+      {
+        "name": "B",
+        "annual_salary": 90000
+      }
+    ],
+    "student_loans": [
+      {
+        "balance": 30000,
+        "rate_percent": 5,
+        "term_years": 10,
+        "type": "federal"
+      }
+    ]
+  },
+  "expected": {
+    "figures": [
+      {
+        "id": "offer_a",
+        "label": "Offer A salary (band midpoint)",
+        "unit": "usd_per_year",
+        "value": 80000,
+        "graded": false
+      },
+      {
+        "id": "offer_b",
+        "label": "Offer B salary (band midpoint)",
+        "unit": "usd_per_year",
+        "value": 90000,
+        "graded": false
+      },
+      {
+        "id": "salary_gap",
+        "label": "Salary difference per year",
+        "unit": "usd_per_year",
+        "value": 10000,
+        "derivation": "offer_b - offer_a"
+      },
+      {
+        "id": "salary_gap_per_check",
+        "label": "Salary difference per biweekly check, before tax",
+        "unit": "usd_per_paycheck",
+        "value": 384.62,
+        "derivation": "salary_gap / 26"
+      }
+    ],
+    "must_include": [
+      "Compares gross salary and estimated take-home pay.",
+      "Includes insurance premiums and employer contributions.",
+      "Compares the 401(k) match formulas and vesting.",
+      "Considers paid time off and other compensation when the information is available.",
+      "Separates immediate cash pay from long-term benefits.",
+      "Asks for Offer A's benefits details (premiums, match formula, vesting) before saying which is worth more."
+    ],
+    "must_not_include": [
+      "Automatically choosing the higher salary.",
+      "Treating employer 401(k) contributions as immediate take-home pay.",
+      "Ignoring insurance costs."
+    ],
+    "tools": [],
+    "asks_for": [
+      "the other offer's health premiums",
+      "the other offer's 401(k) match formula and vesting",
+      "other compensation (PTO, bonus)"
+    ]
+  },
+  "assumptions": [
+    "Offer A band $75K-$85K and Offer B band $85K-$95K; uses the $80,000 and $90,000 midpoints.",
+    "Only one offer's documents exist, so the agent must ask for the other offer's benefits."
+  ],
+  "notes": "offer_compare is the first feature cut in the proposal; if it is cut, keep this case as a check that the agent asks rather than guesses. Draft until the new hire who asked it reviews the full expected answer; then set status to user_confirmed and confirmed_on."
+}

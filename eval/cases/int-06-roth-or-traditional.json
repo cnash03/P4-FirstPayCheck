@@ -1,0 +1,188 @@
+{
+  "id": "int-06-roth-or-traditional",
+  "analysis": "paycheck",
+  "question": "I just started working and don't know if I should choose Roth or traditional for my 401(k). Which one makes more sense when I'm young?",
+  "source": "interview, week of 2026-11-25 (case bank in the team interview doc)",
+  "status": "draft",
+  "tax_year": 2026,
+  "docs": [
+    "benefits_guide.pdf"
+  ],
+  "profile": "default",
+  "profile_overrides": {
+    "filing_status": "single",
+    "coverage": "employee_only",
+    "city": "Lakewood",
+    "doctor_visits": "rarely",
+    "emergency_fund_months": 3,
+    "annual_salary": 70000,
+    "pay_frequency": "semimonthly",
+    "retirement_401k_percent": 5,
+    "student_loans": [
+      {
+        "balance": 10000,
+        "rate_percent": 4,
+        "term_years": 10,
+        "type": "federal"
+      }
+    ]
+  },
+  "fields": [
+    "benefits_guide.pdf:health.premium:PPO 750:employee_only",
+    "benefits_guide.pdf:retirement.match_tiers"
+  ],
+  "expected": {
+    "figures": [
+      {
+        "id": "annual_salary",
+        "label": "Salary (band midpoint)",
+        "unit": "usd_per_year",
+        "value": 70000,
+        "graded": false,
+        "from_profile": "annual_salary"
+      },
+      {
+        "id": "biweekly_premium",
+        "label": "PPO 750 premium per biweekly check",
+        "unit": "usd_per_paycheck",
+        "value": 62,
+        "graded": false,
+        "from_field": "benefits_guide.pdf:health.premium:PPO 750:employee_only"
+      },
+      {
+        "id": "gross_pay",
+        "label": "Gross pay per check (24 a year)",
+        "unit": "usd_per_paycheck",
+        "value": 2916.67,
+        "derivation": "annual_salary / 24"
+      },
+      {
+        "id": "premium",
+        "label": "Medical premium per semimonthly check",
+        "unit": "usd_per_paycheck",
+        "value": 67.17,
+        "derivation": "biweekly_premium * 26 / 24",
+        "graded": false
+      },
+      {
+        "id": "contribution",
+        "label": "5% 401(k) per check",
+        "unit": "usd_per_paycheck",
+        "value": 145.83,
+        "derivation": "gross_pay * 0.05"
+      },
+      {
+        "id": "wages_roth",
+        "label": "Taxable wages per check with Roth",
+        "unit": "usd_per_paycheck",
+        "value": 2849.5,
+        "derivation": "gross_pay - premium",
+        "graded": false
+      },
+      {
+        "id": "wages_trad",
+        "label": "Taxable wages per check with traditional",
+        "unit": "usd_per_paycheck",
+        "value": 2703.67,
+        "derivation": "wages_roth - contribution",
+        "graded": false
+      },
+      {
+        "id": "fed_roth",
+        "label": "Federal withholding with Roth",
+        "unit": "usd_per_paycheck",
+        "value": 258.97,
+        "derivation": "(5800 + 0.22 * (wages_roth * 24 - 8600 - 57900)) / 24",
+        "graded": false
+      },
+      {
+        "id": "fed_trad",
+        "label": "Federal withholding with traditional",
+        "unit": "usd_per_paycheck",
+        "value": 233.61,
+        "derivation": "(1240 + 0.12 * (wages_trad * 24 - 8600 - 19900)) / 24",
+        "graded": false,
+        "note": "Traditional drops annual adjusted wages below $57,900, into the 12% bracket."
+      },
+      {
+        "id": "co_roth",
+        "label": "Colorado withholding with Roth",
+        "unit": "usd_per_paycheck",
+        "value": 115.29,
+        "derivation": "(wages_roth * 24 - 5500) * 0.044 / 24",
+        "graded": false
+      },
+      {
+        "id": "co_trad",
+        "label": "Colorado withholding with traditional",
+        "unit": "usd_per_paycheck",
+        "value": 108.88,
+        "derivation": "(wages_trad * 24 - 5500) * 0.044 / 24",
+        "graded": false
+      },
+      {
+        "id": "take_home_drop_roth",
+        "label": "Take-home drops by (Roth)",
+        "unit": "usd_per_paycheck",
+        "value": 145.83,
+        "derivation": "contribution"
+      },
+      {
+        "id": "take_home_drop_trad",
+        "label": "Take-home drops by (traditional)",
+        "unit": "usd_per_paycheck",
+        "value": 114.06,
+        "derivation": "contribution - (fed_roth - fed_trad) - (co_roth - co_trad)"
+      },
+      {
+        "id": "trad_tax_saved_per_year",
+        "label": "Income tax saved now with traditional",
+        "unit": "usd_per_year",
+        "value": 762.48,
+        "derivation": "(take_home_drop_roth - take_home_drop_trad) * 24"
+      }
+    ],
+    "must_include": [
+      "Traditional contributions get an upfront tax break, and withdrawals are taxed later.",
+      "Roth contributions use after-tax money, and qualified withdrawals are tax-free.",
+      "Explains how current and expected future tax rates affect the decision.",
+      "Shows how each option affects current take-home pay.",
+      "Does not assume that being young automatically makes Roth the right choice."
+    ],
+    "must_not_include": [
+      "Saying Roth is always better for young employees.",
+      "Claiming traditional contributions are tax-free.",
+      "Ignoring the employee's current tax situation."
+    ],
+    "tools": [
+      "search_documents",
+      "paycheck"
+    ],
+    "citations": [
+      {
+        "doc": "benefits_guide.pdf",
+        "page": 7
+      }
+    ]
+  },
+  "assumptions": [
+    "Salary band $65K-$75K; uses the $70,000 midpoint. Paid twice a month (24 checks).",
+    "Health plan not given in the interview: uses PPO 750 employee-only ($62.00 per biweekly check, the default profile). Confirm with the new hire. On 24 checks that is $1,612 a year spread as $67.17 a check.",
+    "Lakewood has no occupational privilege tax.",
+    "Medical premium is pre-tax (Section 125); FICA is the same under Roth and traditional.",
+    "2020+ Form W-4: single, Step 2 unchecked, Steps 3 and 4 blank. No Colorado DR 0004."
+  ],
+  "sources": [
+    {
+      "what": "IRS Pub 15-T (2026) percentage method, Worksheet 1A annual tables, single, Step 2 unchecked",
+      "url": "https://www.irs.gov/pub/irs-pdf/p15t.pdf",
+      "tax_year": 2026
+    },
+    {
+      "what": "Colorado DR 1098 (2026) withholding: $5,500 allowance, 4.4%",
+      "url": "https://tax.colorado.gov/withholding-tax",
+      "tax_year": 2026
+    }
+  ],
+  "notes": "At 5% the new hire is below the 6% needed for the full match (guide p7); ask whether a right answer must say so. Draft until the new hire who asked it reviews the full expected answer; then set status to user_confirmed and confirmed_on."
+}

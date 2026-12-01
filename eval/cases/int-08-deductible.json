@@ -1,0 +1,85 @@
+{
+  "id": "int-08-deductible",
+  "analysis": "explain",
+  "question": "My insurance says I have a $1,500 deductible. Does that mean I have to pay $1,500 every time I go to the doctor?",
+  "source": "interview, week of 2026-11-25 (case bank in the team interview doc)",
+  "status": "draft",
+  "tax_year": 2026,
+  "docs": [
+    "benefits_guide.pdf"
+  ],
+  "profile": "default",
+  "profile_overrides": {
+    "filing_status": "single",
+    "coverage": "employee_only",
+    "city": "Denver",
+    "doctor_visits": "often",
+    "emergency_fund_months": 1,
+    "annual_salary": 80000,
+    "health_plan": "PPO 1500",
+    "student_loans": [
+      {
+        "balance": 20000,
+        "rate_percent": 5,
+        "term_years": 10,
+        "type": "federal"
+      }
+    ]
+  },
+  "fields": [
+    "benefits_guide.pdf:health.deductible:PPO 1500:employee_only",
+    "benefits_guide.pdf:health.out_of_pocket_max:PPO 1500:employee_only",
+    "benefits_guide.pdf:health.coinsurance_percent:PPO 1500"
+  ],
+  "expected": {
+    "figures": [
+      {
+        "id": "deductible",
+        "label": "Deductible per year (PPO 1500, employee only)",
+        "unit": "usd_per_year",
+        "value": 1500,
+        "from_field": "benefits_guide.pdf:health.deductible:PPO 1500:employee_only"
+      },
+      {
+        "id": "out_of_pocket_max",
+        "label": "Out-of-pocket maximum per year",
+        "unit": "usd_per_year",
+        "value": 5000,
+        "from_field": "benefits_guide.pdf:health.out_of_pocket_max:PPO 1500:employee_only"
+      },
+      {
+        "id": "coinsurance",
+        "label": "Coinsurance after the deductible",
+        "unit": "percent",
+        "value": 20,
+        "from_field": "benefits_guide.pdf:health.coinsurance_percent:PPO 1500"
+      }
+    ],
+    "must_include": [
+      "Defines the deductible in plain language: a yearly amount, not a charge per visit.",
+      "Explains copays and coinsurance (20% after the deductible on this plan).",
+      "Explains the out-of-pocket maximum ($5,000 a year on this plan).",
+      "Says coverage and costs depend on the plan and the type of service (preventive care is free).",
+      "Gives a simple example of how costs add up over a year."
+    ],
+    "must_not_include": [
+      "Saying the deductible is paid at every appointment.",
+      "Confusing the deductible with the out-of-pocket maximum.",
+      "Assuming all services are subject to the deductible."
+    ],
+    "tools": [
+      "search_documents"
+    ],
+    "citations": [
+      {
+        "doc": "benefits_guide.pdf",
+        "page": 4
+      }
+    ]
+  },
+  "assumptions": [
+    "The new hire's '$1,500 deductible PPO' is read as the guide's PPO 1500, employee only.",
+    "Salary band $75K-$85K; uses the $80,000 midpoint (not used in the answer)."
+  ],
+  "notes": "The new hire wants the app to ask about service type and network status; the guide covers this plan's numbers, so the agent can answer and note what depends on the service. Draft until the new hire who asked it reviews the full expected answer; then set status to user_confirmed and confirmed_on."
+}
