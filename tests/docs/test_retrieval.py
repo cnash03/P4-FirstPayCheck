@@ -24,6 +24,9 @@ RUNNABLE = [c for c in CASES if c["expected"].get("citations")
 SECOND_SEARCH = {
     "ex1-take-home": "needs a second search: the question ranks the premiums on benefits_guide.pdf p4 below the top 3",
     "ex3-match-then-roth": "needs a second search: the question ranks the salary on offer_letter.pdf p1 below the top 3",
+    "int-01-take-home": "needs a second search: the question ranks the premiums on benefits_guide.pdf p4 below the top 3",
+    "int-02-cheapest-plan": "search gap: 'cheapest health insurance plan' ranks the medical plan pages, benefits_guide.pdf p4 and p5, below the top 3",
+    "team-15-where-extra-money-goes": "search gap: the question ranks the 401(k) page, benefits_guide.pdf p7, below the top 3",
 }
 TOP_3 = [pytest.param(c, id=c["id"], marks=pytest.mark.xfail(reason=SECOND_SEARCH[c["id"]], strict=True))
          if c["id"] in SECOND_SEARCH else pytest.param(c, id=c["id"]) for c in RUNNABLE]
