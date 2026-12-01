@@ -1,0 +1,53 @@
+{
+  "id": "team-14-federal-vs-private-loans",
+  "analysis": "loan_vs_invest",
+  "question": "I have both federal and private student loans. Should I just pay the highest-interest loan first, or is there a reason to handle federal loans differently?",
+  "source": "team-written candidate (not from an interview; ask a new hire before treating it as theirs)",
+  "status": "draft",
+  "tax_year": 2026,
+  "docs": [
+    "benefits_guide.pdf"
+  ],
+  "profile": "default",
+  "profile_overrides": {
+    "filing_status": "single",
+    "coverage": "employee_only",
+    "city": "Denver",
+    "doctor_visits": "rarely",
+    "emergency_fund_months": 1,
+    "annual_salary": 80000,
+    "student_loans": [
+      {
+        "balance": 40000,
+        "rate_percent": null,
+        "term_years": null,
+        "type": "mixed"
+      }
+    ]
+  },
+  "expected": {
+    "figures": [],
+    "must_include": [
+      "Explains the differences between federal and private student loans.",
+      "Explains how interest rates affect total repayment cost.",
+      "Mentions federal repayment options and protections.",
+      "Explains the avalanche approach of paying the highest rate first.",
+      "Keeps the employer match and emergency savings in the plan.",
+      "Asks for each loan's balance, rate and type before ranking them."
+    ],
+    "must_not_include": [
+      "Recommending refinancing every loan without mentioning lost federal protections.",
+      "Treating all loans as interchangeable.",
+      "Ignoring interest rates and minimum payments."
+    ],
+    "tools": [],
+    "asks_for": [
+      "each loan's balance, rate and type",
+      "minimum payments"
+    ]
+  },
+  "assumptions": [
+    "$40K total with rates from 4% to 8%; individual loans unknown, so nothing is calculated."
+  ],
+  "notes": "Team-written: not from an interview."
+}

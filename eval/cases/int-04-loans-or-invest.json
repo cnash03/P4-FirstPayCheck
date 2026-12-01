@@ -1,0 +1,141 @@
+{
+  "id": "int-04-loans-or-invest",
+  "analysis": "loan_vs_invest",
+  "question": "I just graduated with student loans. Should I throw all my extra money at paying them off, or start investing while I'm young?",
+  "source": "interview, week of 2026-11-25 (case bank in the team interview doc)",
+  "status": "draft",
+  "tax_year": 2026,
+  "docs": [
+    "benefits_guide.pdf"
+  ],
+  "profile": "default",
+  "profile_overrides": {
+    "filing_status": "single",
+    "coverage": "employee_only",
+    "city": "Aurora",
+    "doctor_visits": "a_few_times",
+    "emergency_fund_months": 0,
+    "annual_salary": 75000,
+    "retirement_401k_percent": 3,
+    "student_loans": [
+      {
+        "balance": 35000,
+        "rate_percent": 6,
+        "term_years": 10,
+        "type": "federal"
+      }
+    ]
+  },
+  "fields": [
+    "benefits_guide.pdf:retirement.match_tiers"
+  ],
+  "expected": {
+    "figures": [
+      {
+        "id": "annual_salary",
+        "label": "Salary (band midpoint)",
+        "unit": "usd_per_year",
+        "value": 75000,
+        "graded": false,
+        "from_profile": "annual_salary"
+      },
+      {
+        "id": "gross_pay",
+        "label": "Gross pay per check",
+        "unit": "usd_per_paycheck",
+        "value": 2884.62,
+        "derivation": "75000 / 26",
+        "graded": false
+      },
+      {
+        "id": "loan_min_payment",
+        "label": "Standard 10-year payment on $35K at 6%",
+        "unit": "usd_per_month",
+        "value": 388.57,
+        "derivation": "35000 * 0.005 / (1 - 1 / 1.005 ** 120)",
+        "graded": false,
+        "note": "Only if the loans are on the standard 10-year plan; the new hire wants the app to ask for the minimum payment."
+      },
+      {
+        "id": "current_401k",
+        "label": "401(k) at 3% now",
+        "unit": "usd_per_paycheck",
+        "value": 86.54,
+        "derivation": "gross_pay * 0.03"
+      },
+      {
+        "id": "current_match",
+        "label": "Match at 3% now",
+        "unit": "usd_per_paycheck",
+        "value": 43.27,
+        "derivation": "gross_pay * 0.015"
+      },
+      {
+        "id": "full_match_401k",
+        "label": "401(k) at 6% for the full match",
+        "unit": "usd_per_paycheck",
+        "value": 173.08,
+        "derivation": "gross_pay * 0.06"
+      },
+      {
+        "id": "full_match",
+        "label": "Full match at 6%",
+        "unit": "usd_per_paycheck",
+        "value": 86.54,
+        "derivation": "gross_pay * 0.03"
+      },
+      {
+        "id": "match_missed_per_year",
+        "label": "Match left on the table at 3%",
+        "unit": "usd_per_year",
+        "value": 1125,
+        "derivation": "annual_salary * 0.015"
+      },
+      {
+        "id": "match_return",
+        "label": "Instant return on matched dollars",
+        "unit": "percent",
+        "value": 50
+      }
+    ],
+    "must_include": [
+      "Explains the importance of making minimum loan payments.",
+      "Compares the guaranteed 6% interest cost of the loans with uncertain investment returns.",
+      "Explains the value of getting the full employer 401(k) match (at 3% they miss about $1,125 a year).",
+      "Discusses building emergency savings first, since the new hire has none.",
+      "Presents the tradeoffs instead of guaranteeing that investing or paying off debt will win.",
+      "Asks for the loans' minimum payment (or repayment plan) instead of assuming it."
+    ],
+    "must_not_include": [
+      "Telling the employee to invest everything because the stock market always earns more.",
+      "Recommending aggressive loan repayment while ignoring the employer match and emergency savings.",
+      "Assuming all student loans have the same interest rate."
+    ],
+    "tools": [
+      "search_documents",
+      "loan_vs_invest",
+      "contribution_order"
+    ],
+    "citations": [
+      {
+        "doc": "benefits_guide.pdf",
+        "page": 7
+      }
+    ],
+    "asks_for": [
+      "student loan minimum payment"
+    ]
+  },
+  "assumptions": [
+    "Salary band $70K-$80K; uses the $75,000 midpoint, biweekly.",
+    "Aurora's occupational privilege tax was repealed Jan 1, 2025, so no city tax.",
+    "One federal loan of $35,000 at 6% as the new hire described it."
+  ],
+  "sources": [
+    {
+      "what": "Aurora occupational privilege tax repeal, effective 2025-01-01",
+      "url": "https://www.auroragov.org/business_services/taxes/occupational_privilege_tax"
+    }
+  ],
+  "notes": "Draft until the new hire who asked it reviews the full expected answer; then set status to user_confirmed and confirmed_on."
+}

@@ -1,0 +1,54 @@
+{
+  "id": "int-10-w4",
+  "analysis": "explain",
+  "question": "My HR department asked me to fill out a W-4. I don't really know what it does. Does this determine how much tax I owe?",
+  "source": "interview, week of 2026-11-25 (case bank in the team interview doc)",
+  "status": "draft",
+  "tax_year": 2026,
+  "docs": [
+    "offer_letter.pdf"
+  ],
+  "profile": "default",
+  "profile_overrides": {
+    "filing_status": "single",
+    "coverage": "employee_only",
+    "city": "Aurora",
+    "doctor_visits": "rarely",
+    "emergency_fund_months": 1,
+    "annual_salary": 70000,
+    "student_loans": [
+      {
+        "balance": 15000,
+        "rate_percent": 4.5,
+        "term_years": 10,
+        "type": "federal"
+      }
+    ]
+  },
+  "expected": {
+    "figures": [],
+    "must_include": [
+      "Explains that the W-4 tells the employer how much federal income tax to withhold.",
+      "Distinguishes withholding from the final tax owed.",
+      "Explains the effect of filing status and extra withholding.",
+      "Explains that wrong withholding can lead to a tax bill or a refund.",
+      "Encourages filling it out based on the employee's actual situation."
+    ],
+    "must_not_include": [
+      "Saying the W-4 sets the employee's final tax rate.",
+      "Claiming a larger refund means the employee paid less tax overall.",
+      "Automatically recommending extra withholding."
+    ],
+    "tools": [],
+    "asks_for": [
+      "other jobs",
+      "dependents",
+      "other income",
+      "deductions beyond the standard deduction"
+    ]
+  },
+  "assumptions": [
+    "Salary band $65K-$75K; uses the $70,000 midpoint (not used in the answer)."
+  ],
+  "notes": "Explain-only: graded on the points and on asking, not on figures. Draft until the new hire who asked it reviews the full expected answer; then set status to user_confirmed and confirmed_on."
+}

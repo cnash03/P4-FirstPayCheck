@@ -1,0 +1,133 @@
+{
+  "id": "team-13-raise-401k",
+  "analysis": "paycheck",
+  "question": "I started contributing 3% to my 401(k), but I want to save more. How much will increasing it to 8% actually reduce my paycheck?",
+  "source": "team-written candidate (not from an interview; ask a new hire before treating it as theirs)",
+  "status": "draft",
+  "tax_year": 2026,
+  "docs": [
+    "benefits_guide.pdf"
+  ],
+  "profile": "default",
+  "profile_overrides": {
+    "filing_status": "single",
+    "coverage": "employee_only",
+    "city": "Lakewood",
+    "doctor_visits": "a_few_times",
+    "emergency_fund_months": 1,
+    "annual_salary": 90000,
+    "retirement_401k_percent": 3,
+    "student_loans": [
+      {
+        "balance": 25000,
+        "rate_percent": 5,
+        "term_years": 10,
+        "type": "federal"
+      }
+    ]
+  },
+  "fields": [
+    "benefits_guide.pdf:retirement.match_tiers"
+  ],
+  "expected": {
+    "figures": [
+      {
+        "id": "annual_salary",
+        "label": "Salary (band midpoint)",
+        "unit": "usd_per_year",
+        "value": 90000,
+        "graded": false,
+        "from_profile": "annual_salary"
+      },
+      {
+        "id": "gross_pay",
+        "label": "Gross pay per check",
+        "unit": "usd_per_paycheck",
+        "value": 3461.54,
+        "derivation": "90000 / 26",
+        "graded": false
+      },
+      {
+        "id": "at_3",
+        "label": "401(k) per check at 3%",
+        "unit": "usd_per_paycheck",
+        "value": 103.85,
+        "derivation": "gross_pay * 0.03"
+      },
+      {
+        "id": "at_8",
+        "label": "401(k) per check at 8%",
+        "unit": "usd_per_paycheck",
+        "value": 276.92,
+        "derivation": "gross_pay * 0.08"
+      },
+      {
+        "id": "extra",
+        "label": "Extra saved per check",
+        "unit": "usd_per_paycheck",
+        "value": 173.07,
+        "derivation": "at_8 - at_3"
+      },
+      {
+        "id": "take_home_drop",
+        "label": "Take-home drops by (traditional)",
+        "unit": "usd_per_paycheck",
+        "value": 127.38,
+        "derivation": "extra * (1 - 0.22 - 0.044)"
+      },
+      {
+        "id": "match_at_3",
+        "label": "Match per check at 3%",
+        "unit": "usd_per_paycheck",
+        "value": 51.92,
+        "derivation": "gross_pay * 0.015"
+      },
+      {
+        "id": "match_at_8",
+        "label": "Match per check at 8% (full match)",
+        "unit": "usd_per_paycheck",
+        "value": 103.85,
+        "derivation": "gross_pay * 0.03"
+      }
+    ],
+    "must_include": [
+      "Shows the contribution per paycheck at 3% and at 8%.",
+      "Explains that a traditional contribution lowers take-home by less than the contribution because of tax savings.",
+      "Contrasts traditional with Roth for take-home pay.",
+      "Notes that going to 8% also doubles the employer match (full match at 6%)."
+    ],
+    "must_not_include": [
+      "Saying an additional 5% reduces take-home pay by exactly 5%.",
+      "Ignoring tax treatment.",
+      "Forgetting the employer match."
+    ],
+    "tools": [
+      "search_documents",
+      "paycheck"
+    ],
+    "citations": [
+      {
+        "doc": "benefits_guide.pdf",
+        "page": 7
+      }
+    ]
+  },
+  "assumptions": [
+    "Salary band $85K-$95K; uses the $90,000 midpoint, biweekly, traditional 401(k).",
+    "Stays in the 22% federal bracket at 3% and 8% (with the PPO 750 premium). Lakewood has no city tax.",
+    "2020+ Form W-4: single, Step 2 unchecked, Steps 3 and 4 blank. No Colorado DR 0004."
+  ],
+  "sources": [
+    {
+      "what": "IRS Pub 15-T (2026) percentage method, Worksheet 1A annual tables, single, Step 2 unchecked",
+      "url": "https://www.irs.gov/pub/irs-pdf/p15t.pdf",
+      "tax_year": 2026
+    },
+    {
+      "what": "Colorado DR 1098 (2026) withholding: $5,500 allowance, 4.4%",
+      "url": "https://tax.colorado.gov/withholding-tax",
+      "tax_year": 2026
+    }
+  ],
+  "notes": "Team-written: not from an interview."
+}
