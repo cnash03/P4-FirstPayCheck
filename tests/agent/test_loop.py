@@ -162,3 +162,11 @@ def test_unexpected_tool_failure_goes_back_as_an_error(profile, store_db, monkey
     events, client = run([use(("search_documents", {"query": "pay"})), say("Sorry.")], profile, store_db)
     result = client.requests[1]["messages"][-1]["content"][0]
     assert result["is_error"] is True and events[-1]["type"] == "done"
+
+
+def test_prompt_allows_labelled_general_knowledge_without_unsourced_numbers():
+    """Questions beyond the documents (a state's retirement programs) get answered from general
+    knowledge, said to be general, with no figure that lacks a tool or a named source."""
+    from agent.prompt import SYSTEM
+    assert "general information" in SYSTEM and "not from your documents" in SYSTEM
+    assert "official source" in SYSTEM
