@@ -25,7 +25,7 @@ import json
 
 from cite import cite
 
-from engine import benefits_cost, bonuses, contribution_order, espp, paycheck, paycheck_split, rsu, timeline
+from engine import benefits_cost, bonuses, contribution_order, espp, loan_vs_invest, paycheck, paycheck_split, rsu, timeline
 from engine.benefits_cost import hsa_election
 from engine.contribution_order import employer_match_per_year, full_match_contribution
 from engine.income import yearly_pay
@@ -382,6 +382,16 @@ def contribution_section(fields, profile, health_plan, total_pay=None):
                # With a bonus, the year's pay is more than the salary; the Roth IRA limit depends on it.
                modified_agi=total_pay,
                employer_nonmatch_annual=need.doc("retirement.employer_nonmatch", optional=True, default=0))
+
+
+def loan_vs_invest_section(fields, profile):
+    """Pay student loans faster or invest (Example 5). The agent asks for it; the dashboard's
+    split view already shows the minimum payments, so build_plan does not include it."""
+    need = Need(fields, profile)
+    _, frequency = need.pay()
+    return run("loan_vs_invest", need, loan_vs_invest, student_loans=need.quiz("student_loans"),
+               pay_frequency=frequency, match_tiers=need.doc("retirement.match_tiers"),
+               emergency_fund_months=need.quiz("emergency_fund_months"))
 
 
 def split_section(fields, profile, pay, order):
