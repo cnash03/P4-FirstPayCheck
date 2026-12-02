@@ -108,6 +108,23 @@ Config: `pay_periods`, `espp.section_423_annual_limit`, `planning.*`.
 Output `hard_case_triggers` lists `holding_period`, `holding_period_not_stated` and
 `no_emergency_fund` when they apply; any trigger means the answer must not say "always buy".
 
+## `loan_vs_invest`: pay student loans faster, or invest? (Example 5)
+
+| Input | Unit | Source | Notes |
+|---|---|---|---|
+| `student_loans` | [{balance: usd, rate_percent: percent, term_years: count, type}] | Quiz `student_loans` | `[]` means no loans. |
+| `pay_frequency` | enum | Doc `offer.pay_frequency` | Turns each monthly minimum into a per-check one. |
+| `match_tiers` | list | Doc `retirement.match_tiers` | The first tier's `match_percent` is the match's instant return. |
+| `emergency_fund_months` | months, or null | Quiz | Null: no emergency-fund check is made. |
+
+Config: `pay_periods`, `planning.assumed_stock_return_percent` (illustration, not guaranteed),
+`planning.emergency_fund_target_months`, `federal.student_loan_interest_deduction_max`.
+
+Output: each loan's minimum a month and a check, the totals, `match_return_percent`, each loan's
+rate against the assumed return, `emergency_fund_ok`, the `order` money goes in, and a
+`deduction_note`. The dollar amounts of the savings steps come from `contribution_order`, so a
+loan question uses both calculators.
+
 ## `paycheck_split`: net pay into debt, savings, investing and bills (the app's split view)
 
 | Input | Unit | Source | Notes |
