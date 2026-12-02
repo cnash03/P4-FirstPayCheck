@@ -24,10 +24,11 @@ def test_example_5_minimums_match_return_and_order(config):
     assert "2,500" in r["deduction_note"]
 
 
-def test_no_emergency_fund_comes_first(config):
+def test_no_emergency_fund_comes_right_after_the_match(config):
+    """Same order as contribution_order: minimums and the full match first, then the fund."""
     r = loan_vs_invest([LOAN], "biweekly", HALF_OF_SIX, emergency_fund_months=0, config=config)
     assert r["emergency_fund_ok"] is False
-    assert r["order"][0] == "emergency_fund"
+    assert r["order"] == ["loan_minimums", "401k_to_match", "emergency_fund", "roth_ira", "extra_loan_or_401k"]
 
 
 def test_unknown_emergency_fund_is_not_assumed(config):

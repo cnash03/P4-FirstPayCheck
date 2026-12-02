@@ -5,7 +5,7 @@ answer rests on:
   - each loan's minimum payment, a month and a check (always paid; a bill, not savings)
   - the 401(k) match's instant return, which beats any loan rate
   - each loan's rate next to an assumed long-run stock return (config; not guaranteed)
-  - the emergency fund check (config target), which comes before extra loan payments or investing
+  - the emergency fund check (config target): after the match, before extra loan payments or investing
   - the order the money goes in, and a note on the student loan interest deduction (config cap)
 
 The dollar amounts of the savings steps (401(k) to the match, Roth IRA, what is left over) come
@@ -49,13 +49,14 @@ def loan_vs_invest(student_loans, pay_frequency, match_tiers, *, emergency_fund_
     match_return = tiers[0]["match_percent"] if tiers and tiers[0]["match_percent"] else None
     fund_ok = None if emergency_fund_months is None else emergency_fund_months >= target
 
+    # The same order as contribution_order: minimums (a bill) and the full match, then the fund.
     order = []
-    if fund_ok is False:
-        order.append("emergency_fund")
     if loans:
         order.append("loan_minimums")
     if match_return is not None:
         order.append("401k_to_match")
+    if fund_ok is False:
+        order.append("emergency_fund")
     if any(loan["vs_assumed_return"] == "loan_rate_higher" for loan in loans):
         order += ["extra_loan_payments", "roth_ira"]
     else:

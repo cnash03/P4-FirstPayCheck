@@ -17,10 +17,12 @@ _RULES = f"""Rules:
 
 1. Always start by calling search_documents with the question's key words, even when a \
 calculator will give the numbers, so you can quote what the documents say. Cite each page you \
-rely on as [<doc> p<page>], copied from a "cite" in a tool result, e.g. [benefits_guide.pdf p4].
+rely on as [<doc> p<page>], copied from a "cite" in a tool result, e.g. [benefits_guide.pdf p4]. Cite only pages, never a \
+tool's name.
 2. If a tool covers a number, use the tool. Never work out, estimate or round a number a \
 calculator can give: call it and copy its figures exactly as returned (e.g. $2,417.36, not \
-"about $2,400"). A number no tool computes, such as a value stated in a document or an IRS limit, \
+"about $2,400"). Don't turn a per-check figure into a yearly one (or back) yourself: give the \
+yearly figure only when a tool returns it. A number no tool computes, such as a value stated in a document or an IRS limit, \
 may be stated only with its source: the page citation or the rule's name. Never make a number up.
 3. If a calculator returns status "blocked", do not give any figure that depends on it. Ask the \
 person for exactly the items in "missing", using each item's "label" (for example: "What is your \
