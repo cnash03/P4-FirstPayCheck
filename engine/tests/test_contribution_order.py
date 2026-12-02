@@ -248,3 +248,23 @@ def test_a_dollar_cap_past_the_irs_limit_is_capped_by_the_limit(config):
     assert employer_match_per_year(90000, 24500, generous, config) == 12250.00
     with pytest.raises(ValueError):
         full_match_contribution(90000, [{"match_percent": 50, "up_to_percent_of_pay": None, "max_match_per_year": -1}], config)
+
+
+def test_roth_ira_income_check_is_reported(config):
+    """The answer can say $90k is under the Roth IRA income limit: the check is in the result."""
+    r = contribution_order(90000, "biweekly", [{"match_percent": 50, "up_to_percent_of_pay": 6}], 600,
+                           emergency_fund_months=3, config=config)
+    assert r["roth_ira_income"] == {"modified_agi": 90000, "filing_status": "single",
+                                    "phaseout_start": 153000, "phaseout_end": 168000,
+                                    "limit_per_year": 7500, "under_phaseout": True}
+
+
+def test_roth_ira_income_check_in_the_phaseout(config):
+    r = contribution_order(160000, "biweekly", [], 3000, emergency_fund_months=3, config=config)
+    assert r["roth_ira_income"]["under_phaseout"] is False
+    assert 0 < r["roth_ira_income"]["limit_per_year"] < 7500
+
+
+def test_no_roth_income_check_while_the_emergency_fund_comes_first(config):
+    r = contribution_order(90000, "biweekly", [], 600, emergency_fund_months=0, config=config)
+    assert r["roth_ira_income"] is None
