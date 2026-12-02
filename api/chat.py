@@ -247,7 +247,14 @@ def stub_agent(question, profile, db_path):
     yield from answer(write())
 
 
-AGENTS = {"stub": stub_agent}
+def claude_agent(question, profile, db_path):
+    """The real agent (agent/loop.py): Haiku 5.5 calling the calculators. Imported here, not at
+    the top, because agent/ imports this module."""
+    from agent.loop import chat_agent
+    yield from chat_agent(question, profile, db_path)
+
+
+AGENTS = {"stub": stub_agent, "claude": claude_agent}
 
 
 def events(question, profile, db_path):
