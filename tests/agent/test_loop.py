@@ -184,3 +184,11 @@ def test_history_is_made_to_alternate(profile, store_db):
     msgs = client.requests[0]["messages"]
     assert [m["role"] for m in msgs] == ["user"]
     assert msgs[0]["content"].startswith("a\n\nb\n\n") and "My question: c" in msgs[0]["content"]
+
+
+def test_prompt_allows_labelled_general_knowledge_without_unsourced_numbers():
+    """Questions beyond the documents (a state's retirement programs) get answered from general
+    knowledge, said to be general, with no figure that lacks a tool or a named source."""
+    from agent.prompt import SYSTEM
+    assert "general information" in SYSTEM and "not from your documents" in SYSTEM
+    assert "official source" in SYSTEM
