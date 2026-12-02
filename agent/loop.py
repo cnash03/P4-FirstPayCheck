@@ -33,6 +33,8 @@ FAKE_CLIENT_ENV = "FIRSTPAYCHECK_FAKE_CLIENT"
 # What the model is told about the person: the quiz answers and the dashboard's choices.
 PROFILE_KEYS = (*QUIZ_KEYS, "health_plan", "retirement_401k_percent", "retirement_401k_per_year",
                 "retirement_401k_type", "espp_percent", "hsa_per_year", "savings_goal_per_check", "age")
+# Typed in on the Documents screen's Pay card; used ahead of the documents when set.
+TYPED_KEYS = ("annual_salary", "pay_frequency", "start_date", "bonus_percent", "bonus_paid", "extra_pay_per_check")
 
 
 def make_client():
@@ -43,7 +45,12 @@ def make_client():
 
 def _about(profile, question):
     facts = {key: profile.get(key) for key in PROFILE_KEYS}
-    return f"My quiz answers and choices:\n{json.dumps(facts)}\n\nMy question: {question}"
+    text = f"My quiz answers and choices:\n{json.dumps(facts)}"
+    typed = {key: profile[key] for key in TYPED_KEYS if profile.get(key) is not None}
+    if typed:
+        text += ("\n\nPay details typed in by me on the Documents screen (the calculators use these "
+                 f"ahead of my documents):\n{json.dumps(typed)}")
+    return f"{text}\n\nMy question: {question}"
 
 
 def _pages(db_path):

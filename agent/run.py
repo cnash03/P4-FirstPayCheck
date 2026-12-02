@@ -26,6 +26,7 @@ if str(ROOT) not in sys.path:   # run as a script: python agent/run.py
     sys.path.insert(0, str(ROOT))
 
 from agent.loop import run_agent  # noqa: E402
+from agent.prompt import DISCLAIMER  # noqa: E402
 from agent.store import build_store  # noqa: E402
 from api.profile import Profile, merged  # noqa: E402
 from pydantic import ValidationError  # noqa: E402
@@ -94,7 +95,7 @@ def main(argv=None):
     log = args.log or default_log_path()
     log.parent.mkdir(parents=True, exist_ok=True)
     log.write_text(json.dumps({k: last[k] for k in LOG_KEYS}, indent=2) + "\n")
-    print(last["answer"])
+    print(f"{last['answer']}\n\n{DISCLAIMER}")
     return 0
 
 

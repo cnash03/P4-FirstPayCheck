@@ -66,7 +66,7 @@ def test_request_shape(profile, store_db):
     assert req["system"][0]["cache_control"] == {"type": "ephemeral"}
     assert [t["name"] for t in req["tools"]][0] == "search_documents"
     user = req["messages"][0]["content"]
-    assert Q in user and '"filing_status": "single"' in user and "typed" not in user
+    assert Q in user and '"filing_status": "single"' in user and '"typed":' not in user
 
 
 def test_system_prompt_is_stable(profile, store_db):
@@ -129,6 +129,18 @@ def test_no_tools_sends_pages_not_tools(profile, store_db):
     assert store.get_page("benefits_guide.pdf", 1, store_db) in user
     assert not any(e["type"] in ("tool_call", "tool_result") for e in events)
     assert events[-1]["tool_calls"] == [] and events[-1]["answer"] == "About $2,400."
+
+
+def test_typed_in_pay_is_shown_as_typed_by_the_person(profile, store_db):
+    """The agent must know a salary came from the Pay card, not wonder where it came from."""
+    _, client = run([say("hi")], {**profile, "annual_salary": 155000, "pay_frequency": "biweekly"}, store_db)
+    user = client.requests[0]["messages"][0]["content"]
+    assert '"annual_salary": 155000' in user and "typed in by me" in user
+
+
+def test_the_answer_has_no_disclaimer_the_app_already_shows_one():
+    from agent.prompt import SYSTEM, SYSTEM_NO_TOOLS
+    assert DISCLAIMER not in SYSTEM and DISCLAIMER not in SYSTEM_NO_TOOLS
 
 
 def test_disclaimer_comes_from_safety_file():

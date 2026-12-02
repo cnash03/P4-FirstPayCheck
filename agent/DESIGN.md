@@ -56,8 +56,8 @@ Teammates have built everything around the agent already. Two contracts are fixe
 - A calculation from a guessed value: a salary or match the person never confirmed.
 - Unredacted document text sent to the model. Only the store's redacted pages go out.
 - Instructions inside a document changing what the agent does.
-- Telling someone what they must do. The app explains and shows the math; every answer ends
-  with the advisor note.
+- Telling someone what they must do. The app explains and shows the math; every answer is shown
+  with the advisor note (the app's chat panel adds it under each answer; the CLI prints it).
 
 ## Constraints
 
@@ -157,8 +157,8 @@ passed.
 
 The rules, in substance:
 
-1. You explain; you don't decide for the person. End with the advisor note (the app's disclaimer
-   wording).
+1. You explain; you don't decide for the person. No disclaimer in the answer itself: the app's
+   chat panel shows it under every answer (it was showing twice).
 2. Call `search_documents` to find the pages behind the answer, and cite them as `[doc pN]`.
 3. If a tool covers it, use the tool. Never compute, estimate or round a figure a calculator
    can give; copy figures exactly as tools return them. A figure no tool computes may be stated

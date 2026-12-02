@@ -83,6 +83,8 @@ def test_default_log_location(turns, tmp_path, monkeypatch):
     assert len(logs) == 1
     assert set(json.loads(logs[0].read_text())) >= {"answer", "tool_calls", "blocked_calls", "citations", "usage", "model"}
     assert "hi" in proc.stdout
+    assert "licensed advisor" in proc.stdout          # the CLI prints the disclaimer the app shows
+    assert "licensed advisor" not in json.loads(logs[0].read_text())["answer"]
 
 
 def test_api_error_exits_nonzero_without_log(turns, tmp_path):
