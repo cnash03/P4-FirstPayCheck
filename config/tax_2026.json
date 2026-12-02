@@ -11,6 +11,18 @@
 
   "federal": {
     "withholding": {
+      "supplemental_rate": {
+        "value": 0.22,
+        "note": "Flat rate for supplemental wages (a bonus) paid separately from regular wages, up to supplemental_rate_limit a year. No other percentage is allowed for this method.",
+        "source": "https://www.irs.gov/publications/p15 (2026) section 7, Supplemental Wages",
+        "tax_year": 2026
+      },
+      "supplemental_rate_limit": {
+        "value": 1000000,
+        "note": "Supplemental wages above this in a calendar year are withheld at 37% instead; the engine does not model that.",
+        "source": "https://www.irs.gov/publications/p15 (2026) section 7, Supplemental Wages",
+        "tax_year": 2026
+      },
       "line_1g": {
         "value": { "married_filing_jointly": 12900, "single": 8600, "married_filing_separately": 8600, "head_of_household": 8600 },
         "note": "Worksheet 1A line 1g when the Form W-4 Step 2 box is NOT checked; 0 when it is.",

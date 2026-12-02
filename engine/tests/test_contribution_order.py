@@ -120,3 +120,131 @@ def test_high_earner_hits_401k_limit_and_roth_phaseout(config):
     assert (s["401k_to_match"], s["roth_ira"], s["extra_401k"]) == (692.31, 0, 250.00)
     assert result["left_over_per_check"] == 2057.69
     assert any("backdoor" in w for w in result["warnings"])
+
+
+# ---- A match with no percent cap: "50% of what you put in, up to the IRS limit" ----
+
+UP_TO_THE_LIMIT = [{"match_percent": 50, "up_to_percent_of_pay": None}]
+
+
+def test_full_match_contribution_for_both_kinds_of_match(config):
+    from engine.contribution_order import full_match_contribution
+    # Percent of pay: 6% of 90,000.
+    assert full_match_contribution(90000, HALF_OF_SIX, config) == {
+        "per_year": 5400.00, "percent_of_pay": 6, "at_irs_limit": False, "in_dollars": False}
+    # No percent cap: the whole 24,500 deferral limit, which is 27.22% of 90,000.
+    full = full_match_contribution(90000, UP_TO_THE_LIMIT, config)
+    assert (full["per_year"], full["at_irs_limit"], round(full["percent_of_pay"], 2)) == (24500.00, True, 27.22)
+    # A percent cap that would pass the limit is cut off there too: 10% of 400,000 is 40,000.
+    assert full_match_contribution(400000, [{"match_percent": 100, "up_to_percent_of_pay": 10}], config)["per_year"] == 24500.00
+    assert full_match_contribution(90000, [], config) == {
+        "per_year": 0.0, "percent_of_pay": 0, "at_irs_limit": False, "in_dollars": False}
+
+
+def test_employer_match_per_year(config):
+    from engine.contribution_order import employer_match_per_year
+    assert employer_match_per_year(90000, 5400, HALF_OF_SIX) == 2700.00       # 50% of 5,400
+    assert employer_match_per_year(90000, 9000, HALF_OF_SIX) == 2700.00       # nothing past 6% of pay
+    assert employer_match_per_year(90000, 2700, HALF_OF_SIX) == 1350.00
+    assert employer_match_per_year(90000, 24500, UP_TO_THE_LIMIT) == 12250.00  # 50% of every dollar
+    assert employer_match_per_year(90000, 10000, UP_TO_THE_LIMIT) == 5000.00
+    assert employer_match_per_year(90000, 5400, []) == 0.00
+
+
+def test_match_up_to_the_irs_limit_takes_the_whole_401k_first(config):
+    """Goal 1,500 a check. The full match needs 24,500 / 26 = 942.31; the match is half of it."""
+    r = contribution_order(90000, "biweekly", UP_TO_THE_LIMIT, 1500, emergency_fund_months=3, config=config)
+    s = steps(r)
+    assert s["401k_to_match"] == 942.31
+    assert r["steps"][0]["label"] == "401(k) to the IRS limit for the full match"
+    assert (r["match_per_check"], r["match_per_year"]) == (471.15, 12250.00)   # not 50% of the whole salary
+    assert (r["full_match_contribution_per_year"], r["full_match_at_irs_limit"]) == (24500.00, True)
+    assert r["full_match_contribution_percent"] == 27.22
+    assert s["roth_ira"] == 288.46 and s["extra_401k"] == 0     # the limit is already used
+    assert r["left_over_per_check"] == 269.23                   # 1,500 - 942.31 - 288.46
+
+
+def test_a_small_goal_gets_half_matched_under_that_plan(config):
+    r = contribution_order(90000, "biweekly", UP_TO_THE_LIMIT, 600, emergency_fund_months=3, config=config)
+    assert steps(r)["401k_to_match"] == 600.00 and r["match_per_check"] == 300.00
+    assert any("needed for the full match" in w for w in r["warnings"])
+
+
+
+def test_a_steps_yearly_figure_is_the_real_one_not_26_rounded_checks(config):
+    """24,500 / 26 rounds to 942.31 a check, but the year is 24,500.00, not 24,500.06."""
+    by_id = lambda r: {s["id"]: (s["per_check"], s["per_year"]) for s in r["steps"]}
+    limit = by_id(contribution_order(90000, "biweekly", UP_TO_THE_LIMIT, 1500, emergency_fund_months=3, config=config))
+    assert limit["401k_to_match"] == (942.31, 24500.00) and limit["roth_ira"] == (288.46, 7500.00)
+    six = by_id(contribution_order(90000, "biweekly", HALF_OF_SIX, 600, emergency_fund_months=3, config=config))
+    assert six["401k_to_match"] == (207.69, 5400.00)
+
+
+# ---- A match capped at a share of the IRS limit: "100% of what you put in, up to 50% of the IRS limit" ----
+
+HALF_THE_LIMIT = [{"match_percent": 100, "up_to_percent_of_pay": None, "up_to_percent_of_irs_limit": 50}]
+
+
+def test_match_up_to_a_share_of_the_irs_limit(config):
+    from engine.contribution_order import employer_match_per_year, full_match_contribution
+    # 50% of the 24,500 limit = 12,250 of contributions are matched: 13.61% of pay at 90,000 a year.
+    full = full_match_contribution(90000, HALF_THE_LIMIT, config)
+    assert (full["per_year"], full["at_irs_limit"], full["in_dollars"], round(full["percent_of_pay"], 2)) == (
+        12250.00, False, True, 13.61)
+    assert employer_match_per_year(90000, 6000, HALF_THE_LIMIT, config) == 6000.00      # dollar for dollar
+    assert employer_match_per_year(90000, 12250, HALF_THE_LIMIT, config) == 12250.00
+    assert employer_match_per_year(90000, 24500, HALF_THE_LIMIT, config) == 12250.00    # nothing past the cap
+    # The whole limit, said as a share, is the same as saying "up to the IRS limit".
+    whole = [{"match_percent": 50, "up_to_percent_of_pay": None, "up_to_percent_of_irs_limit": 100}]
+    assert full_match_contribution(90000, whole, config) == full_match_contribution(90000, UP_TO_THE_LIMIT, config)
+    assert employer_match_per_year(90000, 24500, whole, config) == 12250.00
+
+
+def test_the_order_fills_the_matched_part_first_then_moves_on(config):
+    """Goal 1,500 a check. Matched part: 12,250 / 26 = 471.15. Then Roth IRA 288.46, then the rest of the 401(k)."""
+    r = contribution_order(90000, "biweekly", HALF_THE_LIMIT, 1500, emergency_fund_months=3, config=config)
+    s = steps(r)
+    assert r["steps"][0]["label"] == "401(k) at $12,250.00 a year for the full match"   # privacy: allow (a 401(k) amount)
+    assert (s["401k_to_match"], r["match_per_check"], r["match_per_year"]) == (471.15, 471.15, 12250.00)
+    assert r["steps"][0]["per_year"] == 12250.00            # the year, to the cent
+    assert s["roth_ira"] == 288.46
+    assert s["extra_401k"] == 471.16            # the other half of the limit: 942.31 - 471.15
+    assert r["left_over_per_check"] == 269.23
+
+
+@pytest.mark.parametrize("share", [0, -5, 101])
+def test_a_share_of_the_limit_must_be_between_0_and_100(config, share):
+    with pytest.raises(ValueError):
+        contribution_order(90000, "biweekly", [{"match_percent": 50, "up_to_percent_of_pay": None,
+                                               "up_to_percent_of_irs_limit": share}], 600,
+                           emergency_fund_months=3, config=config)
+
+
+# ---- A match capped in dollars: "50% of what you put in, up to 6,000 a year from the company" ----
+
+UP_TO_6000 = [{"match_percent": 50, "up_to_percent_of_pay": None, "max_match_per_year": 6000}]
+
+
+def test_match_capped_by_the_most_the_company_adds(config):
+    from engine.contribution_order import employer_match_per_year, full_match_contribution
+    # A 50% match of 6,000 takes 12,000 from you: 13.33% of pay at 90,000 a year.
+    full = full_match_contribution(90000, UP_TO_6000, config)
+    assert (full["per_year"], full["at_irs_limit"], full["in_dollars"], round(full["percent_of_pay"], 2)) == (
+        12000.00, False, True, 13.33)
+    assert employer_match_per_year(90000, 6000, UP_TO_6000, config) == 3000.00
+    assert employer_match_per_year(90000, 12000, UP_TO_6000, config) == 6000.00
+    assert employer_match_per_year(90000, 24500, UP_TO_6000, config) == 6000.00     # nothing past the cap
+    r = contribution_order(90000, "biweekly", UP_TO_6000, 1500, emergency_fund_months=3, config=config)
+    assert "12,000.00" in r["steps"][0]["label"] and r["steps"][0]["per_year"] == 12000.00
+    assert (r["match_per_check"], r["match_per_year"]) == (230.77, 6000.00)       # 6,000 / 26
+
+
+def test_a_dollar_cap_past_the_irs_limit_is_capped_by_the_limit(config):
+    from engine.contribution_order import employer_match_per_year, full_match_contribution
+    # 50% up to 20,000 would take 40,000 from you; the limit is 24,500, so the most is 12,250.
+    generous = [{"match_percent": 50, "up_to_percent_of_pay": None, "max_match_per_year": 20000}]
+    full = full_match_contribution(90000, generous, config)
+    assert (full["per_year"], full["at_irs_limit"]) == (24500.00, True)
+    assert employer_match_per_year(90000, 24500, generous, config) == 12250.00
+    with pytest.raises(ValueError):
+        full_match_contribution(90000, [{"match_percent": 50, "up_to_percent_of_pay": None, "max_match_per_year": -1}], config)

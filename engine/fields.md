@@ -28,6 +28,7 @@ Units: `usd_per_year`, `usd_per_paycheck`, `percent` (0–100, so 6 means 6%), `
 | `pay_frequency` | enum: weekly, biweekly, semimonthly, monthly | Doc `offer.pay_frequency` | Required. Cross-check: `paystub.gross_pay` ≈ salary ÷ periods. |
 | `filing_status` | enum: single, married_filing_jointly, married_filing_separately, head_of_household | Quiz (W-4 Step 1(c)) | Required. |
 | `retirement_401k_percent` | percent | Quiz (401(k) slider) | Default 0. Guide's auto-enroll rate is 3%. |
+| `retirement_401k_per_year` | usd_per_year | App (the 401(k) control) | The same choice in dollars, spread over the checks. Used instead of the percent when given. Output `retirement_401k` gives it per check, per year and as % of pay. |
 | `retirement_401k_type` | enum: traditional, roth | Quiz | Default traditional. |
 | `pretax_deductions` | {name: usd_per_paycheck} | Doc `health.premium:<plan>:<tier>` for the chosen plan and tier (quiz `health_plan`, `coverage`); dental/vision premiums; payroll HSA | Section 125: lowers every tax. |
 | `after_tax_deductions` | {name: usd_per_paycheck} | `espp` result `per_check` | Lowers net pay only. |
@@ -73,7 +74,7 @@ Config: `pay_periods`, `hsa.*`, `colorado.withholding.rate`, `colorado.famli.*`,
 |---|---|---|---|
 | `annual_salary` | usd_per_year | Doc `offer.annual_salary` | |
 | `pay_frequency` | enum | Doc `offer.pay_frequency` | |
-| `match_tiers` | match_tiers | Doc `benefits_guide.pdf:retirement.match_tiers` | Cumulative: `up_to_percent_of_pay` is the top of each tier. |
+| `match_tiers` | match_tiers | Doc `benefits_guide.pdf:retirement.match_tiers`, or typed in | Cumulative: `up_to_percent_of_pay` is the top of each tier. `null` means the IRS deferral limit caps the match instead: the whole limit, or the share of it in `up_to_percent_of_irs_limit` ("up to 50% of the IRS limit"). `max_match_per_year` caps the match itself in dollars ("up to $6,000 a year"). `full_match_contribution()` and `employer_match_per_year()` answer in dollars for every kind. |
 | `savings_goal_per_check` | usd_per_paycheck | Quiz | |
 | `emergency_fund_months` | months | Quiz | Under the config target (3): emergency fund comes right after the match. |
 | `hsa_eligible_plan` | boolean | Quiz `health_plan` + doc `health.plan_type` | |
@@ -106,6 +107,85 @@ Config: `pay_periods`, `espp.section_423_annual_limit`, `planning.*`.
 
 Output `hard_case_triggers` lists `holding_period`, `holding_period_not_stated` and
 `no_emergency_fund` when they apply; any trigger means the answer must not say "always buy".
+
+## `paycheck_split`: net pay into debt, savings, investing and bills (the app's split view)
+
+| Input | Unit | Source | Notes |
+|---|---|---|---|
+| `net_pay` | usd_per_paycheck | `paycheck` result `net_pay` | Required. The buckets add up to this. |
+| `pay_frequency` | enum | Doc `offer.pay_frequency` | Turns a monthly loan payment into a per-check one. |
+| `contribution_steps` | list | `contribution_order` result `steps` | Only `emergency_fund` (savings) and `roth_ira` (investing) come out of net pay. |
+| `student_loans` | [{balance: usd, rate_percent: percent, term_years: count}] | Quiz `student_loans` | Debt bucket: each loan's minimum payment. `term_years` is required (the quiz defaults it to 10). |
+| `payroll_lines` | list | `paycheck` result `lines` | Optional. Lists the 401(k), HSA and ESPP money taken before net pay. |
+
+Config: `pay_periods`. Added by User-facing app for the split view; `loan_payment_per_month` is the
+level-amortization payment `loan_vs_invest` will also need.
+
+## `bonus`: a yearly bonus and the withholding on it (typed in on the app's Pay card)
+
+| Input | Unit | Source | Notes |
+|---|---|---|---|
+| `annual_salary` | usd_per_year | Doc `offer.annual_salary`, or typed in | Required. |
+| `bonus_percent` | percent | Typed in (`bonus_percent`) | 10 means 10% of salary. Give this or `bonus_amount`. |
+| `bonus_amount` | usd | Typed in | A dollar amount instead of a percent. |
+| `ytd_fica_wages` | usd_per_year | Pay stub year-to-date | Optional. Defaults to the full salary (a year-end bonus). |
+
+Config: `federal.withholding.supplemental_rate` and `supplemental_rate_limit` (new, IRS Pub 15 section 7),
+`federal.social_security.*`, `federal.medicare.*`, `colorado.withholding.rate`, `colorado.famli.*`.
+Added by User-facing app. Output `total_pay_per_year` (salary + bonus) is what the app passes to
+`contribution_order` as `modified_agi`. Not modeled: 401(k) on a bonus (plan-specific), and one-time
+payments with repayment terms such as relocation.
+
+## `rsu`: a stock grant, split across its vesting dates (read from a stock award or typed in)
+
+| Input | Unit | Source | Notes |
+|---|---|---|---|
+| `annual_salary` | usd_per_year | Doc `offer.annual_salary`, or typed in | For the wage bases in the withholding. |
+| `grant_value` | usd | Doc `rsu.grant` (one record holding all four values), or typed in (`typed.rsu`) | The value the award states. |
+| `vesting_years` | count (years) | Typed in | Until all of it has vested; 3.5 is fine. |
+| `vests_per_year` | count | Typed in | 4 for quarterly. |
+| `first_vest_months` | months | Typed in, optional | Months until the first vesting date; one interval when left out. The grant is split evenly across the dates from there to `vesting_years`. |
+| `ytd_fica_wages` | usd | The app: salary plus the year's bonuses | Other pay that uses up the wage bases first. |
+
+Vesting stock is withheld like a cash bonus of the same value, so this calls `bonus`. Added by
+User-facing app. `income.yearly_pay(annual_salary, bonus=, stock_vesting=)` adds the year's pay up for
+`contribution_order`'s `modified_agi`. Not modeled: the share price moving, grants that vest in uneven
+parts, and stock options.
+
+`bonuses(annual_salary, items)` (engine/bonus.py) takes every bonus typed in, each
+`{"name", "percent" or "amount", "once", "payments_per_year"}`, and returns each one's withholding and the
+totals. The percent or amount is for the whole year; `payments_per_year` (4 for quarterly) says how many
+payments it arrives in, and each item comes back with `per_payment` and `net_per_payment`. They are
+taken in order, so the wage bases are used up once across them.
+
+## `hsa_election`: your own HSA money through payroll (engine/benefits_cost.py)
+
+| Input | Unit | Source | Notes |
+|---|---|---|---|
+| `wanted_per_year` | usd_per_year | The app's HSA control (profile `hsa_per_year`) | What the person chooses to put in. |
+| `pay_frequency` | enum | As for `paycheck` | For the per-check amount. |
+| `coverage` | enum | Quiz | Self-only or family limit. |
+| `employer_hsa_annual` | usd_per_year | Doc `health.employer_hsa_contribution` for the chosen plan, or typed in | Counts toward the limit. |
+| `age` | count | Profile, optional | 55 or older raises the limit. |
+
+Holds the choice to the room the limit leaves after the company's money, and gives the per-check amount.
+The app passes that to `paycheck` as `pretax_deductions["hsa"]`, so it comes out before income tax,
+Social Security and Medicare. Used only while the chosen plan is HSA-eligible. Added by User-facing app.
+
+## `timeline`: when money arrives (engine/timeline.py)
+
+| Input | Unit | Source | Notes |
+|---|---|---|---|
+| `start_date` | date | Doc `offer.start_date`, or typed in on the Pay card | The first day of work. |
+| `pay_frequency` | enum | As for `paycheck` | Sets the paydays. |
+| `net_pay` | usd_per_paycheck | `paycheck`'s `net_pay` | Passed in unchanged. |
+| `bonuses` | list | `bonuses`'s `items` | Each is paid every 12 / `payments_per_year` months; a one-time one with the first paycheck. |
+| `stock` | object | `rsu`'s result | Vests `vest_months` after the start date. |
+| `months` | count | The app passes 48 | How far ahead to look. |
+
+Returns every payment with its date, and each calendar month with running totals (`so_far`) so a screen can
+show a one, two or four year window without adding anything up. Dates are estimates: the employer's pay
+calendar and bonus dates decide the real ones. Added by User-facing app.
 
 ## Quiz fields the engine needs (for the User-facing app)
 

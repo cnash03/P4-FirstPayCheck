@@ -223,3 +223,53 @@ def test_rejects_bad_inputs(config, kwargs, message):
     args = {"annual_salary": 90000, "pay_frequency": "biweekly", "filing_status": "single", **kwargs}
     with pytest.raises(ValueError, match=message):
         paycheck(args.pop("annual_salary"), args.pop("pay_frequency"), args.pop("filing_status"), config=config, **args)
+
+
+# ---- The 401(k) given as dollars a year (the app's slider) ----
+
+def test_401k_in_dollars_a_year_matches_the_same_choice_as_a_percent(config):
+    by_percent = paycheck(90000, "biweekly", "single", retirement_401k_percent=6, city="Denver", config=config)
+    by_dollars = paycheck(90000, "biweekly", "single", retirement_401k_per_year=5400, city="Denver", config=config)
+    assert by_dollars["lines"] == by_percent["lines"] and by_dollars["net_pay"] == by_percent["net_pay"]
+    assert by_dollars["retirement_401k"] == {"per_check": 207.69, "per_year": 5400.00, "percent_of_pay": 6.0,
+                                             "limit_per_year": 24500}
+    assert by_percent["retirement_401k"] == {"per_check": 207.69, "per_year": 5400.00, "percent_of_pay": 6,
+                                             "limit_per_year": 24500}
+
+
+def test_401k_at_the_irs_limit(config):
+    # 24,500 / 26 = 942.31 a check, 27.22% of 90,000.
+    r = paycheck(90000, "biweekly", "single", retirement_401k_per_year=24500, config=config)
+    assert r["deductions"]["401k_traditional"] == 942.31
+    assert r["retirement_401k"]["percent_of_pay"] == 27.22 and r["warnings"] == []
+    assert r["lines"][0]["label"] == "401(k) 27.22% pre-tax"
+    over = paycheck(90000, "biweekly", "single", retirement_401k_per_year=30000, config=config)
+    assert any("over the $24,500" in w for w in over["warnings"]) and over["retirement_401k"]["per_year"] == 24500.00
+
+
+def test_401k_in_dollars_wins_over_the_percent_and_none_means_percent(config):
+    both = paycheck(90000, "biweekly", "single", retirement_401k_percent=6, retirement_401k_per_year=2600, config=config)
+    assert both["deductions"]["401k_traditional"] == 100.00            # 2,600 / 26
+    zero = paycheck(90000, "biweekly", "single", retirement_401k_percent=6, retirement_401k_per_year=0, config=config)
+    assert "401k_traditional" not in zero["deductions"]
+    with pytest.raises(ValueError):
+        paycheck(90000, "biweekly", "single", retirement_401k_per_year=-1, config=config)
+
+
+def test_deductions_larger_than_the_check_are_called_out(config):
+    """A 401(k) choice bigger than the pay takes the whole check; payroll taxes still apply, so the result is below zero."""
+    r = paycheck(20000, "biweekly", "single", retirement_401k_per_year=24500, config=config)
+    assert r["retirement_401k"]["per_check"] == r["base_pay"] == 769.23
+    assert r["net_pay"] < 0 and any("more than this paycheck" in w for w in r["warnings"])
+    assert not any("more than this paycheck" in w for w in paycheck(90000, "biweekly", "single", config=config)["warnings"])
+
+
+def test_a_payroll_hsa_contribution_lowers_every_tax(config):
+    """100 a check into the HSA through payroll: it comes out before income tax, Social Security and Medicare."""
+    plain = paycheck(90000, "biweekly", "single", config=config)
+    with_hsa = paycheck(90000, "biweekly", "single", pretax_deductions={"hsa": 100}, config=config)
+    line = next(l for l in with_hsa["lines"] if l["id"] == "hsa")
+    assert (line["label"], line["amount"], line["kind"]) == ("HSA, pre-tax (Section 125)", 100.00, "pretax")
+    assert with_hsa["fica_wages"] == plain["fica_wages"] - 100 and with_hsa["income_tax_wages"] == plain["income_tax_wages"] - 100
+    saved = 100 - (plain["net_pay"] - with_hsa["net_pay"])
+    assert 20 < saved < 40          # take-home falls by less than the 100 put in: the rest is tax not paid
