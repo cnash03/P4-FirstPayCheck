@@ -14,6 +14,7 @@ A what-if is applied to a copy of the profile; nothing is saved.
 from pydantic import ValidationError
 
 from engine import compare
+from engine.offer_compare import offer_compare
 
 import agent  # noqa: F401  (docs/ on sys.path)
 import search
@@ -69,10 +70,30 @@ CALCULATORS = {
         "Always call contribution_order too, for the dollar amounts of the savings steps.",
         {}),
 }
+OFFER = {"type": "object", "additionalProperties": False, "required": ["annual_salary"], "properties": {
+    "name": {"type": "string", "description": "What the person calls this offer, e.g. the company."},
+    "annual_salary": {"type": "number", "minimum": 0, "description": "Base pay, usd a year."},
+    "state": {"type": "string", "description": "Two-letter state where the job is, e.g. CO or CA."},
+    "city": {"type": "string"},
+    "pay_frequency": {"type": "string", "enum": ["weekly", "biweekly", "semimonthly", "monthly"]},
+    "rsu_per_year": {"type": "number", "minimum": 0, "description": "Stock (RSUs) vesting a year, usd."},
+    "sign_on_bonus": {"type": "number", "minimum": 0, "description": "One-time sign-on bonus, usd."},
+    "employer_401k_per_year": {"type": "number", "minimum": 0,
+                               "description": "Money the employer puts in the 401(k) a year, usd, not a match."}}}
+OFFER_COMPARE = {
+    "name": "offer_compare",
+    "description": "Compare job offers the person describes (in their words or from offer letters): totals "
+                   "before tax in the first year and later years, take-home per check for an offer in Colorado "
+                   "(no take-home elsewhere: no tax tables), the difference between the first two, and cautions "
+                   "on stock, sign-on bonuses and employer 401(k) money. Pass each offer's numbers exactly as the "
+                   "person gave them; ask for any you need (salary, state) rather than assuming.",
+    "input_schema": {"type": "object", "additionalProperties": False, "required": ["offers"], "properties": {
+        "offers": {"type": "array", "items": OFFER, "minItems": 1, "maxItems": 4}}},
+}
 SECTIONS = {"paycheck": "paycheck", "benefits_cost": "benefits", "contribution_order": "contribution_order",
             "espp": "espp"}
 FOR_MODEL = ("status", "calculator", "result", "highlight", "example", "hsa", "inputs", "missing", "message",
-             "what_if", "changes")
+             "what_if", "changes", "source")
 
 
 def _schema(name, description, properties):
@@ -81,7 +102,7 @@ def _schema(name, description, properties):
                              "additionalProperties": False}}
 
 
-DEFINITIONS = [search.SEARCH_TOOL] + [_schema(name, *spec) for name, spec in CALCULATORS.items()]
+DEFINITIONS = [search.SEARCH_TOOL] + [_schema(name, *spec) for name, spec in CALCULATORS.items()] + [OFFER_COMPARE]
 
 
 class ToolBox:
@@ -98,6 +119,8 @@ class ToolBox:
         args = dict(args or {})
         if name == "search_documents":
             return self._search(args)
+        if name == "offer_compare":
+            return self._offer_compare(args)
         if name not in CALCULATORS:
             raise ToolError(f"there is no tool named {name!r}")
         allowed = CALCULATORS[name][1]
@@ -153,6 +176,29 @@ class ToolBox:
         if name == "paycheck" and plan["controls"]["hsa"]["eligible"]:
             section["hsa"] = plan["controls"]["hsa"]   # says when your HSA money was held to the IRS limit
         return section, plan
+
+    def _offer_compare(self, args):
+        """Offers as the person describes them: their numbers are the input, labelled as theirs."""
+        offers = args.get("offers")
+        allowed = set(OFFER["properties"])
+        if set(args) != {"offers"} or not isinstance(offers, list) or not offers:
+            raise ToolError("offer_compare takes offers: a list of 1 to 4 offers, each with annual_salary")
+        for offer in offers:
+            if not isinstance(offer, dict) or "annual_salary" not in offer:
+                raise ToolError("each offer needs annual_salary (usd a year); ask the person for it")
+            unknown = sorted(set(offer) - allowed)
+            if unknown:
+                raise ToolError(f"an offer takes no {', '.join(unknown)}; it takes: {', '.join(sorted(allowed))}")
+        filing_status = self.profile.get("filing_status")
+        if filing_status is None:
+            return {"status": "blocked", "calculator": "offer_compare",
+                    "missing": [{"reason": "quiz", "name": "filing_status"}]}
+        try:
+            result = offer_compare(offers, filing_status)
+        except (ValueError, TypeError) as error:
+            raise ToolError(str(error))
+        return {"status": "ok", "calculator": "offer_compare", "result": result,
+                "source": "as the person described them"}
 
     def _search(self, args):
         unknown = sorted(set(args) - {"query", "k", "doc"})

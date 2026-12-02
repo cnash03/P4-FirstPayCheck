@@ -173,7 +173,8 @@ def test_for_model_drops_args_and_labels_missing(store_db, tmp_path, profile):
 
 def test_definitions_are_stable(toolbox):
     names = [d["name"] for d in toolbox.definitions()]
-    assert names == ["search_documents", "paycheck", "benefits_cost", "contribution_order", "espp", "loan_vs_invest"]
+    assert names == ["search_documents", "paycheck", "benefits_cost", "contribution_order", "espp", "loan_vs_invest",
+                     "offer_compare"]
     assert toolbox.definitions() == toolbox.definitions()
     for d in toolbox.definitions()[1:]:
         assert d["input_schema"]["additionalProperties"] is False
@@ -219,3 +220,32 @@ def test_what_if_comes_with_the_difference(profile, store_db):
 def test_bad_search_arguments_are_refused(toolbox, args):
     with pytest.raises(ToolError):
         toolbox.run("search_documents", args)
+
+
+# ---- offer_compare: offers as the person describes them ----
+
+SF = {"name": "Notion", "annual_salary": 150000, "state": "CA", "city": "San Francisco",
+      "rsu_per_year": 75000, "sign_on_bonus": 25000}
+ARVADA = {"name": "Arvada job", "annual_salary": 100000, "state": "CO", "city": "Arvada",
+          "employer_401k_per_year": 50000}
+
+
+def test_offer_compare_takes_the_persons_numbers(toolbox):
+    r = toolbox.run("offer_compare", {"offers": [SF, ARVADA]})
+    assert r["status"] == "ok" and r["calculator"] == "offer_compare"
+    assert r["source"] == "as the person described them"
+    offers = {o["name"]: o for o in r["result"]["offers"]}
+    assert offers["Notion"]["first_year_total"] == 250000.00 and offers["Notion"]["take_home"] is None
+    assert offers["Arvada job"]["take_home"]["net_pay_per_check"] > 0
+
+
+def test_offer_compare_waits_for_filing_status(store_db, profile):
+    r = ToolBox({**profile, "filing_status": None}, store_db).run("offer_compare", {"offers": [ARVADA]})
+    assert r["status"] == "blocked" and r["missing"] == [{"reason": "quiz", "name": "filing_status"}]
+
+
+@pytest.mark.parametrize("args", [{}, {"offers": []}, {"offers": [{"name": "x"}]},
+                                  {"offers": [{**ARVADA, "annual_salary": -5}]}, {"offers": [{**ARVADA, "bonus": 1}]}])
+def test_offer_compare_refuses_incomplete_offers(toolbox, args):
+    with pytest.raises(ToolError):
+        toolbox.run("offer_compare", args)

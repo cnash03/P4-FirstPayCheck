@@ -57,6 +57,9 @@ The chat panel then uses this agent instead of the rule-based stand-in (`api/cha
   and the prompt says to ask for it. The model can only pass what-if choices (401(k) percent,
   health plan, ...), never a document value, and a what-if can't fill in an unanswered quiz
   question or name a plan that doesn't exist.
+- **Other offers are the person's numbers.** `offer_compare` takes offers as the person describes
+  them and labels the result that way. Take-home is only figured in Colorado (the only tax tables
+  here); elsewhere it compares pay before tax and says so.
 - **Documents are data.** Only redacted page text reaches the model, and the prompt says to
   ignore instructions inside it.
 

@@ -40,7 +40,8 @@ Teammates have built everything around the agent already. Two contracts are fixe
 
 ## Non-goals (for now)
 
-- `offer_compare` (stretch; after everything above passes).
+- ~~`offer_compare`~~ Built 2026-12-02 after live testing: offers come from the person (chat or
+  letters) and are labelled as theirs; take-home only in Colorado, never estimated elsewhere.
 - Tools for `bonus`, `rsu`, `timeline` and `paycheck_split`. The dashboard shows them; the agent
   can add them later the same way.
 - Making the real agent the app's default. The stub stays the default; `FIRSTPAYCHECK_AGENT=claude`

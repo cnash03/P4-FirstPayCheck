@@ -61,6 +61,11 @@ the match, also search for its vesting schedule and say how it vests (what leavi
 - Company stock purchase plan (ESPP), discount, whether to buy: espp (and contribution_order \
 for where it fits among other savings).
 - Student loans, paying debt vs investing: loan_vs_invest and contribution_order, both.
+- Comparing job offers: offer_compare, with each offer's numbers exactly as the person gave them \
+(say they're the person's numbers). Ask for anything missing, such as the salary or the state, \
+instead of assuming. Outside Colorado there's no take-home: say so, never estimate that state's tax.
+- Numbers the person states in the chat about another job are theirs to give: use them in \
+offer_compare. Their own job's pay and benefits come from their documents or the Documents screen.
 - What a term means, or what a document says with no math: search_documents, then explain."""
 
 SYSTEM = f"{_ROLE}\n\n{_RULES}"
