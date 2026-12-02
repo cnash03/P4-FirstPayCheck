@@ -162,3 +162,25 @@ def test_unexpected_tool_failure_goes_back_as_an_error(profile, store_db, monkey
     events, client = run([use(("search_documents", {"query": "pay"})), say("Sorry.")], profile, store_db)
     result = client.requests[1]["messages"][-1]["content"][0]
     assert result["is_error"] is True and events[-1]["type"] == "done"
+
+
+def test_history_goes_before_the_new_question(profile, store_db):
+    history = [{"role": "user", "content": "Notion pays 150k base."},
+               {"role": "assistant", "content": "Got it."}]
+    client = FakeClient([say("ok")])
+    list(run_agent("And the Denver job pays 100k. Compare.", profile, store_db, client=client, history=history))
+    msgs = client.requests[0]["messages"]
+    assert [m["role"] for m in msgs] == ["user", "assistant", "user"]
+    assert msgs[0]["content"] == "Notion pays 150k base." and msgs[1]["content"] == "Got it."
+    assert "And the Denver job" in msgs[2]["content"] and '"filing_status"' in msgs[2]["content"]
+
+
+def test_history_is_made_to_alternate(profile, store_db):
+    """A leading assistant turn is dropped, same-role turns are joined, empty ones skipped."""
+    history = [{"role": "assistant", "content": "Hi!"}, {"role": "user", "content": "a"},
+               {"role": "user", "content": "b"}, {"role": "assistant", "content": ""}]
+    client = FakeClient([say("ok")])
+    list(run_agent("c", profile, store_db, client=client, history=history))
+    msgs = client.requests[0]["messages"]
+    assert [m["role"] for m in msgs] == ["user"]
+    assert msgs[0]["content"].startswith("a\n\nb\n\n") and "My question: c" in msgs[0]["content"]

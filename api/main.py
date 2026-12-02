@@ -21,11 +21,11 @@ import time
 from datetime import date
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any, Literal, Optional
 
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, UploadFile
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel, Field, ValidationError
 
 import search                   # docs/search.py; api/__init__.py puts docs/ on the import path
 import store                    # docs/store.py
@@ -292,14 +292,24 @@ def what_if(changes: dict[str, Any], mine: Workspace = Depends()):
 
 # ---- chat ----
 
+class Turn(BaseModel):
+    """One earlier message in the chat: what the person asked, or the answer they got."""
+    role: Literal["user", "assistant"]
+    content: str = Field(max_length=8000)
+
+
 class Question(BaseModel):
     question: str
+    # The conversation so far, oldest first, so a follow-up ("and the Denver job?") makes sense.
+    # Kept in the browser's memory for the open panel only, never in browser storage.
+    history: list[Turn] = Field(default=[], max_length=20)
 
 
 @secured.post("/chat", tags=["chat"], summary="Ask a question; the answer streams as server-sent events")
 def ask(body: Question, mine: Workspace = Depends()):
+    history = [turn.model_dump() for turn in body.history]
     events = debug.watch_chat(body.question, os.environ.get("FIRSTPAYCHECK_AGENT", "stub"),
-                              chat.events(body.question, mine.profile(), mine.db))
+                              chat.events(body.question, mine.profile(), mine.db, history))
     return StreamingResponse(chat.sse(events), media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 

@@ -1,6 +1,7 @@
 """The chat stream, and a stub agent that stands in until agent/ lands.
 
-THE CONTRACT. An agent is a function  agent(question, profile, db_path) -> iterator of events.
+THE CONTRACT. An agent is a function  agent(question, profile, db_path, history=()) -> iterator of
+events. history is the conversation so far, oldest first: [{"role": "user" | "assistant", "content"}].
 POST /chat sends each event to the browser as one server-sent event (`data: <json>`):
 
     {"type": "tool_call",   "id": "t1", "name": "search_documents", "args": {...}}
@@ -193,8 +194,9 @@ TEMPLATES = {
 }
 
 
-def stub_agent(question, profile, db_path):
-    """Keyword routing + the dashboard's calculators + a template. See the module docstring."""
+def stub_agent(question, profile, db_path, history=()):
+    """Keyword routing + the dashboard's calculators + a template. See the module docstring.
+    Each question stands alone, so the history is not used."""
     calls = []
 
     def tool(name, args, result):
@@ -247,21 +249,21 @@ def stub_agent(question, profile, db_path):
     yield from answer(write())
 
 
-def claude_agent(question, profile, db_path):
+def claude_agent(question, profile, db_path, history=()):
     """The real agent (agent/loop.py): Haiku 5.5 calling the calculators. Imported here, not at
     the top, because agent/ imports this module."""
     from agent.loop import chat_agent
-    yield from chat_agent(question, profile, db_path)
+    yield from chat_agent(question, profile, db_path, history)
 
 
 AGENTS = {"stub": stub_agent, "claude": claude_agent}
 
 
-def events(question, profile, db_path):
+def events(question, profile, db_path, history=()):
     """The chosen agent's events; any failure becomes one error event."""
     agent = AGENTS[os.environ.get("FIRSTPAYCHECK_AGENT", "stub")]
     try:
-        yield from agent(question, profile, db_path)
+        yield from agent(question, profile, db_path, history=history)
     except Exception as error:   # the stream has started, so report it in-band
         yield {"type": "error", "message": f"{type(error).__name__}: {error}"}
 

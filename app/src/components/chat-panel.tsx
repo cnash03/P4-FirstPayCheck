@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { ask } from "@/lib/api";
+import type { ChatTurn } from "@/lib/types";
 
 // The five questions from the proposal's Appendix A.
 const SUGGESTIONS = [
@@ -34,6 +35,9 @@ const TOOL_NAMES: Record<string, string> = {
   loan_vs_invest: "Loans vs. investing calculator",
   offer_compare: "Offer comparison calculator",
 };
+
+// The API refuses a single earlier message longer than this (api/main.py, Turn.content).
+const MAX_TURN_CHARS = 8000;
 
 type Tool = { id: string; name: string; args: Record<string, unknown>; result?: unknown };
 type Message =
@@ -115,6 +119,11 @@ export function ChatPanel() {
 
   async function send(question: string) {
     if (!question.trim() || busy) return;
+    // The conversation so far, so a follow-up ("and the Denver job?") makes sense. Answers that
+    // failed or are still coming are left out.
+    const history: ChatTurn[] = messages
+      .filter((m) => m.role === "user" || (!m.error && !m.pending && m.text))
+      .map((m) => ({ role: m.role, content: m.text.slice(0, MAX_TURN_CHARS) }));
     setBusy(true);
     setDraft("");
     setMessages((all) => [
@@ -129,7 +138,7 @@ export function ChatPanel() {
         return last.role === "assistant" ? [...all.slice(0, -1), change(last)] : all;
       });
     try {
-      for await (const event of ask(question)) {
+      for await (const event of ask(question, history)) {
         if (event.type === "tool_call") {
           update((m) => ({ ...m, tools: [...m.tools, { id: event.id, name: event.name, args: event.args }] }));
         } else if (event.type === "tool_result") {

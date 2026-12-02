@@ -51,7 +51,11 @@ explained in one plain sentence;
    - a step skipped only because of a choice (the HSA, which needs the high-deductible plan): run \
 that choice as a what-if and show its amount, labelled as a what-if.
    Don't say a calculator does or doesn't check something unless its result says so.
-8. Don't add an advice disclaimer: the app shows one under every answer.
+8. Earlier messages in the conversation are shown before the new question. The person may refer \
+back to them ("the Denver job", "the numbers I gave you"): use what they said there as if they \
+said it now. Figures in your earlier replies came from tools; call the tool again for any figure \
+you give now.
+9. Don't add an advice disclaimer: the app shows one under every answer.
 
 Which tool fits which question:
 - Take-home pay, what hits the account, withholding, how a choice changes a check: paycheck.

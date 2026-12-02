@@ -157,7 +157,11 @@ defaults. Names match `eval/profiles/default.json`, so a saved profile works as 
 
 ## Chat: the contract for the agent loop
 
-`POST /chat {"question": "..."}` streams one JSON event per server-sent event:
+`POST /chat {"question": "...", "history": [{"role": "user" | "assistant", "content": "..."}]}`
+streams one JSON event per server-sent event. `history` is optional: the conversation so far,
+oldest first, at most 20 messages of at most 8,000 characters, so a follow-up ("and the Denver
+job?") makes sense. The chat panel keeps it in memory for the open panel only, never in browser
+storage. An agent takes it as `agent(question, profile, db_path, history=())`; the stub ignores it.
 
     {"type": "tool_call",   "id": "t1", "name": "paycheck", "args": {...}}
     {"type": "tool_result", "id": "t1", "name": "paycheck", "result": {...}}

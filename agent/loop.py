@@ -68,8 +68,24 @@ def _usage(response):
             "cache_creation_input_tokens": getattr(u, "cache_creation_input_tokens", 0) or 0}
 
 
-def run_agent(question, profile, db_path, *, no_tools=False, client=None):
-    """Answer one question; yields the chat events. See the module docstring."""
+def _conversation(history, user):
+    """The earlier turns, then the new question, as messages that start with the person and take
+    turns: a leading answer is dropped, empty turns skipped, back-to-back turns of one side joined."""
+    messages = []
+    for turn in [*history, {"role": "user", "content": user}]:
+        text = (turn.get("content") or "").strip()
+        if not text or (not messages and turn["role"] != "user"):
+            continue
+        if messages and messages[-1]["role"] == turn["role"]:
+            messages[-1]["content"] += f"\n\n{text}"
+        else:
+            messages.append({"role": turn["role"], "content": text})
+    return messages
+
+
+def run_agent(question, profile, db_path, *, no_tools=False, client=None, history=()):
+    """Answer one question, after the conversation so far (history: [{"role", "content"}], oldest
+    first); yields the chat events. See the module docstring."""
     client = client or make_client()
     tools = ToolBox(profile, db_path)
     if no_tools:
@@ -80,7 +96,7 @@ def run_agent(question, profile, db_path, *, no_tools=False, client=None):
                "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}]}
     if not no_tools:
         request["tools"] = tools.definitions()
-    messages = [{"role": "user", "content": user}]
+    messages = _conversation(history, user)
     tool_calls, blocked_calls, usage = [], [], []
 
     for _ in range(MAX_CALLS):
@@ -126,6 +142,6 @@ def run_agent(question, profile, db_path, *, no_tools=False, client=None):
     yield {"type": "error", "message": f"No answer after {MAX_CALLS} model calls."}
 
 
-def chat_agent(question, profile, db_path):
+def chat_agent(question, profile, db_path, history=()):
     """The app's agent signature (api/chat.py AGENTS)."""
-    yield from run_agent(question, profile, db_path)
+    yield from run_agent(question, profile, db_path, history=history)
