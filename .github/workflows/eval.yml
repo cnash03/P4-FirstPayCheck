@@ -2,6 +2,7 @@ name: eval
 
 # checks: free, on every push to main and every PR. Tests, case checks, and the eval
 #         with the stub agent (proves the grading works; no API calls).
+# app:    free, on every push to main and every PR. Tests, lints and builds the Next.js app.
 # agent-eval: costs API tokens, so only on pushes to main and when started by hand
 #         (Actions tab -> eval -> Run workflow). Runs the real agent and the no-tools baseline
 #         once agent/run.py exists and the ANTHROPIC_API_KEY secret is set; skips otherwise.
@@ -33,6 +34,26 @@ jobs:
         run: python eval/cases.py
       - name: Eval with the stub agent
         run: python eval/run.py --agent stub --judge stub --mode agent --min-pass-rate 1.0
+
+  app:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - name: Tests
+        run: npm test
+      - name: Lint
+        run: npm run lint
+      - name: Build
+        run: npm run build
 
   agent-eval:
     needs: checks
