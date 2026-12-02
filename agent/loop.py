@@ -103,8 +103,9 @@ def run_agent(question, profile, db_path, *, no_tools=False, client=None):
             yield {"type": "tool_call", "id": call_id, "name": block.name, "args": block.input}
             try:
                 result = tools.run(block.name, block.input)
-            except ToolError as error:
-                result, message = {"error": str(error)}, str(error)
+            except Exception as error:   # a refused call (ToolError) or anything a tool raised: tell the model
+                message = str(error) if isinstance(error, ToolError) else f"the tool failed ({type(error).__name__})"
+                result = {"error": message}
                 results.append({"type": "tool_result", "tool_use_id": block.id, "content": message, "is_error": True})
                 blocked_calls.append({"name": block.name, "args": block.input, "result": result})
             else:

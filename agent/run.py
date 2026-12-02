@@ -28,6 +28,7 @@ if str(ROOT) not in sys.path:   # run as a script: python agent/run.py
 from agent.loop import run_agent  # noqa: E402
 from agent.store import build_store  # noqa: E402
 from api.profile import Profile, merged  # noqa: E402
+from pydantic import ValidationError  # noqa: E402
 
 LOG_DIR_ENV = "FIRSTPAYCHECK_AGENT_LOG_DIR"
 LOG_KEYS = ("answer", "tool_calls", "blocked_calls", "citations", "usage", "model")
@@ -35,9 +36,27 @@ LOG_KEYS = ("answer", "tool_calls", "blocked_calls", "citations", "usage", "mode
 
 def load_profile(path):
     """The quiz answers and choices from a profile JSON (the app's or the eval's), checked like the
-    app checks them. Keys the app doesn't know (the eval's "_about") are dropped. None: defaults."""
+    app checks them. None: defaults (nothing answered).
+
+    Nothing is dropped quietly, so the tools never run on a value the person didn't give: a key the
+    app doesn't know is named on stderr (except notes starting with "_"), and a value that fails
+    the app's checks is named and left unanswered, so the agent asks for it instead of crashing.
+    """
     data = json.loads(Path(path).read_text()) if path else {}
-    return merged({}, {k: v for k, v in data.items() if k in Profile.model_fields})
+    for key in data:
+        if key not in Profile.model_fields and not key.startswith("_"):
+            print(f"profile: ignoring {key!r}, which the app doesn't know", file=sys.stderr)
+    known = {k: v for k, v in data.items() if k in Profile.model_fields}
+    while True:
+        try:
+            return merged({}, known)
+        except ValidationError as error:
+            bad = {str(e["loc"][0]) for e in error.errors() if e["loc"]} & set(known)
+            if not bad:   # an error tied to no single answer: nothing safe to drop
+                raise
+            for key in sorted(bad):
+                print(f"profile: {key!r} isn't a valid answer, so it's treated as not answered", file=sys.stderr)
+                known.pop(key, None)
 
 
 def default_log_path():

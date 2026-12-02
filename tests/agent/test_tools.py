@@ -177,3 +177,45 @@ def test_definitions_are_stable(toolbox):
     assert toolbox.definitions() == toolbox.definitions()
     for d in toolbox.definitions()[1:]:
         assert d["input_schema"]["additionalProperties"] is False
+
+
+# ---- final review fixes: a what-if never comes back "ok" with a figure it didn't change ----
+
+def test_espp_what_if_over_the_cap_in_paycheck_is_refused(profile, store_db):
+    """The plan caps the stock purchase at 15%; build_plan would drop the line and say ok."""
+    with pytest.raises(ToolError, match="15"):
+        not_enrolled(profile, store_db).run("paycheck", {"espp_percent": 20})
+
+
+def test_hsa_what_if_on_a_plan_without_an_hsa_is_refused(profile, store_db):
+    with pytest.raises(ToolError, match="HDHP with HSA"):
+        not_enrolled(profile, store_db).run("paycheck", {"hsa_per_year": 2000})
+
+
+def test_hsa_held_to_the_limit_says_so(profile, store_db):
+    r = not_enrolled(profile, store_db).run("paycheck", {"health_plan": "HDHP with HSA", "hsa_per_year": 20000})
+    assert r["status"] == "ok" and r["hsa"]["held_to_the_room"] is True
+
+
+def test_both_401k_amounts_at_once_is_refused(toolbox):
+    with pytest.raises(ToolError, match="one"):
+        toolbox.run("paycheck", {"retirement_401k_percent": 10, "retirement_401k_per_year": 5000})
+
+
+def test_what_if_comes_with_the_difference(profile, store_db):
+    """team-13: "how much will going to 8% reduce my paycheck?" The tool gives the change, so the
+    model never subtracts two figures itself."""
+    tools = not_enrolled(profile, store_db)
+    before, after = tools.run("paycheck", {})["result"], tools.run("paycheck", {"retirement_401k_percent": 8})
+    changes = after["changes"]
+    assert changes["deductions.401k_traditional"] == {"before": 207.69, "after": 276.92, "change": 69.23}
+    assert changes["net_pay"]["before"] == before["net_pay"] == 2417.36
+    assert changes["net_pay"]["after"] == after["result"]["net_pay"]
+    assert changes["net_pay"]["change"] < 0
+    assert "gross_pay" not in changes                      # unchanged figures are left out
+
+
+@pytest.mark.parametrize("args", [{"query": "pay", "k": "five"}, {"query": "pay", "k": 50}, {"query": "pay", "doc": 3}])
+def test_bad_search_arguments_are_refused(toolbox, args):
+    with pytest.raises(ToolError):
+        toolbox.run("search_documents", args)

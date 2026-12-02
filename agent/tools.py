@@ -13,11 +13,13 @@ A what-if is applied to a copy of the profile; nothing is saved.
 """
 from pydantic import ValidationError
 
+from engine import compare
+
 import agent  # noqa: F401  (docs/ on sys.path)
 import search
 import store
 from api.chat import MISSING_NAMES
-from api.plan import FieldIndex, build_plan, loan_vs_invest_section, typed_records
+from api.plan import HSA_PLAN_TYPE, FieldIndex, build_plan, loan_vs_invest_section, typed_records
 from api.profile import QUIZ_KEYS, merged
 
 
@@ -69,7 +71,8 @@ CALCULATORS = {
 }
 SECTIONS = {"paycheck": "paycheck", "benefits_cost": "benefits", "contribution_order": "contribution_order",
             "espp": "espp"}
-FOR_MODEL = ("status", "calculator", "result", "highlight", "example", "inputs", "missing", "message", "what_if")
+FOR_MODEL = ("status", "calculator", "result", "highlight", "example", "hsa", "inputs", "missing", "message",
+             "what_if", "changes")
 
 
 def _schema(name, description, properties):
@@ -106,36 +109,59 @@ class ToolBox:
                 raise ToolError(f"{key} is not answered yet, so it can't be changed in a what-if; "
                                 f"ask the person to answer the {key} question first")
 
+        if "retirement_401k_percent" in args and "retirement_401k_per_year" in args:
+            raise ToolError("pass one of retirement_401k_percent or retirement_401k_per_year, not both")
+
         records = store.get_fields(db_path=self.db_path)
-        if "health_plan" in args:
-            names = FieldIndex(records, typed_records(self.profile)).medical_plans()
-            if args["health_plan"] not in names:
-                raise ToolError(f"no health plan is named {args['health_plan']!r}; the plans are: "
-                                + ", ".join(names))
+        fields = FieldIndex(records, typed_records(self.profile))
+        if "health_plan" in args and args["health_plan"] not in fields.medical_plans():
+            raise ToolError(f"no health plan is named {args['health_plan']!r}; the plans are: "
+                            + ", ".join(fields.medical_plans()))
 
         changes = dict(args)
-        if "retirement_401k_percent" in args and "retirement_401k_per_year" not in args:
+        if "retirement_401k_percent" in args:
             changes["retirement_401k_per_year"] = None   # dollars win over a percent in build_plan
         try:
             profile = merged(self.profile, changes)
         except ValidationError as error:
             raise ToolError("; ".join(f"{'.'.join(map(str, e['loc']))}: {e['msg']}" for e in error.errors()))
 
-        if name == "loan_vs_invest":
-            section = loan_vs_invest_section(FieldIndex(records, typed_records(profile)), profile)
-        else:
-            plan = build_plan(profile, records, store.list_documents(self.db_path))
-            section = plan["sections"][SECTIONS[name]]
-        section = dict(section)
-        if args:
-            section["what_if"] = args
+        section, plan = self._section(name, profile, records)
+        if not args:
+            return section
+        # A what-if must change what it says it changes; build_plan quietly leaves out an ESPP
+        # over the plan's cap and HSA money on a plan without an HSA, so refuse those here.
+        if plan and "espp_percent" in args and plan["sections"]["espp"]["status"] == "error":
+            raise ToolError(plan["sections"]["espp"]["message"])
+        if plan and "hsa_per_year" in args and not plan["controls"]["hsa"]["eligible"]:
+            with_hsa = [n for n in fields.medical_plans()
+                        if (r := fields.find("health.plan_type", n)) and r["value"] == HSA_PLAN_TYPE]
+            raise ToolError(f"the plan in this what-if ({plan['controls']['health_plan']}) has no HSA; "
+                            f"pass health_plan as one that has: {', '.join(with_hsa) or 'none of the plans do'}")
+        section["what_if"] = args
+        before, _ = self._section(name, self.profile, records)
+        if section["status"] == "ok" and before["status"] == "ok":
+            section["changes"] = compare.changes(before["result"], section["result"])
         return section
+
+    def _section(self, name, profile, records):
+        """(the tool's section for this profile, the whole plan or None)."""
+        if name == "loan_vs_invest":
+            return dict(loan_vs_invest_section(FieldIndex(records, typed_records(profile)), profile)), None
+        plan = build_plan(profile, records, store.list_documents(self.db_path))
+        section = dict(plan["sections"][SECTIONS[name]])
+        if name == "paycheck" and plan["controls"]["hsa"]["eligible"]:
+            section["hsa"] = plan["controls"]["hsa"]   # says when your HSA money was held to the IRS limit
+        return section, plan
 
     def _search(self, args):
         unknown = sorted(set(args) - {"query", "k", "doc"})
-        if unknown or not isinstance(args.get("query"), str) or not args["query"].strip():
-            raise ToolError("search_documents takes a non-empty query, and optionally k and doc")
-        return search.search_documents(args["query"], k=args.get("k", 3), doc=args.get("doc"), db_path=self.db_path)
+        k, doc = args.get("k", 3), args.get("doc")
+        if (unknown or not isinstance(args.get("query"), str) or not args["query"].strip()
+                or isinstance(k, bool) or not isinstance(k, int) or not 1 <= k <= 10
+                or not (doc is None or isinstance(doc, str))):
+            raise ToolError("search_documents takes a non-empty query, optionally k (1 to 10) and doc (a document name)")
+        return search.search_documents(args["query"], k=k, doc=doc, db_path=self.db_path)
 
     @staticmethod
     def for_model(result):

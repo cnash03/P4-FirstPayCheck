@@ -1,8 +1,10 @@
 """Shared setup for the agent tests: a store built from the eval's documents, and its profile.
 
-`store_db` is what `agent/run.py` builds for Examples 1-5: offer_letter.pdf and
-benefits_guide.pdf ingested, every field confirmed. `profile` is eval/profiles/default.json
-loaded the way the CLI loads it. Nothing here calls the model.
+`store_db` holds offer_letter.pdf and benefits_guide.pdf, every field confirmed: what
+`agent/run.py` builds for the cases that list both (ex1, ex3, ex4, ex5). The eval passes each
+case only its own `docs`, so a case with the benefits guide alone (ex2) has no salary or pay
+frequency; tests for that build their own store. `profile` is eval/profiles/default.json loaded
+the way the CLI loads it. Nothing here calls the model.
 """
 import json
 from pathlib import Path

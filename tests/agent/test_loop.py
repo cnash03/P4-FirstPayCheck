@@ -141,3 +141,12 @@ def test_fake_client_from_file(tmp_path):
     path.write_text(json.dumps([say("hi")]))
     response = FakeClient.from_file(path).messages.create(model=MODEL, messages=[])
     assert response.content[0].text == "hi" and response.stop_reason == "end_turn"
+
+
+def test_unexpected_tool_failure_goes_back_as_an_error(profile, store_db, monkeypatch):
+    """Anything a tool raises becomes an is_error result, not a crashed run."""
+    from agent import tools
+    monkeypatch.setattr(tools.ToolBox, "_search", lambda self, args: 1 / 0)
+    events, client = run([use(("search_documents", {"query": "pay"})), say("Sorry.")], profile, store_db)
+    result = client.requests[1]["messages"][-1]["content"][0]
+    assert result["is_error"] is True and events[-1]["type"] == "done"

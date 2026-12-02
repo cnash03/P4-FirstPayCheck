@@ -121,3 +121,21 @@ def test_unconfirmed_flag(turns, tmp_path):
 def test_missing_docs_folder_is_an_error(tmp_path):
     proc = cli("q", "--docs", tmp_path / "nope")
     assert proc.returncode == 2 and "nope" in proc.stderr
+
+
+def test_invalid_profile_values_are_dropped_with_a_warning(tmp_path, capsys):
+    """team-14's loans have no rate yet: the quiz answer is dropped (so the agent asks), no crash."""
+    path = tmp_path / "p.json"
+    path.write_text(json.dumps({"filing_status": "single",
+                                "student_loans": [{"balance": 9000, "rate_percent": None, "type": "mixed"}]}))
+    profile = load_profile(path)
+    assert profile["student_loans"] is None and profile["filing_status"] == "single"
+    assert "student_loans" in capsys.readouterr().err
+
+
+def test_unknown_profile_keys_are_named_on_stderr(tmp_path, capsys):
+    path = tmp_path / "p.json"
+    path.write_text(json.dumps({"_about": "x", "savings_goal_per_month": 500}))
+    load_profile(path)
+    err = capsys.readouterr().err
+    assert "savings_goal_per_month" in err and "_about" not in err
