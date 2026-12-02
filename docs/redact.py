@@ -6,7 +6,8 @@ Runs on every page before anything is stored or sent to the model
 
 How it works, in three passes over the whole document:
 1. Learn: find the person's name (after a cue such as "Dear", "Employee:",
-   "Pay to the order of", or as the line just above a street address) and the
+   "Pay to the order of", before ("Employee") in an agreement, or as the line just
+   above a street address) and the
    values after ID labels (SSN, employee or file number, account number).
 2. Patterns: replace everything that looks like PII by its shape (SSNs, street
    and city lines, phones, emails, labeled dates of birth and accounts).
@@ -129,6 +130,15 @@ NAME_CUES = [
     re.compile(rf"\b(?:Employee(?:'s)?(?: Name)?|Candidate|Associate|Payee|Prepared for):[ \t]*({_ANY_NAME})", re.I),
     re.compile(rf"(?m)^[ \t]*Name:[ \t]*({_ANY_NAME})", re.I),
     re.compile(rf"\bPay to the order of:?[ \t]*({_ANY_NAME})", re.I),
+    # An agreement defines its parties: Riley Marchetti ("Employee"). Only the two parts next to
+    # the bracket are taken, so a word before the name ("Agreement Riley Marchetti") is not learned.
+    re.compile(rf"\b({_PART}{_INITIAL}? {_PART})[ \t]*\((?:the[ \t]+)?[\"“”'‘’]?"
+               rf"(?i:employee|executive|candidate|associate|you)[\"“”'‘’]?\)"),
+    # The same with a three-part name, when it starts the line or follows a lower-case word ("and Mary Ann Lee").
+    re.compile(rf"(?m)(?:^[ \t]*|(?<=[a-z,;:] ))({_PART} {_PART} {_PART})[ \t]*\((?:the[ \t]+)?[\"“”'‘’]?"
+               rf"(?i:employee|executive|candidate|associate|you)[\"“”'‘’]?\)"),
+    # A table of terms has no colon: "Employee Name        Riley Marchetti".
+    re.compile(rf"(?m)^[ \t]*(?:Employee(?:'s)?|Candidate|Legal|Full)[ \t]+Name[ \t]{{2,}}({_ANY_NAME})", re.I),
 ]
 # Words a benefits document or pay stub uses that are never part of a person's name.
 # A cued name is cut at the first of these ("Riley Marchetti Pay Date" -> "Riley

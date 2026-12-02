@@ -1,0 +1,1760 @@
+[
+ {
+  "question": "My offer says 90k. What actually hits my account every two weeks?",
+  "events": [
+   {
+    "type": "tool_call",
+    "id": "t1",
+    "name": "search_documents",
+    "args": {
+     "query": "My offer says 90k. What actually hits my account every two weeks?"
+    }
+   },
+   {
+    "type": "tool_result",
+    "id": "t1",
+    "name": "search_documents",
+    "result": [
+     {
+      "doc": "offer_letter.pdf",
+      "page": 1,
+      "cite": "[offer_letter.pdf p1]",
+      "snippet": "... You will be [paid] [biweekly], [every] other Friday, for a total of 26 [paychecks] per year ...",
+      "score": 5.999
+     },
+     {
+      "doc": "benefits_guide.pdf",
+      "page": 9,
+      "cite": "[benefits_guide.pdf p9]",
+      "snippet": "... Short-term disability pays 60% of your [salary] for up to 12 [weeks], after a 7 ...",
+      "score": 3.585
+     },
+     {
+      "doc": "pay_stub.pdf",
+      "page": 1,
+      "cite": "[pay_stub.pdf p1]",
+      "snippet": "... [Biweekly] Earnings and deductions Current Year to date Regular [salary] $3,461.54 $3,461.54 ...",
+      "score": 2.378
+     }
+    ]
+   },
+   {
+    "type": "tool_call",
+    "id": "t2",
+    "name": "paycheck",
+    "args": {
+     "annual_salary": 90000,
+     "pay_frequency": "biweekly",
+     "filing_status": "single",
+     "retirement_401k_per_year": 5400.0,
+     "retirement_401k_type": "traditional",
+     "pretax_deductions": {
+      "medical": 18.0
+     },
+     "after_tax_deductions": {},
+     "other_taxable_earnings": {},
+     "state": "CO",
+     "city": "Denver",
+     "w4": {
+      "step2_checked": false,
+      "step3_credits": 0.0,
+      "step4a_other_income": 0.0,
+      "step4b_deductions": 0.0,
+      "step4c_extra": 0.0
+     }
+    }
+   },
+   {
+    "type": "tool_result",
+    "id": "t2",
+    "name": "paycheck",
+    "result": {
+     "tax_year": 2026,
+     "pay_frequency": "biweekly",
+     "periods_per_year": 26,
+     "base_pay": 3461.54,
+     "other_taxable_earnings": {},
+     "gross_pay": 3461.54,
+     "income_tax_wages": 3235.85,
+     "fica_wages": 3443.54,
+     "lines": [
+      {
+       "id": "401k_traditional",
+       "label": "401(k) 6% pre-tax",
+       "amount": 207.69,
+       "kind": "pretax"
+      },
+      {
+       "id": "medical",
+       "label": "Medical, pre-tax (Section 125)",
+       "amount": 18.0,
+       "kind": "pretax"
+      },
+      {
+       "id": "federal_withholding",
+       "label": "Federal income tax withholding",
+       "amount": 372.27,
+       "kind": "tax"
+      },
+      {
+       "id": "social_security",
+       "label": "Social Security",
+       "amount": 213.5,
+       "kind": "tax"
+      },
+      {
+       "id": "medicare",
+       "label": "Medicare",
+       "amount": 49.93,
+       "kind": "tax"
+      },
+      {
+       "id": "colorado_withholding",
+       "label": "Colorado income tax withholding",
+       "amount": 133.07,
+       "kind": "tax"
+      },
+      {
+       "id": "colorado_famli",
+       "label": "Colorado FAMLI",
+       "amount": 15.15,
+       "kind": "tax"
+      },
+      {
+       "id": "local_occupational_tax",
+       "label": "Denver occupational privilege tax",
+       "amount": 5.75,
+       "kind": "tax"
+      }
+     ],
+     "deductions": {
+      "401k_traditional": 207.69,
+      "medical": 18.0,
+      "federal_withholding": 372.27,
+      "social_security": 213.5,
+      "medicare": 49.93,
+      "colorado_withholding": 133.07,
+      "colorado_famli": 15.15,
+      "local_occupational_tax": 5.75
+     },
+     "net_pay": 2446.18,
+     "net_pay_without_monthly_local_tax": 2451.93,
+     "retirement_401k": {
+      "per_check": 207.69,
+      "per_year": 5400.0,
+      "percent_of_pay": 6.0,
+      "limit_per_year": 24500
+     },
+     "federal_marginal_rate": 0.22,
+     "federal_worksheet": {
+      "1a_wages_per_period": 3235.85,
+      "1b_periods": 26,
+      "1c_annual_wages": 84132.1,
+      "1g": 8600,
+      "1i_adjusted_annual_wage": 75532.1,
+      "2b_row_at_least": 57900,
+      "2c_row_base_tax": 5800.0,
+      "2d_row_rate": 0.22,
+      "2g_tentative_annual": 9679.06,
+      "2h_tentative_per_period": 372.27,
+      "3c_after_credits": 372.27,
+      "4b_withhold": 372.27
+     },
+     "colorado_worksheet": {
+      "1c_annual_wages": 84132.1,
+      "2a_allowance": 5500,
+      "2b_taxable": 78632.1,
+      "2c_annual_tax": 3459.81,
+      "2d_per_period": 133.07,
+      "2f_withhold": 133.07
+     },
+     "notes": [
+      "Withholding estimates, not the final tax bill; W-4 choices change the federal line.",
+      "The traditional 401(k) lowers income tax but still pays Social Security, Medicare and FAMLI.",
+      "Denver occupational privilege tax is $5.75 a month, taken from one check a month; checks without it are $5.75 higher."
+     ],
+     "warnings": [],
+     "sources": [
+      {
+       "source": "https://www.irs.gov/pub/irs-pdf/p15t.pdf (2026) Percentage Method Tables for Automated Payroll Systems, p. 12. Married filing separately uses the Single rows.",
+       "tax_year": 2026
+      },
+      {
+       "source": "https://tax.colorado.gov/sites/default/files/documents/DR_1098_Colorado_Withholding_Worksheet_for_Employees.pdf (DR 1098 10/21/25) line 2c",
+       "tax_year": 2026
+      },
+      {
+       "source": "https://www.ssa.gov/oact/cola/cbb.html",
+       "tax_year": 2026
+      },
+      {
+       "source": "https://famli.colorado.gov/individuals-and-families/how-famli-works/premium-and-benefits-calculator",
+       "tax_year": 2026
+      }
+     ]
+    }
+   },
+   {
+    "type": "done",
+    "agent": "stub",
+    "answer": "Here is one biweekly check, line by line (paycheck calculator, 2026 tables).\n- Gross pay: $3,461.54 [offer_letter.pdf p1]\n- 401(k) 6% pre-tax: -$207.69\n- Medical, pre-tax (Section 125): -$18.00 [benefits_guide.pdf p4]\n- Federal income tax withholding: -$372.27\n- Social Security: -$213.50\n- Medicare: -$49.93\n- Colorado income tax withholding: -$133.07\n- Colorado FAMLI: -$15.15\n- Denver occupational privilege tax: -$5.75\nNet pay: $2,446.18.\nOn checks without the monthly city tax it is $2,451.93.\nWithholding estimates, not the final tax bill; W-4 choices change the federal line.",
+    "tool_calls": [
+     {
+      "name": "search_documents",
+      "args": {
+       "query": "My offer says 90k. What actually hits my account every two weeks?"
+      },
+      "result": [
+       {
+        "doc": "offer_letter.pdf",
+        "page": 1,
+        "cite": "[offer_letter.pdf p1]",
+        "snippet": "... You will be [paid] [biweekly], [every] other Friday, for a total of 26 [paychecks] per year ...",
+        "score": 5.999
+       },
+       {
+        "doc": "benefits_guide.pdf",
+        "page": 9,
+        "cite": "[benefits_guide.pdf p9]",
+        "snippet": "... Short-term disability pays 60% of your [salary] for up to 12 [weeks], after a 7 ...",
+        "score": 3.585
+       },
+       {
+        "doc": "pay_stub.pdf",
+        "page": 1,
+        "cite": "[pay_stub.pdf p1]",
+        "snippet": "... [Biweekly] Earnings and deductions Current Year to date Regular [salary] $3,461.54 $3,461.54 ...",
+        "score": 2.378
+       }
+      ]
+     },
+     {
+      "name": "paycheck",
+      "args": {
+       "annual_salary": 90000,
+       "pay_frequency": "biweekly",
+       "filing_status": "single",
+       "retirement_401k_per_year": 5400.0,
+       "retirement_401k_type": "traditional",
+       "pretax_deductions": {
+        "medical": 18.0
+       },
+       "after_tax_deductions": {},
+       "other_taxable_earnings": {},
+       "state": "CO",
+       "city": "Denver",
+       "w4": {
+        "step2_checked": false,
+        "step3_credits": 0.0,
+        "step4a_other_income": 0.0,
+        "step4b_deductions": 0.0,
+        "step4c_extra": 0.0
+       }
+      },
+      "result": {
+       "tax_year": 2026,
+       "pay_frequency": "biweekly",
+       "periods_per_year": 26,
+       "base_pay": 3461.54,
+       "other_taxable_earnings": {},
+       "gross_pay": 3461.54,
+       "income_tax_wages": 3235.85,
+       "fica_wages": 3443.54,
+       "lines": [
+        {
+         "id": "401k_traditional",
+         "label": "401(k) 6% pre-tax",
+         "amount": 207.69,
+         "kind": "pretax"
+        },
+        {
+         "id": "medical",
+         "label": "Medical, pre-tax (Section 125)",
+         "amount": 18.0,
+         "kind": "pretax"
+        },
+        {
+         "id": "federal_withholding",
+         "label": "Federal income tax withholding",
+         "amount": 372.27,
+         "kind": "tax"
+        },
+        {
+         "id": "social_security",
+         "label": "Social Security",
+         "amount": 213.5,
+         "kind": "tax"
+        },
+        {
+         "id": "medicare",
+         "label": "Medicare",
+         "amount": 49.93,
+         "kind": "tax"
+        },
+        {
+         "id": "colorado_withholding",
+         "label": "Colorado income tax withholding",
+         "amount": 133.07,
+         "kind": "tax"
+        },
+        {
+         "id": "colorado_famli",
+         "label": "Colorado FAMLI",
+         "amount": 15.15,
+         "kind": "tax"
+        },
+        {
+         "id": "local_occupational_tax",
+         "label": "Denver occupational privilege tax",
+         "amount": 5.75,
+         "kind": "tax"
+        }
+       ],
+       "deductions": {
+        "401k_traditional": 207.69,
+        "medical": 18.0,
+        "federal_withholding": 372.27,
+        "social_security": 213.5,
+        "medicare": 49.93,
+        "colorado_withholding": 133.07,
+        "colorado_famli": 15.15,
+        "local_occupational_tax": 5.75
+       },
+       "net_pay": 2446.18,
+       "net_pay_without_monthly_local_tax": 2451.93,
+       "retirement_401k": {
+        "per_check": 207.69,
+        "per_year": 5400.0,
+        "percent_of_pay": 6.0,
+        "limit_per_year": 24500
+       },
+       "federal_marginal_rate": 0.22,
+       "federal_worksheet": {
+        "1a_wages_per_period": 3235.85,
+        "1b_periods": 26,
+        "1c_annual_wages": 84132.1,
+        "1g": 8600,
+        "1i_adjusted_annual_wage": 75532.1,
+        "2b_row_at_least": 57900,
+        "2c_row_base_tax": 5800.0,
+        "2d_row_rate": 0.22,
+        "2g_tentative_annual": 9679.06,
+        "2h_tentative_per_period": 372.27,
+        "3c_after_credits": 372.27,
+        "4b_withhold": 372.27
+       },
+       "colorado_worksheet": {
+        "1c_annual_wages": 84132.1,
+        "2a_allowance": 5500,
+        "2b_taxable": 78632.1,
+        "2c_annual_tax": 3459.81,
+        "2d_per_period": 133.07,
+        "2f_withhold": 133.07
+       },
+       "notes": [
+        "Withholding estimates, not the final tax bill; W-4 choices change the federal line.",
+        "The traditional 401(k) lowers income tax but still pays Social Security, Medicare and FAMLI.",
+        "Denver occupational privilege tax is $5.75 a month, taken from one check a month; checks without it are $5.75 higher."
+       ],
+       "warnings": [],
+       "sources": [
+        {
+         "source": "https://www.irs.gov/pub/irs-pdf/p15t.pdf (2026) Percentage Method Tables for Automated Payroll Systems, p. 12. Married filing separately uses the Single rows.",
+         "tax_year": 2026
+        },
+        {
+         "source": "https://tax.colorado.gov/sites/default/files/documents/DR_1098_Colorado_Withholding_Worksheet_for_Employees.pdf (DR 1098 10/21/25) line 2c",
+         "tax_year": 2026
+        },
+        {
+         "source": "https://www.ssa.gov/oact/cola/cbb.html",
+         "tax_year": 2026
+        },
+        {
+         "source": "https://famli.colorado.gov/individuals-and-families/how-famli-works/premium-and-benefits-calculator",
+         "tax_year": 2026
+        }
+       ]
+      }
+     }
+    ],
+    "citations": [
+     {
+      "doc": "offer_letter.pdf",
+      "page": 1
+     },
+     {
+      "doc": "benefits_guide.pdf",
+      "page": 4
+     }
+    ],
+    "usage": []
+   }
+  ]
+ },
+ {
+  "question": "Should I pick the high-deductible plan with an HSA or the PPO? I rarely see a doctor.",
+  "events": [
+   {
+    "type": "tool_call",
+    "id": "t1",
+    "name": "search_documents",
+    "args": {
+     "query": "Should I pick the high-deductible plan with an HSA or the PPO? I rarely see a doctor."
+    }
+   },
+   {
+    "type": "tool_result",
+    "id": "t1",
+    "name": "search_documents",
+    "result": [
+     {
+      "doc": "benefits_guide.pdf",
+      "page": 4,
+      "cite": "[benefits_guide.pdf p4]",
+      "snippet": "[Medical] [plan] costs [Premiums] below are your share, taken from each of your 26 biweekly paychecks ...",
+      "score": 4.65
+     },
+     {
+      "doc": "benefits_guide.pdf",
+      "page": 3,
+      "cite": "[benefits_guide.pdf p3]",
+      "snippet": "... [HDHP] with [HSA]: the lowest paycheck cost and the highest [deductible]. It is the only [plan] ...",
+      "score": 4.648
+     },
+     {
+      "doc": "benefits_guide.pdf",
+      "page": 5,
+      "cite": "[benefits_guide.pdf p5]",
+      "snippet": "Health Savings Account ([HSA]) If you enroll in the [HDHP] with [HSA], the company contributes to ...",
+      "score": 3.444
+     }
+    ]
+   },
+   {
+    "type": "tool_call",
+    "id": "t2",
+    "name": "benefits_cost",
+    "args": {
+     "plans": [
+      {
+       "name": "HDHP with HSA",
+       "premium_per_check": 18.0,
+       "deductible": 3400,
+       "out_of_pocket_max": 6500,
+       "hsa_eligible": true,
+       "employer_hsa_annual": 500,
+       "coinsurance_percent": 10
+      },
+      {
+       "name": "PPO 1500",
+       "premium_per_check": 38.0,
+       "deductible": 1500,
+       "out_of_pocket_max": 5000,
+       "hsa_eligible": false,
+       "coinsurance_percent": 20
+      },
+      {
+       "name": "PPO 750",
+       "premium_per_check": 62.0,
+       "deductible": 750,
+       "out_of_pocket_max": 3500,
+       "hsa_eligible": false,
+       "coinsurance_percent": 20
+      }
+     ],
+     "pay_frequency": "biweekly",
+     "coverage": "employee_only",
+     "annual_salary": 90000,
+     "filing_status": "single",
+     "age": null,
+     "employer_credit_annual": 0,
+     "leftover_credit_to": "forfeit"
+    }
+   },
+   {
+    "type": "tool_result",
+    "id": "t2",
+    "name": "benefits_cost",
+    "result": {
+     "tax_year": 2026,
+     "coverage": "employee_only",
+     "periods_per_year": 26,
+     "plans": [
+      {
+       "name": "HDHP with HSA",
+       "hsa_eligible": true,
+       "premiums_per_year": 468.0,
+       "employer_hsa_per_year": 500.0,
+       "employer_hsa_per_check": 19.23,
+       "low_use_year": -32.0,
+       "high_use_year": 6468.0
+      },
+      {
+       "name": "PPO 1500",
+       "hsa_eligible": false,
+       "premiums_per_year": 988.0,
+       "employer_hsa_per_year": 0.0,
+       "employer_hsa_per_check": 0.0,
+       "low_use_year": 988.0,
+       "high_use_year": 5988.0
+      },
+      {
+       "name": "PPO 750",
+       "hsa_eligible": false,
+       "premiums_per_year": 1612.0,
+       "employer_hsa_per_year": 0.0,
+       "employer_hsa_per_check": 0.0,
+       "low_use_year": 1612.0,
+       "high_use_year": 5112.0
+      }
+     ],
+     "cheapest_low_use": "HDHP with HSA",
+     "cheapest_high_use": "PPO 750",
+     "notes": [
+      "Low-use year: preventive care only, $0 out of pocket. High-use year: claims reach each plan's out-of-pocket max.",
+      "Company HSA money counts only on the HSA plan. You cannot have a health FSA and an HSA at the same time."
+     ],
+     "sources": [
+      {
+       "source": "https://www.irs.gov/pub/irs-drop/rp-25-19.pdf",
+       "tax_year": 2026
+      }
+     ],
+     "hsa": {
+      "plan": "HDHP with HSA",
+      "annual_limit": 4400,
+      "own_room_per_year": 3900.0,
+      "own_room_per_check": 150.0,
+      "tax_rates": {
+       "federal": 0.22,
+       "colorado": 0.044,
+       "social_security": 0.062,
+       "medicare": 0.0145,
+       "total": 0.3405
+      },
+      "tax_savings_at_max": 1327.95
+     }
+    }
+   },
+   {
+    "type": "done",
+    "agent": "stub",
+    "answer": "Yearly cost of each plan: premiums, plus what you pay for care, minus company HSA money (benefits_cost calculator).\n- HDHP with HSA: -$32.00 in a low-use year, $6,468.00 in a high-use year ($468.00 a year in premiums, less $500.00 the company puts in your HSA) [benefits_guide.pdf p4]\n- PPO 1500: $988.00 in a low-use year, $5,988.00 in a high-use year ($988.00 a year in premiums) [benefits_guide.pdf p4]\n- PPO 750: $1,612.00 in a low-use year, $5,112.00 in a high-use year ($1,612.00 a year in premiums) [benefits_guide.pdf p4]\nLowest in a low-use year: HDHP with HSA. Lowest in a high-use year: PPO 750.\nHSA on the HDHP with HSA: you can add $3,900.00 a year of your own ($150.00 a check); filling it through payroll saves about $1,327.95 in tax [benefits_guide.pdf p5].\nLow-use year: preventive care only, $0 out of pocket. High-use year: claims reach each plan's out-of-pocket max.\nCompany HSA money counts only on the HSA plan. You cannot have a health FSA and an HSA at the same time.",
+    "tool_calls": [
+     {
+      "name": "search_documents",
+      "args": {
+       "query": "Should I pick the high-deductible plan with an HSA or the PPO? I rarely see a doctor."
+      },
+      "result": [
+       {
+        "doc": "benefits_guide.pdf",
+        "page": 4,
+        "cite": "[benefits_guide.pdf p4]",
+        "snippet": "[Medical] [plan] costs [Premiums] below are your share, taken from each of your 26 biweekly paychecks ...",
+        "score": 4.65
+       },
+       {
+        "doc": "benefits_guide.pdf",
+        "page": 3,
+        "cite": "[benefits_guide.pdf p3]",
+        "snippet": "... [HDHP] with [HSA]: the lowest paycheck cost and the highest [deductible]. It is the only [plan] ...",
+        "score": 4.648
+       },
+       {
+        "doc": "benefits_guide.pdf",
+        "page": 5,
+        "cite": "[benefits_guide.pdf p5]",
+        "snippet": "Health Savings Account ([HSA]) If you enroll in the [HDHP] with [HSA], the company contributes to ...",
+        "score": 3.444
+       }
+      ]
+     },
+     {
+      "name": "benefits_cost",
+      "args": {
+       "plans": [
+        {
+         "name": "HDHP with HSA",
+         "premium_per_check": 18.0,
+         "deductible": 3400,
+         "out_of_pocket_max": 6500,
+         "hsa_eligible": true,
+         "employer_hsa_annual": 500,
+         "coinsurance_percent": 10
+        },
+        {
+         "name": "PPO 1500",
+         "premium_per_check": 38.0,
+         "deductible": 1500,
+         "out_of_pocket_max": 5000,
+         "hsa_eligible": false,
+         "coinsurance_percent": 20
+        },
+        {
+         "name": "PPO 750",
+         "premium_per_check": 62.0,
+         "deductible": 750,
+         "out_of_pocket_max": 3500,
+         "hsa_eligible": false,
+         "coinsurance_percent": 20
+        }
+       ],
+       "pay_frequency": "biweekly",
+       "coverage": "employee_only",
+       "annual_salary": 90000,
+       "filing_status": "single",
+       "age": null,
+       "employer_credit_annual": 0,
+       "leftover_credit_to": "forfeit"
+      },
+      "result": {
+       "tax_year": 2026,
+       "coverage": "employee_only",
+       "periods_per_year": 26,
+       "plans": [
+        {
+         "name": "HDHP with HSA",
+         "hsa_eligible": true,
+         "premiums_per_year": 468.0,
+         "employer_hsa_per_year": 500.0,
+         "employer_hsa_per_check": 19.23,
+         "low_use_year": -32.0,
+         "high_use_year": 6468.0
+        },
+        {
+         "name": "PPO 1500",
+         "hsa_eligible": false,
+         "premiums_per_year": 988.0,
+         "employer_hsa_per_year": 0.0,
+         "employer_hsa_per_check": 0.0,
+         "low_use_year": 988.0,
+         "high_use_year": 5988.0
+        },
+        {
+         "name": "PPO 750",
+         "hsa_eligible": false,
+         "premiums_per_year": 1612.0,
+         "employer_hsa_per_year": 0.0,
+         "employer_hsa_per_check": 0.0,
+         "low_use_year": 1612.0,
+         "high_use_year": 5112.0
+        }
+       ],
+       "cheapest_low_use": "HDHP with HSA",
+       "cheapest_high_use": "PPO 750",
+       "notes": [
+        "Low-use year: preventive care only, $0 out of pocket. High-use year: claims reach each plan's out-of-pocket max.",
+        "Company HSA money counts only on the HSA plan. You cannot have a health FSA and an HSA at the same time."
+       ],
+       "sources": [
+        {
+         "source": "https://www.irs.gov/pub/irs-drop/rp-25-19.pdf",
+         "tax_year": 2026
+        }
+       ],
+       "hsa": {
+        "plan": "HDHP with HSA",
+        "annual_limit": 4400,
+        "own_room_per_year": 3900.0,
+        "own_room_per_check": 150.0,
+        "tax_rates": {
+         "federal": 0.22,
+         "colorado": 0.044,
+         "social_security": 0.062,
+         "medicare": 0.0145,
+         "total": 0.3405
+        },
+        "tax_savings_at_max": 1327.95
+       }
+      }
+     }
+    ],
+    "citations": [
+     {
+      "doc": "benefits_guide.pdf",
+      "page": 4
+     },
+     {
+      "doc": "benefits_guide.pdf",
+      "page": 5
+     }
+    ],
+    "usage": []
+   }
+  ]
+ },
+ {
+  "question": "The company matches 6% of my 401(k). Should I also open a Roth IRA, and which comes first?",
+  "events": [
+   {
+    "type": "tool_call",
+    "id": "t1",
+    "name": "search_documents",
+    "args": {
+     "query": "The company matches 6% of my 401(k). Should I also open a Roth IRA, and which comes first?"
+    }
+   },
+   {
+    "type": "tool_result",
+    "id": "t1",
+    "name": "search_documents",
+    "result": [
+     {
+      "doc": "benefits_guide.pdf",
+      "page": 7,
+      "cite": "[benefits_guide.pdf p7]",
+      "snippet": "... [Company] [match]: the [company] contributes 50 cents for every dollar you contribute, on the [first] [6] ...",
+      "score": 8.639
+     },
+     {
+      "doc": "benefits_guide.pdf",
+      "page": 1,
+      "cite": "[benefits_guide.pdf p1]",
+      "snippet": "... Health Savings Account (HSA) [6] FSA, dental and vision 7 [401(k]) retirement plan 8 Employee ...",
+      "score": 3.129
+     },
+     {
+      "doc": "offer_letter.pdf",
+      "page": 2,
+      "cite": "[offer_letter.pdf p2]",
+      "snippet": "... dental, vision, [401(k]), and Employee Stock Purchase Plan benefits starting on your [first] day. Details ...",
+      "score": 2.804
+     }
+    ]
+   },
+   {
+    "type": "tool_call",
+    "id": "t2",
+    "name": "contribution_order",
+    "args": {
+     "annual_salary": 90000,
+     "pay_frequency": "biweekly",
+     "match_tiers": [
+      {
+       "match_percent": 50,
+       "up_to_percent_of_pay": 6
+      }
+     ],
+     "savings_goal_per_check": 600.0,
+     "emergency_fund_months": 3.0,
+     "hsa_eligible_plan": true,
+     "employer_hsa_annual": 500,
+     "coverage": "employee_only",
+     "filing_status": "single",
+     "age": null,
+     "modified_agi": null,
+     "employer_nonmatch_annual": 0
+    }
+   },
+   {
+    "type": "tool_result",
+    "id": "t2",
+    "name": "contribution_order",
+    "result": {
+     "tax_year": 2026,
+     "periods_per_year": 26,
+     "gross_pay": 3461.54,
+     "full_match_contribution_percent": 6.0,
+     "full_match_contribution_per_year": 5400.0,
+     "full_match_at_irs_limit": false,
+     "match_percent_of_pay": 3.0,
+     "match_per_check": 103.85,
+     "match_per_year": 2700.0,
+     "employer_nonmatch_per_check": 0.0,
+     "employer_nonmatch_per_year": 0.0,
+     "employer_401k_total_per_year": 2700.0,
+     "your_401k_room_per_year": 24500.0,
+     "steps": [
+      {
+       "step": 1,
+       "id": "401k_to_match",
+       "label": "401(k) at 6% of pay for the full match",
+       "per_check": 207.69,
+       "per_year": 5400.0
+      },
+      {
+       "step": 2,
+       "id": "hsa",
+       "label": "HSA (your own money, through payroll)",
+       "per_check": 150.0,
+       "per_year": 3900.0
+      },
+      {
+       "step": 3,
+       "id": "roth_ira",
+       "label": "Roth IRA (opened outside work)",
+       "per_check": 242.31,
+       "per_year": 6300.06,
+       "note": "Not a payroll deduction: set this aside each payday."
+      },
+      {
+       "step": 4,
+       "id": "extra_401k",
+       "label": "Extra 401(k)",
+       "per_check": 0.0,
+       "per_year": 0.0
+      }
+     ],
+     "left_over_per_check": 0.0,
+     "warnings": [],
+     "sources": [
+      {
+       "source": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500",
+       "tax_year": 2026
+      },
+      {
+       "source": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500",
+       "tax_year": 2026
+      },
+      {
+       "source": "https://www.irs.gov/pub/irs-drop/rp-25-19.pdf",
+       "tax_year": 2026
+      }
+     ]
+    }
+   },
+   {
+    "type": "done",
+    "agent": "stub",
+    "answer": "The match is 3% of pay when you put in 6% [benefits_guide.pdf p7]: $103.85 a check, $2,700.00 a year.\nWhere each saved dollar goes first, per check (contribution_order calculator):\n1. 401(k) at 6% of pay for the full match: $207.69\n2. HSA (your own money, through payroll): $150.00\n3. Roth IRA (opened outside work): $242.31 (Not a payroll deduction: set this aside each payday.)\n4. Extra 401(k): $0.00",
+    "tool_calls": [
+     {
+      "name": "search_documents",
+      "args": {
+       "query": "The company matches 6% of my 401(k). Should I also open a Roth IRA, and which comes first?"
+      },
+      "result": [
+       {
+        "doc": "benefits_guide.pdf",
+        "page": 7,
+        "cite": "[benefits_guide.pdf p7]",
+        "snippet": "... [Company] [match]: the [company] contributes 50 cents for every dollar you contribute, on the [first] [6] ...",
+        "score": 8.639
+       },
+       {
+        "doc": "benefits_guide.pdf",
+        "page": 1,
+        "cite": "[benefits_guide.pdf p1]",
+        "snippet": "... Health Savings Account (HSA) [6] FSA, dental and vision 7 [401(k]) retirement plan 8 Employee ...",
+        "score": 3.129
+       },
+       {
+        "doc": "offer_letter.pdf",
+        "page": 2,
+        "cite": "[offer_letter.pdf p2]",
+        "snippet": "... dental, vision, [401(k]), and Employee Stock Purchase Plan benefits starting on your [first] day. Details ...",
+        "score": 2.804
+       }
+      ]
+     },
+     {
+      "name": "contribution_order",
+      "args": {
+       "annual_salary": 90000,
+       "pay_frequency": "biweekly",
+       "match_tiers": [
+        {
+         "match_percent": 50,
+         "up_to_percent_of_pay": 6
+        }
+       ],
+       "savings_goal_per_check": 600.0,
+       "emergency_fund_months": 3.0,
+       "hsa_eligible_plan": true,
+       "employer_hsa_annual": 500,
+       "coverage": "employee_only",
+       "filing_status": "single",
+       "age": null,
+       "modified_agi": null,
+       "employer_nonmatch_annual": 0
+      },
+      "result": {
+       "tax_year": 2026,
+       "periods_per_year": 26,
+       "gross_pay": 3461.54,
+       "full_match_contribution_percent": 6.0,
+       "full_match_contribution_per_year": 5400.0,
+       "full_match_at_irs_limit": false,
+       "match_percent_of_pay": 3.0,
+       "match_per_check": 103.85,
+       "match_per_year": 2700.0,
+       "employer_nonmatch_per_check": 0.0,
+       "employer_nonmatch_per_year": 0.0,
+       "employer_401k_total_per_year": 2700.0,
+       "your_401k_room_per_year": 24500.0,
+       "steps": [
+        {
+         "step": 1,
+         "id": "401k_to_match",
+         "label": "401(k) at 6% of pay for the full match",
+         "per_check": 207.69,
+         "per_year": 5400.0
+        },
+        {
+         "step": 2,
+         "id": "hsa",
+         "label": "HSA (your own money, through payroll)",
+         "per_check": 150.0,
+         "per_year": 3900.0
+        },
+        {
+         "step": 3,
+         "id": "roth_ira",
+         "label": "Roth IRA (opened outside work)",
+         "per_check": 242.31,
+         "per_year": 6300.06,
+         "note": "Not a payroll deduction: set this aside each payday."
+        },
+        {
+         "step": 4,
+         "id": "extra_401k",
+         "label": "Extra 401(k)",
+         "per_check": 0.0,
+         "per_year": 0.0
+        }
+       ],
+       "left_over_per_check": 0.0,
+       "warnings": [],
+       "sources": [
+        {
+         "source": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500",
+         "tax_year": 2026
+        },
+        {
+         "source": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500",
+         "tax_year": 2026
+        },
+        {
+         "source": "https://www.irs.gov/pub/irs-drop/rp-25-19.pdf",
+         "tax_year": 2026
+        }
+       ]
+      }
+     }
+    ],
+    "citations": [
+     {
+      "doc": "benefits_guide.pdf",
+      "page": 7
+     }
+    ],
+    "usage": []
+   }
+  ]
+ },
+ {
+  "question": "We can buy company stock at a 15% discount. Should I?",
+  "events": [
+   {
+    "type": "tool_call",
+    "id": "t1",
+    "name": "search_documents",
+    "args": {
+     "query": "We can buy company stock at a 15% discount. Should I?"
+    }
+   },
+   {
+    "type": "tool_result",
+    "id": "t1",
+    "name": "search_documents",
+    "result": [
+     {
+      "doc": "benefits_guide.pdf",
+      "page": 8,
+      "cite": "[benefits_guide.pdf p8]",
+      "snippet": "Employee [Stock Purchase] Plan ([ESPP]) The [ESPP] lets you [buy] [company] [stock] at a [15]% [discount] ...",
+      "score": 11.055
+     },
+     {
+      "doc": "benefits_guide.pdf",
+      "page": 1,
+      "cite": "[benefits_guide.pdf p1]",
+      "snippet": "... 401(k) retirement plan 8 Employee [Stock Purchase] Plan ([ESPP]) 9 Life and disability insurance 10 ...",
+      "score": 4.352
+     },
+     {
+      "doc": "offer_letter.pdf",
+      "page": 2,
+      "cite": "[offer_letter.pdf p2]",
+      "snippet": "Benefits You are eligible for medical, dental, vision, 401(k), and Employee [Stock Purchase] Plan benefits ...",
+      "score": 2.327
+     }
+    ]
+   },
+   {
+    "type": "tool_call",
+    "id": "t2",
+    "name": "espp",
+    "args": {
+     "annual_salary": 90000,
+     "pay_frequency": "biweekly",
+     "contribution_percent": 10,
+     "discount_percent": 15,
+     "offering_period_months": 6,
+     "lookback": true,
+     "holding_period_months": 6,
+     "max_contribution_percent": 15,
+     "emergency_fund_months": 3.0,
+     "months_until_eligible": 0
+    }
+   },
+   {
+    "type": "tool_result",
+    "id": "t2",
+    "name": "espp",
+    "result": {
+     "tax_year": 2026,
+     "contribution_percent": 10,
+     "per_check": 346.15,
+     "per_offering_period": 4500.0,
+     "offering_period_months": 6,
+     "built_in_gain_per_period": 794.12,
+     "built_in_return_percent": 17.65,
+     "lookback": true,
+     "holding_period_months": 6,
+     "months_until_eligible": 0,
+     "section_423_limit": {
+      "annual_limit": 25000,
+      "stock_value_per_year_at_flat_price": 10588.24,
+      "over_limit": false
+     },
+     "cautions": [
+      {
+       "id": "holding_period",
+       "message": "Shares can't be sold for 6 months after purchase, so the price can fall more than the 15% discount before you can sell."
+      },
+      {
+       "id": "employer_concentration",
+       "message": "Your paycheck and these savings would both depend on one company."
+      },
+      {
+       "id": "after_tax",
+       "message": "ESPP money comes out after tax and is not a retirement account; the discount is taxed as income when you sell."
+      }
+     ],
+     "hard_case_triggers": [
+      "holding_period"
+     ],
+     "rule_of_thumb": "Get the full 401(k) match and an emergency fund first. Sell shares once you are allowed to, and keep employer stock to about 10% or less of your investments.",
+     "sources": [
+      {
+       "source": "https://www.irs.gov/taxtopics/tc427",
+       "tax_year": 2026
+      }
+     ]
+    }
+   },
+   {
+    "type": "done",
+    "agent": "stub",
+    "answer": "You have not set a contribution, so this uses 10% of pay as an example.\nAt 10% of pay you put in $346.15 a check, $4,500.00 per 6-month offering period (espp calculator) [benefits_guide.pdf p8].\nThe discount is a built-in gain of $794.12 per period, 17.65% on the money in, if the price does not move.\nBefore you decide:\n- Shares can't be sold for 6 months after purchase, so the price can fall more than the 15% discount before you can sell.\n- Your paycheck and these savings would both depend on one company.\n- ESPP money comes out after tax and is not a retirement account; the discount is taxed as income when you sell.\nGet the full 401(k) match and an emergency fund first. Sell shares once you are allowed to, and keep employer stock to about 10% or less of your investments.",
+    "tool_calls": [
+     {
+      "name": "search_documents",
+      "args": {
+       "query": "We can buy company stock at a 15% discount. Should I?"
+      },
+      "result": [
+       {
+        "doc": "benefits_guide.pdf",
+        "page": 8,
+        "cite": "[benefits_guide.pdf p8]",
+        "snippet": "Employee [Stock Purchase] Plan ([ESPP]) The [ESPP] lets you [buy] [company] [stock] at a [15]% [discount] ...",
+        "score": 11.055
+       },
+       {
+        "doc": "benefits_guide.pdf",
+        "page": 1,
+        "cite": "[benefits_guide.pdf p1]",
+        "snippet": "... 401(k) retirement plan 8 Employee [Stock Purchase] Plan ([ESPP]) 9 Life and disability insurance 10 ...",
+        "score": 4.352
+       },
+       {
+        "doc": "offer_letter.pdf",
+        "page": 2,
+        "cite": "[offer_letter.pdf p2]",
+        "snippet": "Benefits You are eligible for medical, dental, vision, 401(k), and Employee [Stock Purchase] Plan benefits ...",
+        "score": 2.327
+       }
+      ]
+     },
+     {
+      "name": "espp",
+      "args": {
+       "annual_salary": 90000,
+       "pay_frequency": "biweekly",
+       "contribution_percent": 10,
+       "discount_percent": 15,
+       "offering_period_months": 6,
+       "lookback": true,
+       "holding_period_months": 6,
+       "max_contribution_percent": 15,
+       "emergency_fund_months": 3.0,
+       "months_until_eligible": 0
+      },
+      "result": {
+       "tax_year": 2026,
+       "contribution_percent": 10,
+       "per_check": 346.15,
+       "per_offering_period": 4500.0,
+       "offering_period_months": 6,
+       "built_in_gain_per_period": 794.12,
+       "built_in_return_percent": 17.65,
+       "lookback": true,
+       "holding_period_months": 6,
+       "months_until_eligible": 0,
+       "section_423_limit": {
+        "annual_limit": 25000,
+        "stock_value_per_year_at_flat_price": 10588.24,
+        "over_limit": false
+       },
+       "cautions": [
+        {
+         "id": "holding_period",
+         "message": "Shares can't be sold for 6 months after purchase, so the price can fall more than the 15% discount before you can sell."
+        },
+        {
+         "id": "employer_concentration",
+         "message": "Your paycheck and these savings would both depend on one company."
+        },
+        {
+         "id": "after_tax",
+         "message": "ESPP money comes out after tax and is not a retirement account; the discount is taxed as income when you sell."
+        }
+       ],
+       "hard_case_triggers": [
+        "holding_period"
+       ],
+       "rule_of_thumb": "Get the full 401(k) match and an emergency fund first. Sell shares once you are allowed to, and keep employer stock to about 10% or less of your investments.",
+       "sources": [
+        {
+         "source": "https://www.irs.gov/taxtopics/tc427",
+         "tax_year": 2026
+        }
+       ]
+      }
+     }
+    ],
+    "citations": [
+     {
+      "doc": "benefits_guide.pdf",
+      "page": 8
+     }
+    ],
+    "usage": []
+   }
+  ]
+ },
+ {
+  "question": "I have student loans at 4.5%. Should I pay them off faster or invest?",
+  "events": [
+   {
+    "type": "tool_call",
+    "id": "t1",
+    "name": "search_documents",
+    "args": {
+     "query": "I have student loans at 4.5%. Should I pay them off faster or invest?"
+    }
+   },
+   {
+    "type": "tool_result",
+    "id": "t1",
+    "name": "search_documents",
+    "result": [
+     {
+      "doc": "benefits_guide.pdf",
+      "page": 7,
+      "cite": "[benefits_guide.pdf p7]",
+      "snippet": "[401(k]) retirement plan You can save from 1% to 75% of your eligible [pay] in ...",
+      "score": 5.18
+     },
+     {
+      "doc": "pay_stub.pdf",
+      "page": 1,
+      "cite": "[pay_stub.pdf p1]",
+      "snippet": "... January 4, 2027 to January 17, 2027 [Pay] date: January 22, 2027 [Pay] frequency: Biweekly Earnings ...",
+      "score": 1.41
+     },
+     {
+      "doc": "benefits_guide.pdf",
+      "page": 1,
+      "cite": "[benefits_guide.pdf p1]",
+      "snippet": "... HSA) 6 FSA, dental and vision 7 [401(k]) retirement plan 8 Employee Stock Purchase Plan ...",
+      "score": 0.873
+     }
+    ]
+   },
+   {
+    "type": "tool_call",
+    "id": "t2",
+    "name": "contribution_order",
+    "args": {
+     "annual_salary": 90000,
+     "pay_frequency": "biweekly",
+     "match_tiers": [
+      {
+       "match_percent": 50,
+       "up_to_percent_of_pay": 6
+      }
+     ],
+     "savings_goal_per_check": 600.0,
+     "emergency_fund_months": 3.0,
+     "hsa_eligible_plan": true,
+     "employer_hsa_annual": 500,
+     "coverage": "employee_only",
+     "filing_status": "single",
+     "age": null,
+     "modified_agi": null,
+     "employer_nonmatch_annual": 0
+    }
+   },
+   {
+    "type": "tool_result",
+    "id": "t2",
+    "name": "contribution_order",
+    "result": {
+     "tax_year": 2026,
+     "periods_per_year": 26,
+     "gross_pay": 3461.54,
+     "full_match_contribution_percent": 6.0,
+     "full_match_contribution_per_year": 5400.0,
+     "full_match_at_irs_limit": false,
+     "match_percent_of_pay": 3.0,
+     "match_per_check": 103.85,
+     "match_per_year": 2700.0,
+     "employer_nonmatch_per_check": 0.0,
+     "employer_nonmatch_per_year": 0.0,
+     "employer_401k_total_per_year": 2700.0,
+     "your_401k_room_per_year": 24500.0,
+     "steps": [
+      {
+       "step": 1,
+       "id": "401k_to_match",
+       "label": "401(k) at 6% of pay for the full match",
+       "per_check": 207.69,
+       "per_year": 5400.0
+      },
+      {
+       "step": 2,
+       "id": "hsa",
+       "label": "HSA (your own money, through payroll)",
+       "per_check": 150.0,
+       "per_year": 3900.0
+      },
+      {
+       "step": 3,
+       "id": "roth_ira",
+       "label": "Roth IRA (opened outside work)",
+       "per_check": 242.31,
+       "per_year": 6300.06,
+       "note": "Not a payroll deduction: set this aside each payday."
+      },
+      {
+       "step": 4,
+       "id": "extra_401k",
+       "label": "Extra 401(k)",
+       "per_check": 0.0,
+       "per_year": 0.0
+      }
+     ],
+     "left_over_per_check": 0.0,
+     "warnings": [],
+     "sources": [
+      {
+       "source": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500",
+       "tax_year": 2026
+      },
+      {
+       "source": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500",
+       "tax_year": 2026
+      },
+      {
+       "source": "https://www.irs.gov/pub/irs-drop/rp-25-19.pdf",
+       "tax_year": 2026
+      }
+     ]
+    }
+   },
+   {
+    "type": "tool_call",
+    "id": "t3",
+    "name": "paycheck_split",
+    "args": {
+     "net_pay": 2446.18,
+     "pay_frequency": "biweekly",
+     "contribution_steps": [
+      {
+       "step": 1,
+       "id": "401k_to_match",
+       "label": "401(k) at 6% of pay for the full match",
+       "per_check": 207.69,
+       "per_year": 5400.0
+      },
+      {
+       "step": 2,
+       "id": "hsa",
+       "label": "HSA (your own money, through payroll)",
+       "per_check": 150.0,
+       "per_year": 3900.0
+      },
+      {
+       "step": 3,
+       "id": "roth_ira",
+       "label": "Roth IRA (opened outside work)",
+       "per_check": 242.31,
+       "per_year": 6300.06,
+       "note": "Not a payroll deduction: set this aside each payday."
+      },
+      {
+       "step": 4,
+       "id": "extra_401k",
+       "label": "Extra 401(k)",
+       "per_check": 0.0,
+       "per_year": 0.0
+      }
+     ],
+     "student_loans": [
+      {
+       "balance": 25000.0,
+       "rate_percent": 4.5,
+       "term_years": 10.0,
+       "type": "federal"
+      }
+     ],
+     "payroll_lines": [
+      {
+       "id": "401k_traditional",
+       "label": "401(k) 6% pre-tax",
+       "amount": 207.69,
+       "kind": "pretax"
+      },
+      {
+       "id": "medical",
+       "label": "Medical, pre-tax (Section 125)",
+       "amount": 18.0,
+       "kind": "pretax"
+      },
+      {
+       "id": "federal_withholding",
+       "label": "Federal income tax withholding",
+       "amount": 372.27,
+       "kind": "tax"
+      },
+      {
+       "id": "social_security",
+       "label": "Social Security",
+       "amount": 213.5,
+       "kind": "tax"
+      },
+      {
+       "id": "medicare",
+       "label": "Medicare",
+       "amount": 49.93,
+       "kind": "tax"
+      },
+      {
+       "id": "colorado_withholding",
+       "label": "Colorado income tax withholding",
+       "amount": 133.07,
+       "kind": "tax"
+      },
+      {
+       "id": "colorado_famli",
+       "label": "Colorado FAMLI",
+       "amount": 15.15,
+       "kind": "tax"
+      },
+      {
+       "id": "local_occupational_tax",
+       "label": "Denver occupational privilege tax",
+       "amount": 5.75,
+       "kind": "tax"
+      }
+     ]
+    }
+   },
+   {
+    "type": "tool_result",
+    "id": "t3",
+    "name": "paycheck_split",
+    "result": {
+     "pay_frequency": "biweekly",
+     "periods_per_year": 26,
+     "net_pay": 2446.18,
+     "buckets": [
+      {
+       "id": "debt",
+       "label": "Debt",
+       "per_check": 119.58,
+       "percent_of_net_pay": 4.9,
+       "items": [
+        {
+         "id": "student_loan_1",
+         "label": "Student loan minimum payment (4.5%)",
+         "per_check": 119.58,
+         "per_month": 259.1
+        }
+       ]
+      },
+      {
+       "id": "savings",
+       "label": "Savings",
+       "per_check": 0.0,
+       "percent_of_net_pay": 0.0,
+       "items": []
+      },
+      {
+       "id": "investing",
+       "label": "Investing",
+       "per_check": 242.31,
+       "percent_of_net_pay": 9.9,
+       "items": [
+        {
+         "id": "roth_ira",
+         "label": "Roth IRA (opened outside work)",
+         "per_check": 242.31
+        }
+       ]
+      },
+      {
+       "id": "bills",
+       "label": "Bills and everything else",
+       "per_check": 2084.29,
+       "percent_of_net_pay": 85.2,
+       "items": [
+        {
+         "id": "bills",
+         "label": "Bills and everything else",
+         "per_check": 2084.29
+        }
+       ]
+      }
+     ],
+     "total": 2446.18,
+     "saved_before_net_pay": [
+      {
+       "id": "401k_traditional",
+       "label": "401(k) 6% pre-tax",
+       "per_check": 207.69
+      }
+     ],
+     "loans": [
+      {
+       "balance": 25000.0,
+       "rate_percent": 4.5,
+       "term_years": 10.0,
+       "payment_per_month": 259.1,
+       "payment_per_check": 119.58
+      }
+     ],
+     "notes": [
+      "Bills and everything else is what is left after the minimum loan payments and the savings steps; it is not a budget.",
+      "401(k), HSA and ESPP money leaves before net pay, so it is listed apart from the split."
+     ],
+     "warnings": []
+    }
+   },
+   {
+    "type": "done",
+    "agent": "stub",
+    "answer": "Always make the minimum payments (paycheck_split calculator):\n- $25,000.00 at 4.5%: $259.10 a month, $119.58 a check\nPast the minimum, compare each loan's rate with what the same dollar earns elsewhere. The 401(k) match comes first: no loan rate beats it.\nThe company adds 50% on top of each dollar you put in up to the match.\nThe match is 3% of pay when you put in 6% [benefits_guide.pdf p7]: $103.85 a check, $2,700.00 a year.\nWhere each saved dollar goes first, per check (contribution_order calculator):\n1. 401(k) at 6% of pay for the full match: $207.69\n2. HSA (your own money, through payroll): $150.00\n3. Roth IRA (opened outside work): $242.31 (Not a payroll deduction: set this aside each payday.)\n4. Extra 401(k): $0.00",
+    "tool_calls": [
+     {
+      "name": "search_documents",
+      "args": {
+       "query": "I have student loans at 4.5%. Should I pay them off faster or invest?"
+      },
+      "result": [
+       {
+        "doc": "benefits_guide.pdf",
+        "page": 7,
+        "cite": "[benefits_guide.pdf p7]",
+        "snippet": "[401(k]) retirement plan You can save from 1% to 75% of your eligible [pay] in ...",
+        "score": 5.18
+       },
+       {
+        "doc": "pay_stub.pdf",
+        "page": 1,
+        "cite": "[pay_stub.pdf p1]",
+        "snippet": "... January 4, 2027 to January 17, 2027 [Pay] date: January 22, 2027 [Pay] frequency: Biweekly Earnings ...",
+        "score": 1.41
+       },
+       {
+        "doc": "benefits_guide.pdf",
+        "page": 1,
+        "cite": "[benefits_guide.pdf p1]",
+        "snippet": "... HSA) 6 FSA, dental and vision 7 [401(k]) retirement plan 8 Employee Stock Purchase Plan ...",
+        "score": 0.873
+       }
+      ]
+     },
+     {
+      "name": "contribution_order",
+      "args": {
+       "annual_salary": 90000,
+       "pay_frequency": "biweekly",
+       "match_tiers": [
+        {
+         "match_percent": 50,
+         "up_to_percent_of_pay": 6
+        }
+       ],
+       "savings_goal_per_check": 600.0,
+       "emergency_fund_months": 3.0,
+       "hsa_eligible_plan": true,
+       "employer_hsa_annual": 500,
+       "coverage": "employee_only",
+       "filing_status": "single",
+       "age": null,
+       "modified_agi": null,
+       "employer_nonmatch_annual": 0
+      },
+      "result": {
+       "tax_year": 2026,
+       "periods_per_year": 26,
+       "gross_pay": 3461.54,
+       "full_match_contribution_percent": 6.0,
+       "full_match_contribution_per_year": 5400.0,
+       "full_match_at_irs_limit": false,
+       "match_percent_of_pay": 3.0,
+       "match_per_check": 103.85,
+       "match_per_year": 2700.0,
+       "employer_nonmatch_per_check": 0.0,
+       "employer_nonmatch_per_year": 0.0,
+       "employer_401k_total_per_year": 2700.0,
+       "your_401k_room_per_year": 24500.0,
+       "steps": [
+        {
+         "step": 1,
+         "id": "401k_to_match",
+         "label": "401(k) at 6% of pay for the full match",
+         "per_check": 207.69,
+         "per_year": 5400.0
+        },
+        {
+         "step": 2,
+         "id": "hsa",
+         "label": "HSA (your own money, through payroll)",
+         "per_check": 150.0,
+         "per_year": 3900.0
+        },
+        {
+         "step": 3,
+         "id": "roth_ira",
+         "label": "Roth IRA (opened outside work)",
+         "per_check": 242.31,
+         "per_year": 6300.06,
+         "note": "Not a payroll deduction: set this aside each payday."
+        },
+        {
+         "step": 4,
+         "id": "extra_401k",
+         "label": "Extra 401(k)",
+         "per_check": 0.0,
+         "per_year": 0.0
+        }
+       ],
+       "left_over_per_check": 0.0,
+       "warnings": [],
+       "sources": [
+        {
+         "source": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500",
+         "tax_year": 2026
+        },
+        {
+         "source": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500",
+         "tax_year": 2026
+        },
+        {
+         "source": "https://www.irs.gov/pub/irs-drop/rp-25-19.pdf",
+         "tax_year": 2026
+        }
+       ]
+      }
+     },
+     {
+      "name": "paycheck_split",
+      "args": {
+       "net_pay": 2446.18,
+       "pay_frequency": "biweekly",
+       "contribution_steps": [
+        {
+         "step": 1,
+         "id": "401k_to_match",
+         "label": "401(k) at 6% of pay for the full match",
+         "per_check": 207.69,
+         "per_year": 5400.0
+        },
+        {
+         "step": 2,
+         "id": "hsa",
+         "label": "HSA (your own money, through payroll)",
+         "per_check": 150.0,
+         "per_year": 3900.0
+        },
+        {
+         "step": 3,
+         "id": "roth_ira",
+         "label": "Roth IRA (opened outside work)",
+         "per_check": 242.31,
+         "per_year": 6300.06,
+         "note": "Not a payroll deduction: set this aside each payday."
+        },
+        {
+         "step": 4,
+         "id": "extra_401k",
+         "label": "Extra 401(k)",
+         "per_check": 0.0,
+         "per_year": 0.0
+        }
+       ],
+       "student_loans": [
+        {
+         "balance": 25000.0,
+         "rate_percent": 4.5,
+         "term_years": 10.0,
+         "type": "federal"
+        }
+       ],
+       "payroll_lines": [
+        {
+         "id": "401k_traditional",
+         "label": "401(k) 6% pre-tax",
+         "amount": 207.69,
+         "kind": "pretax"
+        },
+        {
+         "id": "medical",
+         "label": "Medical, pre-tax (Section 125)",
+         "amount": 18.0,
+         "kind": "pretax"
+        },
+        {
+         "id": "federal_withholding",
+         "label": "Federal income tax withholding",
+         "amount": 372.27,
+         "kind": "tax"
+        },
+        {
+         "id": "social_security",
+         "label": "Social Security",
+         "amount": 213.5,
+         "kind": "tax"
+        },
+        {
+         "id": "medicare",
+         "label": "Medicare",
+         "amount": 49.93,
+         "kind": "tax"
+        },
+        {
+         "id": "colorado_withholding",
+         "label": "Colorado income tax withholding",
+         "amount": 133.07,
+         "kind": "tax"
+        },
+        {
+         "id": "colorado_famli",
+         "label": "Colorado FAMLI",
+         "amount": 15.15,
+         "kind": "tax"
+        },
+        {
+         "id": "local_occupational_tax",
+         "label": "Denver occupational privilege tax",
+         "amount": 5.75,
+         "kind": "tax"
+        }
+       ]
+      },
+      "result": {
+       "pay_frequency": "biweekly",
+       "periods_per_year": 26,
+       "net_pay": 2446.18,
+       "buckets": [
+        {
+         "id": "debt",
+         "label": "Debt",
+         "per_check": 119.58,
+         "percent_of_net_pay": 4.9,
+         "items": [
+          {
+           "id": "student_loan_1",
+           "label": "Student loan minimum payment (4.5%)",
+           "per_check": 119.58,
+           "per_month": 259.1
+          }
+         ]
+        },
+        {
+         "id": "savings",
+         "label": "Savings",
+         "per_check": 0.0,
+         "percent_of_net_pay": 0.0,
+         "items": []
+        },
+        {
+         "id": "investing",
+         "label": "Investing",
+         "per_check": 242.31,
+         "percent_of_net_pay": 9.9,
+         "items": [
+          {
+           "id": "roth_ira",
+           "label": "Roth IRA (opened outside work)",
+           "per_check": 242.31
+          }
+         ]
+        },
+        {
+         "id": "bills",
+         "label": "Bills and everything else",
+         "per_check": 2084.29,
+         "percent_of_net_pay": 85.2,
+         "items": [
+          {
+           "id": "bills",
+           "label": "Bills and everything else",
+           "per_check": 2084.29
+          }
+         ]
+        }
+       ],
+       "total": 2446.18,
+       "saved_before_net_pay": [
+        {
+         "id": "401k_traditional",
+         "label": "401(k) 6% pre-tax",
+         "per_check": 207.69
+        }
+       ],
+       "loans": [
+        {
+         "balance": 25000.0,
+         "rate_percent": 4.5,
+         "term_years": 10.0,
+         "payment_per_month": 259.1,
+         "payment_per_check": 119.58
+        }
+       ],
+       "notes": [
+        "Bills and everything else is what is left after the minimum loan payments and the savings steps; it is not a budget.",
+        "401(k), HSA and ESPP money leaves before net pay, so it is listed apart from the split."
+       ],
+       "warnings": []
+      }
+     }
+    ],
+    "citations": [
+     {
+      "doc": "benefits_guide.pdf",
+      "page": 7
+     }
+    ],
+    "usage": []
+   }
+  ]
+ }
+]

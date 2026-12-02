@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 
-from store import DB_PATH, confirm_field, get_fields, ingest_file
+from store import DB_PATH, confirm_field, delete_document, get_fields, get_page, ingest_file, list_documents
 
 ROOT = Path(__file__).resolve().parents[2]
 SAMPLES = ROOT / "samples"
@@ -105,6 +105,21 @@ def test_confirmed_field_survives_reingest(tmp_path):
     ingest_file(offer, db_path=db, force=True)
     again = {f["id"]: f for f in get_fields(doc=offer.name, db_path=db)}
     assert again[field["id"]]["status"] == "confirmed"
+
+
+def test_delete_document_removes_only_that_document(tmp_path):
+    db = tmp_path / "store.sqlite"
+    for name in ("offer_letter.pdf", "pay_stub.pdf"):
+        ingest_file(SAMPLES / name, db)
+    confirm_field("offer_letter.pdf:offer.annual_salary", db_path=db)
+
+    assert delete_document("offer_letter.pdf", db) is True
+    assert [d["doc"] for d in list_documents(db)] == ["pay_stub.pdf"]
+    assert get_fields(doc="offer_letter.pdf", db_path=db) == [] and get_page("offer_letter.pdf", 1, db) is None
+    assert len(get_fields(doc="pay_stub.pdf", db_path=db)) == 2 and get_page("pay_stub.pdf", 1, db)
+    with closing(sqlite3.connect(db)) as con:   # nothing of it is left to search
+        assert con.execute("SELECT count(*) FROM pages_fts WHERE doc = 'offer_letter.pdf'").fetchone()[0] == 0
+    assert delete_document("offer_letter.pdf", db) is False
 
 
 def test_default_store_is_in_ignored_data_folder():

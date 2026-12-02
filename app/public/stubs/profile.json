@@ -1,0 +1,47 @@
+{
+ "filing_status": "single",
+ "city": "Denver",
+ "coverage": "employee_only",
+ "doctor_visits": "rarely",
+ "emergency_fund_months": 3.0,
+ "student_loans": [
+  {
+   "balance": 25000.0,
+   "rate_percent": 4.5,
+   "term_years": 10.0,
+   "type": "federal"
+  }
+ ],
+ "health_plan": null,
+ "retirement_401k_per_year": null,
+ "retirement_401k_percent": null,
+ "retirement_401k_type": "traditional",
+ "espp_percent": 0.0,
+ "hsa_per_year": null,
+ "savings_goal_per_check": 600.0,
+ "age": null,
+ "annual_salary": null,
+ "pay_frequency": null,
+ "bonus_percent": null,
+ "bonus_paid": "yearly",
+ "start_date": null,
+ "extra_pay_per_check": null,
+ "state": "CO",
+ "w4": {
+  "step2_checked": false,
+  "step3_credits": 0.0,
+  "step4a_other_income": 0.0,
+  "step4b_deductions": 0.0,
+  "step4c_extra": 0.0
+ },
+ "co_dr0004_submitted": false,
+ "typed": {
+  "health_plans": [],
+  "match": null,
+  "espp": null,
+  "rsu": null,
+  "bonuses": [],
+  "enrollment_deadline": null
+ },
+ "checklist_done": []
+}

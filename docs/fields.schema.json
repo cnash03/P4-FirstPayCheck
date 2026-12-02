@@ -25,8 +25,8 @@
         },
         "name": { "$ref": "#/$defs/field_name" },
         "value": {
-          "description": "Typed by unit: number for usd_* / percent / months, string for date (YYYY-MM-DD) and enum, boolean for boolean, array of tiers for match_tiers.",
-          "type": ["number", "string", "boolean", "array"]
+          "description": "Typed by unit: number for usd_* / percent / months, string for date (YYYY-MM-DD) and enum, boolean for boolean, array of tiers for match_tiers, object for stock_grant.",
+          "type": ["number", "string", "boolean", "array", "object"]
         },
         "unit": {
           "enum": [
@@ -37,7 +37,8 @@
             "date",
             "boolean",
             "enum",
-            "match_tiers"
+            "match_tiers",
+            "stock_grant"
           ],
           "description": "percent is 0-100, so 6 means 6%."
         },
@@ -84,7 +85,7 @@
         { "const": "benefits.employer_credit", "description": "usd_per_year: a benefits credit, flex dollars or benefits fund toward premiums; 0 when the guide says there is none. benefits_cost." },
         { "const": "benefits.credit_leftover_to", "description": "enum: forfeit | 401k | cash, where an unused credit goes. Only when there is a credit. benefits_cost." },
 
-        { "const": "retirement.match_tiers", "description": "match_tiers: [{\"match_percent\": 100, \"up_to_percent_of_pay\": 6}], one entry per tier; up_to_percent_of_pay is the top of each tier, cumulative. Benefits guide. Examples 3 and 5." },
+        { "const": "retirement.match_tiers", "description": "match_tiers: [{\"match_percent\": 100, \"up_to_percent_of_pay\": 6}], one entry per tier; up_to_percent_of_pay is the top of each tier, cumulative, or null when the match is capped by the IRS deferral limit instead: the whole limit (\"50% of what you put in, up to the IRS limit\"), or the share of it given in up_to_percent_of_irs_limit (\"... up to 50% of the IRS limit\"). max_match_per_year, in dollars, is the most the company adds in a year (\"... up to $6,000 a year\"). Benefits guide. Examples 3 and 5." },
         { "const": "retirement.employer_nonmatch", "description": "usd_per_year: profit sharing or another employer contribution that does not depend on yours; 0 when the guide says there is none. contribution_order." },
 
         { "const": "espp.discount_percent", "description": "percent. Benefits guide. Example 4." },
@@ -97,7 +98,8 @@
         { "const": "enrollment.deadline", "description": "date. Benefits guide. The app's deadline checklist." },
 
         { "const": "paystub.gross_pay", "description": "usd_per_paycheck. Pay stub. Cross-checks salary / pay frequency in Example 1." },
-        { "const": "paystub.pay_date", "description": "date. Pay stub. Cross-checks pay frequency." }
+        { "const": "paystub.pay_date", "description": "date. Pay stub. Cross-checks pay frequency." },
+        { "const": "rsu.grant", "description": "stock_grant: {\"grant_value\": 80000, \"vesting_years\": 3.5, \"vests_per_year\": 1, \"first_vest_months\": 6}. A stock award (RSUs): its value in dollars, the years until all of it has vested, the vesting dates a year, and the months until the first one. The parts are equal. Stock award document or offer letter; also typed in." }
       ]
     }
   },
