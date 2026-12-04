@@ -1,0 +1,52 @@
+[
+ {
+  "doc": "benefits_guide.pdf",
+  "n_pages": 10,
+  "redactions": {
+   "SSN": 0,
+   "ACCOUNT": 0,
+   "DOB": 0,
+   "EMAIL": 0,
+   "EMPLOYEE_ID": 0,
+   "ADDRESS": 0,
+   "PHONE": 0
+  },
+  "ingested_at": "2027-01-04T00:00:00+00:00",
+  "notes": [],
+  "text_pages": 10
+ },
+ {
+  "doc": "offer_letter.pdf",
+  "n_pages": 2,
+  "redactions": {
+   "SSN": 0,
+   "ACCOUNT": 0,
+   "DOB": 0,
+   "EMAIL": 1,
+   "EMPLOYEE_ID": 0,
+   "ADDRESS": 4,
+   "PHONE": 1,
+   "NAME": 2
+  },
+  "ingested_at": "2027-01-04T00:00:00+00:00",
+  "notes": [],
+  "text_pages": 2
+ },
+ {
+  "doc": "pay_stub.pdf",
+  "n_pages": 1,
+  "redactions": {
+   "SSN": 1,
+   "ACCOUNT": 1,
+   "DOB": 1,
+   "EMAIL": 0,
+   "EMPLOYEE_ID": 1,
+   "ADDRESS": 2,
+   "PHONE": 0,
+   "NAME": 1
+  },
+  "ingested_at": "2027-01-04T00:00:00+00:00",
+  "notes": [],
+  "text_pages": 1
+ }
+]
