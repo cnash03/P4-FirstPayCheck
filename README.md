@@ -12,6 +12,7 @@ HR or a licensed advisor.
 
 - **Frontend** (`app/`): Next.js app with the profile quiz, dashboard, what-if sliders, and checklist.
 - **API** (`api/`): FastAPI server; calls the documents and engine code, holds no math itself.
+  Reached only through the app's server, which holds its token.
 - **Documents and retrieval** (`docs/`, `config/`): PDF upload, redaction, parsing, field extraction,
   cited search over a local SQLite store, the glossary, and the tax-year config with sources.
 - **Financial engine and agent** (`engine/`, `agent/`): deterministic, tested calculators and a
@@ -32,12 +33,23 @@ Everything runs on localhost. Uploaded documents stay in the git-ignored `data/`
 
 Run the tests with `pytest`, and the evaluation with `python eval/run.py`.
 
+With the API off, the app still loads every screen from stub JSON; see `app/README.md`. The
+routes and the chat stream the agent plugs into are in `api/README.md`.
+
 ## Privacy
 
 Never commit or paste a real offer letter, pay stub, or benefits guide into this repo or into an AI
 coding tool. Use the synthetic files in `samples/`. A pre-commit check blocks names, salaries, and ID
 numbers, and CI runs the same check on every PR; see `safety/README.md`. The repo is public, so
 anything committed is public.
+
+The API answers only the app's own server, on this computer: every data route needs a token
+the API writes to `data/api_token` on first start, and the browser never holds it. See "Who can
+call it" in `api/README.md`.
+
+Out of the box there is no sign-in: the app is for whoever is at this computer. To have people
+sign in with Google, each with their own documents and profile, and manage who gets in from the
+Google console, follow "Sign in with Google" in `app/README.md`.
 
 Every plan screen and agent answer carries the advisor disclaimer from `safety/disclaimer.json`.
 
