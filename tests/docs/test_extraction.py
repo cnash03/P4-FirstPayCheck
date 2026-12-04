@@ -14,7 +14,7 @@ from cite import check_citations, cite
 from store import get_fields, get_page, ingest_file
 
 SAMPLES = Path(__file__).resolve().parents[2] / "samples"
-DOCS = ["offer_letter", "benefits_guide", "pay_stub"]
+DOCS = ["offer_letter", "benefits_guide", "pay_stub", "pay_stub_payroll"]
 COMPARED = ["value", "unit", "plan", "coverage_tier", "doc", "page"]
 
 
