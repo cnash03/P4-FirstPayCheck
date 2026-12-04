@@ -123,6 +123,7 @@ def _local_tax(city, gross_pay, periods, include_monthly_local_tax, config):
 
 
 def paycheck(annual_salary, pay_frequency, filing_status, *, retirement_401k_percent=0,
+             retirement_401k_per_year=None,
              retirement_401k_type="traditional", pretax_deductions=None, after_tax_deductions=None,
              other_taxable_earnings=None,
              state="CO", city=None, w4=None, co_dr0004_allowance=None, co_dr0004_extra=0,
@@ -130,7 +131,9 @@ def paycheck(annual_salary, pay_frequency, filing_status, *, retirement_401k_per
     """Net pay for one check, with each deduction on its own line.
 
     annual_salary: usd_per_year. pay_frequency: weekly | biweekly | semimonthly | monthly.
-    retirement_401k_percent: 0-100. pretax_deductions: Section 125 amounts per check,
+    retirement_401k_percent: 0-100 of base pay. retirement_401k_per_year: the same choice as
+    dollars a year, spread evenly over the checks; when given, it is used instead of the
+    percent. pretax_deductions: Section 125 amounts per check,
     e.g. {"medical": 62.00}. after_tax_deductions: per check, e.g. {"espp": 346.15}.
     other_taxable_earnings: extra pay per check taxed as regular wages, e.g. unused benefit
     credits paid as cash or a stipend: {"benefits_cash": 53.38}. The 401(k) percent applies
@@ -162,13 +165,22 @@ def paycheck(annual_salary, pay_frequency, filing_status, *, retirement_401k_per
 
     warnings = []
     limit_401k = config.get("retirement.deferral_limit_401k")
-    planned_401k_year = annual_salary * retirement_401k_percent / 100
+    if retirement_401k_per_year is not None:
+        require_non_negative(retirement_401k_per_year=retirement_401k_per_year)
+        planned_401k_year = retirement_401k_per_year
+        wanted_401k = retirement_401k_per_year / periods
+        percent_401k = cents(100 * retirement_401k_per_year / annual_salary) if annual_salary else 0
+        said = f"${planned_401k_year:,.2f} a year is"
+    else:
+        planned_401k_year = annual_salary * retirement_401k_percent / 100
+        wanted_401k = base * retirement_401k_percent / 100
+        percent_401k = retirement_401k_percent
+        said = f"{retirement_401k_percent:g}% of pay is ${planned_401k_year:,.2f} a year,"
     if planned_401k_year > limit_401k:
-        warnings.append(f"{retirement_401k_percent:g}% of pay is ${planned_401k_year:,.2f} a year, over the "
-                        f"${limit_401k:,} 401(k) limit; contributions stop once the year's total reaches it "
-                        "(pass ytd_401k to see a later check).")
+        warnings.append(f"{said} over the ${limit_401k:,} 401(k) limit; contributions stop once the year's "
+                        "total reaches it (pass ytd_401k to see a later check).")
     limit_left = max(0, limit_401k - ytd_401k)
-    contribution_401k = cents(min(base * retirement_401k_percent / 100, limit_left))
+    contribution_401k = cents(min(wanted_401k, limit_left, base))
     pretax_401k = contribution_401k if retirement_401k_type == "traditional" else 0.0
     roth_401k = contribution_401k - pretax_401k
 
@@ -194,9 +206,10 @@ def paycheck(annual_salary, pay_frequency, filing_status, *, retirement_401k_per
 
     lines = []
     if pretax_401k:
-        lines.append(("401k_traditional", f"401(k) {retirement_401k_percent:g}% pre-tax", pretax_401k, "pretax"))
+        lines.append(("401k_traditional", f"401(k) {percent_401k:g}% pre-tax", pretax_401k, "pretax"))
     for name, amount in pretax_deductions.items():
-        lines.append((name, f"{name.replace('_', ' ').capitalize()}, pre-tax (Section 125)", cents(amount), "pretax"))
+        label = "HSA" if name == "hsa" else name.replace("_", " ").capitalize()
+        lines.append((name, f"{label}, pre-tax (Section 125)", cents(amount), "pretax"))
     lines += [
         ("federal_withholding", "Federal income tax withholding", federal["amount"], "tax"),
         ("social_security", "Social Security", social_security, "tax"),
@@ -207,11 +220,14 @@ def paycheck(annual_salary, pay_frequency, filing_status, *, retirement_401k_per
     if local:
         lines.append(("local_occupational_tax", f"{city} occupational privilege tax", local, "tax"))
     if roth_401k:
-        lines.append(("401k_roth", f"Roth 401(k) {retirement_401k_percent:g}% after-tax", cents(roth_401k), "after_tax"))
+        lines.append(("401k_roth", f"Roth 401(k) {percent_401k:g}% after-tax", cents(roth_401k), "after_tax"))
     for name, amount in after_tax_deductions.items():
-        lines.append((name, f"{name.replace('_', ' ').capitalize()}, after-tax", cents(amount), "after_tax"))
+        label = "ESPP" if name == "espp" else name.replace("_", " ").capitalize()
+        lines.append((name, f"{label}, after-tax", cents(amount), "after_tax"))
 
     net = cents(gross - sum(amount for _, _, amount, _ in lines))
+    if net < 0:
+        warnings.append("The deductions come to more than this paycheck. Lower the 401(k) or check the amounts.")
     notes = [
         "Withholding estimates, not the final tax bill; W-4 choices change the federal line.",
         "The traditional 401(k) lowers income tax but still pays Social Security, Medicare and FAMLI.",
@@ -232,6 +248,9 @@ def paycheck(annual_salary, pay_frequency, filing_status, *, retirement_401k_per
         "deductions": {i: amount for i, _, amount, _ in lines},
         "net_pay": net,
         "net_pay_without_monthly_local_tax": cents(net + local),
+        # The 401(k) choice every way a screen shows it: this check, the year, and as % of pay.
+        "retirement_401k": {"per_check": contribution_401k, "per_year": cents(min(planned_401k_year, limit_401k)),
+                            "percent_of_pay": percent_401k, "limit_per_year": limit_401k},
         "federal_marginal_rate": federal["marginal_rate"],
         "federal_worksheet": federal["worksheet"],
         "colorado_worksheet": colorado["worksheet"],

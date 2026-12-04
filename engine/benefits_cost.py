@@ -29,6 +29,28 @@ def hsa_limit(coverage, age=None, config=None):
     return limit
 
 
+def hsa_election(wanted_per_year, pay_frequency, coverage, employer_hsa_annual=0, age=None, config=None):
+    """Your own HSA contribution through payroll, for a year and for a check.
+
+    wanted_per_year: usd, what you choose to put in. The IRS limit counts the company's money
+    too, so what you can add is the limit minus employer_hsa_annual; a choice above that room
+    is held to it. Returns the amounts and the room, so a screen can show both.
+    """
+    config = resolve(config)
+    require_non_negative(wanted_per_year=wanted_per_year, employer_hsa_annual=employer_hsa_annual)
+    limit = hsa_limit(coverage, age, config)
+    room = max(0, limit - employer_hsa_annual)
+    per_year = min(wanted_per_year, room)
+    return {
+        "per_year": cents(per_year),
+        "per_check": cents(per_year / periods_per_year(pay_frequency, config)),
+        "room_per_year": cents(room),
+        "limit_per_year": limit,
+        "employer_per_year": cents(employer_hsa_annual),
+        "held_to_the_room": wanted_per_year > room,
+    }
+
+
 def hsa_tax_rate(annual_salary, filing_status, federal_marginal_rate=None, config=None):
     """Combined rate saved on a payroll HSA dollar: federal bracket + Colorado + FICA.
 
