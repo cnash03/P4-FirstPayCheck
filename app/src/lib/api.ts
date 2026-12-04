@@ -6,6 +6,7 @@
 
 import type {
   ChatEvent,
+  ChatTurn,
   Field,
   FieldValue,
   IngestSummary,
@@ -221,12 +222,16 @@ type StubChat = { question: string; events: ChatEvent[] }[];
 
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/** Ask a question; yields the agent's events as they arrive (the contract in api/chat.py). */
-export async function* ask(question: string): AsyncGenerator<ChatEvent> {
+/** The API takes at most this many earlier messages (api/main.py, Question.history). */
+export const CHAT_HISTORY_LIMIT = 20;
+
+/** Ask a question after the conversation so far; yields the agent's events as they arrive (the
+ * contract in api/chat.py). history is kept in memory by the chat panel, never in browser storage. */
+export async function* ask(question: string, history: ChatTurn[] = []): AsyncGenerator<ChatEvent> {
   const response = await call("/chat", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ question }),
+    body: JSON.stringify({ question, history: history.slice(-CHAT_HISTORY_LIMIT) }),
   });
   if (!response) {
     yield* stubAnswer(question);

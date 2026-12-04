@@ -445,6 +445,9 @@ export type GlossaryTerm = { term: string; aliases: string[]; definition: string
 
 export type ToolCall = { name: string; args: Record<string, unknown>; result: unknown };
 
+/** One earlier message, sent with a new question so a follow-up makes sense. Memory only. */
+export type ChatTurn = { role: "user" | "assistant"; content: string };
+
 export type ChatEvent =
   | { type: "tool_call"; id: string; name: string; args: Record<string, unknown> }
   | { type: "tool_result"; id: string; name: string; result: unknown }
