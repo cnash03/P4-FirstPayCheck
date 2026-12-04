@@ -633,6 +633,14 @@
       "per_year": 0.0
      }
     ],
+    "roth_ira_income": {
+     "modified_agi": 90000,
+     "filing_status": "single",
+     "phaseout_start": 153000,
+     "phaseout_end": 168000,
+     "limit_per_year": 7500,
+     "under_phaseout": true
+    },
     "left_over_per_check": 0.0,
     "warnings": [],
     "sources": [

@@ -10,6 +10,12 @@
   },
 
   "federal": {
+    "student_loan_interest_deduction_max": {
+      "value": 2500,
+      "note": "Most student loan interest deductible in a year; it phases out with income.",
+      "source": "https://www.irs.gov/taxtopics/tc456",
+      "tax_year": 2026
+    },
     "withholding": {
       "supplemental_rate": {
         "value": 0.22,
@@ -147,6 +153,7 @@
 
   "planning": {
     "emergency_fund_target_months": { "value": 3, "note": "Rule of thumb, not a tax rule: months of expenses saved before the ESPP, Roth IRA or extra 401(k).", "source": "FirstPaycheck proposal, contribution order (Appendix A examples 3-5)", "tax_year": 2026 },
-    "max_employer_stock_percent": { "value": 10, "note": "Rule of thumb, not a tax rule: keep employer stock to about this share of investments.", "source": "FirstPaycheck proposal, Appendix A example 4 sell-or-hold rule of thumb; eval/cases/ex4-espp.json", "tax_year": 2026 }
+    "max_employer_stock_percent": { "value": 10, "note": "Rule of thumb, not a tax rule: keep employer stock to about this share of investments.", "source": "FirstPaycheck proposal, Appendix A example 4 sell-or-hold rule of thumb; eval/cases/ex4-espp.json", "tax_year": 2026 },
+    "assumed_stock_return_percent": { "value": 7, "note": "Rule of thumb, not a tax rule: an assumed long-run stock return, only for comparing against a loan's rate. Not guaranteed.", "source": "FirstPaycheck proposal, Appendix A example 5; eval/cases/ex5-loans-vs-invest.json", "tax_year": 2026 }
   }
 }

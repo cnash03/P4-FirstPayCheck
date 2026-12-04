@@ -176,6 +176,10 @@ finds, quoted with their pages and not interpreted. To plug the real agent in, w
 `agent(question, profile, db_path)` that yields these events, add it to `AGENTS` in
 `api/chat.py`, and set `FIRSTPAYCHECK_AGENT` to its name.
 
+The real agent is registered as `claude` (`agent/loop.py`, see `agent/README.md`):
+`FIRSTPAYCHECK_AGENT=claude uvicorn api.main:app`. Its `done` also carries `model` and
+`blocked_calls` (calculator attempts that waited on a missing value). The stub stays the default.
+
 ## Debug log
 
 ```bash
