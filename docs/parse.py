@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 from pypdf import PdfReader
-from pypdf.errors import PdfReadError
+from pypdf.errors import DependencyError, PdfReadError
 
 
 class Page(NamedTuple):
@@ -49,6 +49,10 @@ def parse_pdf(path):
                  for i, p in enumerate(reader.pages, start=1)]
     except PdfReadError as e:
         raise ParseError(f"{path}: not a readable PDF ({e})") from e
+    except DependencyError as e:
+        # An AES-encrypted PDF needs the cryptography package (requirements.txt) even when it
+        # opens without a password.
+        raise ParseError(f"{path}: the PDF is encrypted and cannot be opened here ({e})") from e
 
     for p in pages:
         if not p.text:

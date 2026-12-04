@@ -149,6 +149,7 @@ def contribution_order(annual_salary, pay_frequency, match_tiers, savings_goal_p
     gross = cents(annual_salary / periods)
     remaining = cents(savings_goal_per_check)
     steps, warnings = [], []
+    roth_income = None
 
     def add(step_id, label, amount, note=None):
         nonlocal remaining
@@ -215,6 +216,9 @@ def contribution_order(annual_salary, pay_frequency, match_tiers, savings_goal_p
         # 4. Roth IRA.
         magi = annual_salary if modified_agi is None else modified_agi
         roth_limit = roth_ira_limit(magi, filing_status, age, config)
+        start, end = config.get("retirement.roth_ira_phaseout")[filing_status]
+        roth_income = {"modified_agi": magi, "filing_status": filing_status, "phaseout_start": start,
+                       "phaseout_end": end, "limit_per_year": roth_limit, "under_phaseout": magi <= start}
         if roth_limit == 0:
             warnings.append("Income is over the Roth IRA limit; a backdoor Roth or Roth 401(k) is the usual alternative.")
         add("roth_ira", "Roth IRA (opened outside work)", roth_limit / periods,
@@ -238,6 +242,8 @@ def contribution_order(annual_salary, pay_frequency, match_tiers, savings_goal_p
         "employer_401k_total_per_year": cents(annual_salary * match_pct / 100 + employer_nonmatch_annual),
         "your_401k_room_per_year": cents(regular_room + catch_up),
         "steps": steps,
+        # The Roth IRA income check (None while the emergency fund comes first).
+        "roth_ira_income": roth_income,
         "left_over_per_check": remaining,
         "warnings": warnings,
         "sources": [config.source("retirement.deferral_limit_401k"), config.source("retirement.ira_limit"),

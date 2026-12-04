@@ -6,6 +6,7 @@ safety/injection/*                 # synthetic benefits guide with planted instr
 tests/*                            # fake names, SSNs and addresses that the redaction tests use
 eval/cases/*                       # expected answers built on the synthetic documents
 eval/profiles/*                    # synthetic and rounded new-hire profiles
+app/public/stubs/*                 # API responses for the synthetic documents (python -m api.make_stubs)
 docs/fields.schema.json            # example field quotes the synthetic offer's $90,000 salary
 docs/redact.py                     # patterns and examples of what to redact
 safety/check_private.py            # the checker's own patterns

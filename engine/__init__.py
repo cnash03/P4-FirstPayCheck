@@ -9,10 +9,11 @@ from .bonus import bonus, bonuses
 from .config import load_config
 from .contribution_order import contribution_order
 from .espp import espp
+from .loan_vs_invest import loan_vs_invest
 from .paycheck import paycheck
 from .rsu import rsu
 from .split import paycheck_split
 from .timeline import timeline
 
-__all__ = ["benefits_cost", "bonus", "bonuses", "contribution_order", "espp", "load_config", "paycheck",
+__all__ = ["benefits_cost", "bonus", "bonuses", "contribution_order", "espp", "load_config", "loan_vs_invest", "paycheck",
            "paycheck_split", "rsu", "timeline"]

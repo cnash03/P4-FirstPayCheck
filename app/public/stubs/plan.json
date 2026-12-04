@@ -1,0 +1,2733 @@
+{
+ "profile": {
+  "filing_status": "single",
+  "city": "Denver",
+  "coverage": "employee_only",
+  "doctor_visits": "rarely",
+  "emergency_fund_months": 3.0,
+  "student_loans": [
+   {
+    "balance": 25000.0,
+    "rate_percent": 4.5,
+    "term_years": 10.0,
+    "type": "federal"
+   }
+  ],
+  "health_plan": null,
+  "retirement_401k_per_year": null,
+  "retirement_401k_percent": null,
+  "retirement_401k_type": "traditional",
+  "espp_percent": 0.0,
+  "hsa_per_year": null,
+  "savings_goal_per_check": 600.0,
+  "age": null,
+  "annual_salary": null,
+  "pay_frequency": null,
+  "bonus_percent": null,
+  "bonus_paid": "yearly",
+  "start_date": null,
+  "extra_pay_per_check": null,
+  "state": "CO",
+  "w4": {
+   "step2_checked": false,
+   "step3_credits": 0.0,
+   "step4a_other_income": 0.0,
+   "step4b_deductions": 0.0,
+   "step4c_extra": 0.0
+  },
+  "co_dr0004_submitted": false,
+  "typed": {
+   "health_plans": [],
+   "match": null,
+   "espp": null,
+   "rsu": null,
+   "bonuses": [],
+   "enrollment_deadline": null
+  },
+  "checklist_done": []
+ },
+ "controls": {
+  "health_plan": "HDHP with HSA",
+  "health_plans": [
+   "HDHP with HSA",
+   "PPO 1500",
+   "PPO 750"
+  ],
+  "retirement_401k": {
+   "per_year": 5400.0,
+   "per_check": 207.69,
+   "percent_of_pay": 6.0,
+   "limit_per_year": 24500,
+   "full_match_per_year": 5400.0,
+   "full_match_at_irs_limit": false,
+   "match_per_year": 2700.0,
+   "type": "traditional"
+  },
+  "espp_percent": 0.0,
+  "espp_max_percent": 15,
+  "hsa": {
+   "eligible": true,
+   "per_year": 0.0,
+   "per_check": 0.0,
+   "room_per_year": 3900.0,
+   "limit_per_year": 4400,
+   "employer_per_year": 500.0,
+   "held_to_the_room": false
+  },
+  "espp_offered": true,
+  "savings_goal_per_check": 600.0
+ },
+ "ready": {
+  "documents": 3,
+  "fields_total": 51,
+  "fields_confirmed": 51,
+  "quiz": true
+ },
+ "sections": {
+  "paycheck": {
+   "status": "ok",
+   "calculator": "paycheck",
+   "result": {
+    "tax_year": 2026,
+    "pay_frequency": "biweekly",
+    "periods_per_year": 26,
+    "base_pay": 3461.54,
+    "other_taxable_earnings": {},
+    "gross_pay": 3461.54,
+    "income_tax_wages": 3235.85,
+    "fica_wages": 3443.54,
+    "lines": [
+     {
+      "id": "401k_traditional",
+      "label": "401(k) 6% pre-tax",
+      "amount": 207.69,
+      "kind": "pretax"
+     },
+     {
+      "id": "medical",
+      "label": "Medical, pre-tax (Section 125)",
+      "amount": 18.0,
+      "kind": "pretax"
+     },
+     {
+      "id": "federal_withholding",
+      "label": "Federal income tax withholding",
+      "amount": 372.27,
+      "kind": "tax"
+     },
+     {
+      "id": "social_security",
+      "label": "Social Security",
+      "amount": 213.5,
+      "kind": "tax"
+     },
+     {
+      "id": "medicare",
+      "label": "Medicare",
+      "amount": 49.93,
+      "kind": "tax"
+     },
+     {
+      "id": "colorado_withholding",
+      "label": "Colorado income tax withholding",
+      "amount": 133.07,
+      "kind": "tax"
+     },
+     {
+      "id": "colorado_famli",
+      "label": "Colorado FAMLI",
+      "amount": 15.15,
+      "kind": "tax"
+     },
+     {
+      "id": "local_occupational_tax",
+      "label": "Denver occupational privilege tax",
+      "amount": 5.75,
+      "kind": "tax"
+     }
+    ],
+    "deductions": {
+     "401k_traditional": 207.69,
+     "medical": 18.0,
+     "federal_withholding": 372.27,
+     "social_security": 213.5,
+     "medicare": 49.93,
+     "colorado_withholding": 133.07,
+     "colorado_famli": 15.15,
+     "local_occupational_tax": 5.75
+    },
+    "net_pay": 2446.18,
+    "net_pay_without_monthly_local_tax": 2451.93,
+    "retirement_401k": {
+     "per_check": 207.69,
+     "per_year": 5400.0,
+     "percent_of_pay": 6.0,
+     "limit_per_year": 24500
+    },
+    "federal_marginal_rate": 0.22,
+    "federal_worksheet": {
+     "1a_wages_per_period": 3235.85,
+     "1b_periods": 26,
+     "1c_annual_wages": 84132.1,
+     "1g": 8600,
+     "1i_adjusted_annual_wage": 75532.1,
+     "2b_row_at_least": 57900,
+     "2c_row_base_tax": 5800.0,
+     "2d_row_rate": 0.22,
+     "2g_tentative_annual": 9679.06,
+     "2h_tentative_per_period": 372.27,
+     "3c_after_credits": 372.27,
+     "4b_withhold": 372.27
+    },
+    "colorado_worksheet": {
+     "1c_annual_wages": 84132.1,
+     "2a_allowance": 5500,
+     "2b_taxable": 78632.1,
+     "2c_annual_tax": 3459.81,
+     "2d_per_period": 133.07,
+     "2f_withhold": 133.07
+    },
+    "notes": [
+     "Withholding estimates, not the final tax bill; W-4 choices change the federal line.",
+     "The traditional 401(k) lowers income tax but still pays Social Security, Medicare and FAMLI.",
+     "Denver occupational privilege tax is $5.75 a month, taken from one check a month; checks without it are $5.75 higher."
+    ],
+    "warnings": [],
+    "sources": [
+     {
+      "source": "https://www.irs.gov/pub/irs-pdf/p15t.pdf (2026) Percentage Method Tables for Automated Payroll Systems, p. 12. Married filing separately uses the Single rows.",
+      "tax_year": 2026
+     },
+     {
+      "source": "https://tax.colorado.gov/sites/default/files/documents/DR_1098_Colorado_Withholding_Worksheet_for_Employees.pdf (DR 1098 10/21/25) line 2c",
+      "tax_year": 2026
+     },
+     {
+      "source": "https://www.ssa.gov/oact/cola/cbb.html",
+      "tax_year": 2026
+     },
+     {
+      "source": "https://famli.colorado.gov/individuals-and-families/how-famli-works/premium-and-benefits-calculator",
+      "tax_year": 2026
+     }
+    ]
+   },
+   "inputs": [
+    {
+     "name": "offer.annual_salary",
+     "plan": null,
+     "coverage_tier": null,
+     "value": 90000,
+     "unit": "usd_per_year",
+     "field_id": "offer_letter.pdf:offer.annual_salary",
+     "doc": "offer_letter.pdf",
+     "page": 1,
+     "cite": "[offer_letter.pdf p1]"
+    },
+    {
+     "name": "offer.pay_frequency",
+     "plan": null,
+     "coverage_tier": null,
+     "value": "biweekly",
+     "unit": "enum",
+     "field_id": "offer_letter.pdf:offer.pay_frequency",
+     "doc": "offer_letter.pdf",
+     "page": 1,
+     "cite": "[offer_letter.pdf p1]"
+    },
+    {
+     "name": "health.premium",
+     "plan": "HDHP with HSA",
+     "coverage_tier": "employee_only",
+     "value": 18.0,
+     "unit": "usd_per_paycheck",
+     "field_id": "benefits_guide.pdf:health.premium:HDHP with HSA:employee_only",
+     "doc": "benefits_guide.pdf",
+     "page": 4,
+     "cite": "[benefits_guide.pdf p4]"
+    }
+   ],
+   "args": {
+    "annual_salary": 90000,
+    "pay_frequency": "biweekly",
+    "filing_status": "single",
+    "retirement_401k_per_year": 5400.0,
+    "retirement_401k_type": "traditional",
+    "pretax_deductions": {
+     "medical": 18.0
+    },
+    "after_tax_deductions": {},
+    "other_taxable_earnings": {},
+    "state": "CO",
+    "city": "Denver",
+    "w4": {
+     "step2_checked": false,
+     "step3_credits": 0.0,
+     "step4a_other_income": 0.0,
+     "step4b_deductions": 0.0,
+     "step4c_extra": 0.0
+    }
+   }
+  },
+  "benefits": {
+   "status": "ok",
+   "calculator": "benefits_cost",
+   "result": {
+    "tax_year": 2026,
+    "coverage": "employee_only",
+    "periods_per_year": 26,
+    "plans": [
+     {
+      "name": "HDHP with HSA",
+      "hsa_eligible": true,
+      "premiums_per_year": 468.0,
+      "employer_hsa_per_year": 500.0,
+      "employer_hsa_per_check": 19.23,
+      "low_use_year": -32.0,
+      "high_use_year": 6468.0
+     },
+     {
+      "name": "PPO 1500",
+      "hsa_eligible": false,
+      "premiums_per_year": 988.0,
+      "employer_hsa_per_year": 0.0,
+      "employer_hsa_per_check": 0.0,
+      "low_use_year": 988.0,
+      "high_use_year": 5988.0
+     },
+     {
+      "name": "PPO 750",
+      "hsa_eligible": false,
+      "premiums_per_year": 1612.0,
+      "employer_hsa_per_year": 0.0,
+      "employer_hsa_per_check": 0.0,
+      "low_use_year": 1612.0,
+      "high_use_year": 5112.0
+     }
+    ],
+    "cheapest_low_use": "HDHP with HSA",
+    "cheapest_high_use": "PPO 750",
+    "notes": [
+     "Low-use year: preventive care only, $0 out of pocket. High-use year: claims reach each plan's out-of-pocket max.",
+     "Company HSA money counts only on the HSA plan. You cannot have a health FSA and an HSA at the same time."
+    ],
+    "sources": [
+     {
+      "source": "https://www.irs.gov/pub/irs-drop/rp-25-19.pdf",
+      "tax_year": 2026
+     }
+    ],
+    "hsa": {
+     "plan": "HDHP with HSA",
+     "annual_limit": 4400,
+     "own_room_per_year": 3900.0,
+     "own_room_per_check": 150.0,
+     "tax_rates": {
+      "federal": 0.22,
+      "colorado": 0.044,
+      "social_security": 0.062,
+      "medicare": 0.0145,
+      "total": 0.3405
+     },
+     "tax_savings_at_max": 1327.95
+    }
+   },
+   "inputs": [
+    {
+     "name": "offer.annual_salary",
+     "plan": null,
+     "coverage_tier": null,
+     "value": 90000,
+     "unit": "usd_per_year",
+     "field_id": "offer_letter.pdf:offer.annual_salary",
+     "doc": "offer_letter.pdf",
+     "page": 1,
+     "cite": "[offer_letter.pdf p1]"
+    },
+    {
+     "name": "offer.pay_frequency",
+     "plan": null,
+     "coverage_tier": null,
+     "value": "biweekly",
+     "unit": "enum",
+     "field_id": "offer_letter.pdf:offer.pay_frequency",
+     "doc": "offer_letter.pdf",
+     "page": 1,
+     "cite": "[offer_letter.pdf p1]"
+    },
+    {
+     "name": "health.plan_type",
+     "plan": "HDHP with HSA",
+     "coverage_tier": null,
+     "value": "hdhp",
+     "unit": "enum",
+     "field_id": "benefits_guide.pdf:health.plan_type:HDHP with HSA",
+     "doc": "benefits_guide.pdf",
+     "page": 3,
+     "cite": "[benefits_guide.pdf p3]"
+    },
+    {
+     "name": "health.premium",
+     "plan": "HDHP with HSA",
+     "coverage_tier": "employee_only",
+     "value": 18.0,
+     "unit": "usd_per_paycheck",
+     "field_id": "benefits_guide.pdf:health.premium:HDHP with HSA:employee_only",
+     "doc": "benefits_guide.pdf",
+     "page": 4,
+     "cite": "[benefits_guide.pdf p4]"
+    },
+    {
+     "name": "health.deductible",
+     "plan": "HDHP with HSA",
+     "coverage_tier": "employee_only",
+     "value": 3400,
+     "unit": "usd_per_year",
+     "field_id": "benefits_guide.pdf:health.deductible:HDHP with HSA:employee_only",
+     "doc": "benefits_guide.pdf",
+     "page": 4,
+     "cite": "[benefits_guide.pdf p4]"
+    },
+    {
+     "name": "health.out_of_pocket_max",
+     "plan": "HDHP with HSA",
+     "coverage_tier": "employee_only",
+     "value": 6500,
+     "unit": "usd_per_year",
+     "field_id": "benefits_guide.pdf:health.out_of_pocket_max:HDHP with HSA:employee_only",
+     "doc": "benefits_guide.pdf",
+     "page": 4,
+     "cite": "[benefits_guide.pdf p4]"
+    },
+    {
+     "name": "health.employer_hsa_contribution",
+     "plan": "HDHP with HSA",
+     "coverage_tier": "employee_only",
+     "value": 500,
+     "unit": "usd_per_year",
+     "field_id": "benefits_guide.pdf:health.employer_hsa_contribution:HDHP with HSA:employee_only",
+     "doc": "benefits_guide.pdf",
+     "page": 5,
+     "cite": "[benefits_guide.pdf p5]"
+    },
+    {
+     "name": "health.coinsurance_percent",
+     "plan": "HDHP with HSA",
+     "coverage_tier": null,
+     "value": 10,
+     "unit": "percent",
+     "field_id": "benefits_guide.pdf:health.coinsurance_percent:HDHP with HSA",
+     "doc": "benefits_guide.pdf",
+     "page": 4,
+     "cite": "[benefits_guide.pdf p4]"
+    },
+    {
+     "name": "health.plan_type",
+     "plan": "PPO 1500",
+     "coverage_tier": null,
+     "value": "ppo",
+     "unit": "enum",
+     "field_id": "benefits_guide.pdf:health.plan_type:PPO 1500",
+     "doc": "benefits_guide.pdf",
+     "page": 3,
+     "cite": "[benefits_guide.pdf p3]"
+    },
+    {
+     "name": "health.premium",
+     "plan": "PPO 1500",
+     "coverage_tier": "employee_only",
+     "value": 38.0,
+     "unit": "usd_per_paycheck",
+     "field_id": "benefits_guide.pdf:health.premium:PPO 1500:employee_only",
+     "doc": "benefits_guide.pdf",
+     "page": 4,
+     "cite": "[benefits_guide.pdf p4]"
+    },
+    {
+     "name": "health.deductible",
+     "plan": "PPO 1500",
+     "coverage_tier": "employee_only",
+     "value": 1500,
+     "unit": "usd_per_year",
+     "field_id": "benefits_guide.pdf:health.deductible:PPO 1500:employee_only",
+     "doc": "benefits_guide.pdf",
+     "page": 4,
+     "cite": "[benefits_guide.pdf p4]"
+    },
+    {
+     "name": "health.out_of_pocket_max",
+     "plan": "PPO 1500",
+     "coverage_tier": "employee_only",
+     "value": 5000,
+     "unit": "usd_per_year",
+     "field_id": "benefits_guide.pdf:health.out_of_pocket_max:PPO 1500:employee_only",
+     "doc": "benefits_guide.pdf",
+     "page": 4,
+     "cite": "[benefits_guide.pdf p4]"
+    },
+    {
+     "name": "health.coinsurance_percent",
+     "plan": "PPO 1500",
+     "coverage_tier": null,
+     "value": 20,
+     "unit": "percent",
+     "field_id": "benefits_guide.pdf:health.coinsurance_percent:PPO 1500",
+     "doc": "benefits_guide.pdf",
+     "page": 4,
+     "cite": "[benefits_guide.pdf p4]"
+    },
+    {
+     "name": "health.plan_type",
+     "plan": "PPO 750",
+     "coverage_tier": null,
+     "value": "ppo",
+     "unit": "enum",
+     "field_id": "benefits_guide.pdf:health.plan_type:PPO 750",
+     "doc": "benefits_guide.pdf",
+     "page": 3,
+     "cite": "[benefits_guide.pdf p3]"
+    },
+    {
+     "name": "health.premium",
+     "plan": "PPO 750",
+     "coverage_tier": "employee_only",
+     "value": 62.0,
+     "unit": "usd_per_paycheck",
+     "field_id": "benefits_guide.pdf:health.premium:PPO 750:employee_only",
+     "doc": "benefits_guide.pdf",
+     "page": 4,
+     "cite": "[benefits_guide.pdf p4]"
+    },
+    {
+     "name": "health.deductible",
+     "plan": "PPO 750",
+     "coverage_tier": "employee_only",
+     "value": 750,
+     "unit": "usd_per_year",
+     "field_id": "benefits_guide.pdf:health.deductible:PPO 750:employee_only",
+     "doc": "benefits_guide.pdf",
+     "page": 4,
+     "cite": "[benefits_guide.pdf p4]"
+    },
+    {
+     "name": "health.out_of_pocket_max",
+     "plan": "PPO 750",
+     "coverage_tier": "employee_only",
+     "value": 3500,
+     "unit": "usd_per_year",
+     "field_id": "benefits_guide.pdf:health.out_of_pocket_max:PPO 750:employee_only",
+     "doc": "benefits_guide.pdf",
+     "page": 4,
+     "cite": "[benefits_guide.pdf p4]"
+    },
+    {
+     "name": "health.coinsurance_percent",
+     "plan": "PPO 750",
+     "coverage_tier": null,
+     "value": 20,
+     "unit": "percent",
+     "field_id": "benefits_guide.pdf:health.coinsurance_percent:PPO 750",
+     "doc": "benefits_guide.pdf",
+     "page": 4,
+     "cite": "[benefits_guide.pdf p4]"
+    },
+    {
+     "name": "benefits.employer_credit",
+     "plan": null,
+     "coverage_tier": null,
+     "value": 0,
+     "unit": "usd_per_year",
+     "field_id": "benefits_guide.pdf:benefits.employer_credit",
+     "doc": "benefits_guide.pdf",
+     "page": 4,
+     "cite": "[benefits_guide.pdf p4]"
+    }
+   ],
+   "args": {
+    "plans": [
+     {
+      "name": "HDHP with HSA",
+      "premium_per_check": 18.0,
+      "deductible": 3400,
+      "out_of_pocket_max": 6500,
+      "hsa_eligible": true,
+      "employer_hsa_annual": 500,
+      "coinsurance_percent": 10
+     },
+     {
+      "name": "PPO 1500",
+      "premium_per_check": 38.0,
+      "deductible": 1500,
+      "out_of_pocket_max": 5000,
+      "hsa_eligible": false,
+      "coinsurance_percent": 20
+     },
+     {
+      "name": "PPO 750",
+      "premium_per_check": 62.0,
+      "deductible": 750,
+      "out_of_pocket_max": 3500,
+      "hsa_eligible": false,
+      "coinsurance_percent": 20
+     }
+    ],
+    "pay_frequency": "biweekly",
+    "coverage": "employee_only",
+    "annual_salary": 90000,
+    "filing_status": "single",
+    "age": null,
+    "employer_credit_annual": 0,
+    "leftover_credit_to": "forfeit"
+   },
+   "highlight": {
+    "doctor_visits": "rarely",
+    "basis": "low_use",
+    "plan": "HDHP with HSA"
+   }
+  },
+  "contribution_order": {
+   "status": "ok",
+   "calculator": "contribution_order",
+   "result": {
+    "tax_year": 2026,
+    "periods_per_year": 26,
+    "gross_pay": 3461.54,
+    "full_match_contribution_percent": 6.0,
+    "full_match_contribution_per_year": 5400.0,
+    "full_match_at_irs_limit": false,
+    "match_percent_of_pay": 3.0,
+    "match_per_check": 103.85,
+    "match_per_year": 2700.0,
+    "employer_nonmatch_per_check": 0.0,
+    "employer_nonmatch_per_year": 0.0,
+    "employer_401k_total_per_year": 2700.0,
+    "your_401k_room_per_year": 24500.0,
+    "steps": [
+     {
+      "step": 1,
+      "id": "401k_to_match",
+      "label": "401(k) at 6% of pay for the full match",
+      "per_check": 207.69,
+      "per_year": 5400.0
+     },
+     {
+      "step": 2,
+      "id": "hsa",
+      "label": "HSA (your own money, through payroll)",
+      "per_check": 150.0,
+      "per_year": 3900.0
+     },
+     {
+      "step": 3,
+      "id": "roth_ira",
+      "label": "Roth IRA (opened outside work)",
+      "per_check": 242.31,
+      "per_year": 6300.06,
+      "note": "Not a payroll deduction: set this aside each payday."
+     },
+     {
+      "step": 4,
+      "id": "extra_401k",
+      "label": "Extra 401(k)",
+      "per_check": 0.0,
+      "per_year": 0.0
+     }
+    ],
+    "roth_ira_income": {
+     "modified_agi": 90000,
+     "filing_status": "single",
+     "phaseout_start": 153000,
+     "phaseout_end": 168000,
+     "limit_per_year": 7500,
+     "under_phaseout": true
+    },
+    "left_over_per_check": 0.0,
+    "warnings": [],
+    "sources": [
+     {
+      "source": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500",
+      "tax_year": 2026
+     },
+     {
+      "source": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500",
+      "tax_year": 2026
+     },
+     {
+      "source": "https://www.irs.gov/pub/irs-drop/rp-25-19.pdf",
+      "tax_year": 2026
+     }
+    ]
+   },
+   "inputs": [
+    {
+     "name": "offer.annual_salary",
+     "plan": null,
+     "coverage_tier": null,
+     "value": 90000,
+     "unit": "usd_per_year",
+     "field_id": "offer_letter.pdf:offer.annual_salary",
+     "doc": "offer_letter.pdf",
+     "page": 1,
+     "cite": "[offer_letter.pdf p1]"
+    },
+    {
+     "name": "offer.pay_frequency",
+     "plan": null,
+     "coverage_tier": null,
+     "value": "biweekly",
+     "unit": "enum",
+     "field_id": "offer_letter.pdf:offer.pay_frequency",
+     "doc": "offer_letter.pdf",
+     "page": 1,
+     "cite": "[offer_letter.pdf p1]"
+    },
+    {
+     "name": "health.plan_type",
+     "plan": "HDHP with HSA",
+     "coverage_tier": null,
+     "value": "hdhp",
+     "unit": "enum",
+     "field_id": "benefits_guide.pdf:health.plan_type:HDHP with HSA",
+     "doc": "benefits_guide.pdf",
+     "page": 3,
+     "cite": "[benefits_guide.pdf p3]"
+    },
+    {
+     "name": "health.employer_hsa_contribution",
+     "plan": "HDHP with HSA",
+     "coverage_tier": "employee_only",
+     "value": 500,
+     "unit": "usd_per_year",
+     "field_id": "benefits_guide.pdf:health.employer_hsa_contribution:HDHP with HSA:employee_only",
+     "doc": "benefits_guide.pdf",
+     "page": 5,
+     "cite": "[benefits_guide.pdf p5]"
+    },
+    {
+     "name": "retirement.match_tiers",
+     "plan": null,
+     "coverage_tier": null,
+     "value": [
+      {
+       "match_percent": 50,
+       "up_to_percent_of_pay": 6
+      }
+     ],
+     "unit": "match_tiers",
+     "field_id": "benefits_guide.pdf:retirement.match_tiers",
+     "doc": "benefits_guide.pdf",
+     "page": 7,
+     "cite": "[benefits_guide.pdf p7]"
+    },
+    {
+     "name": "retirement.employer_nonmatch",
+     "plan": null,
+     "coverage_tier": null,
+     "value": 0,
+     "unit": "usd_per_year",
+     "field_id": "benefits_guide.pdf:retirement.employer_nonmatch",
+     "doc": "benefits_guide.pdf",
+     "page": 7,
+     "cite": "[benefits_guide.pdf p7]"
+    }
+   ],
+   "args": {
+    "annual_salary": 90000,
+    "pay_frequency": "biweekly",
+    "match_tiers": [
+     {
+      "match_percent": 50,
+      "up_to_percent_of_pay": 6
+     }
+    ],
+    "savings_goal_per_check": 600.0,
+    "emergency_fund_months": 3.0,
+    "hsa_eligible_plan": true,
+    "employer_hsa_annual": 500,
+    "coverage": "employee_only",
+    "filing_status": "single",
+    "age": null,
+    "modified_agi": null,
+    "employer_nonmatch_annual": 0
+   }
+  },
+  "espp": {
+   "status": "ok",
+   "calculator": "espp",
+   "result": {
+    "tax_year": 2026,
+    "contribution_percent": 0.0,
+    "per_check": 0.0,
+    "per_offering_period": 0.0,
+    "offering_period_months": 6,
+    "built_in_gain_per_period": 0.0,
+    "built_in_return_percent": 17.65,
+    "lookback": true,
+    "holding_period_months": 6,
+    "months_until_eligible": 0,
+    "section_423_limit": {
+     "annual_limit": 25000,
+     "stock_value_per_year_at_flat_price": 0.0,
+     "over_limit": false
+    },
+    "cautions": [
+     {
+      "id": "holding_period",
+      "message": "Shares can't be sold for 6 months after purchase, so the price can fall more than the 15% discount before you can sell."
+     },
+     {
+      "id": "employer_concentration",
+      "message": "Your paycheck and these savings would both depend on one company."
+     },
+     {
+      "id": "after_tax",
+      "message": "ESPP money comes out after tax and is not a retirement account; the discount is taxed as income when you sell."
+     }
+    ],
+    "hard_case_triggers": [
+     "holding_period"
+    ],
+    "rule_of_thumb": "Get the full 401(k) match and an emergency fund first. Sell shares once you are allowed to, and keep employer stock to about 10% or less of your investments.",
+    "sources": [
+     {
+      "source": "https://www.irs.gov/taxtopics/tc427",
+      "tax_year": 2026
+     }
+    ]
+   },
+   "inputs": [
+    {
+     "name": "offer.annual_salary",
+     "plan": null,
+     "coverage_tier": null,
+     "value": 90000,
+     "unit": "usd_per_year",
+     "field_id": "offer_letter.pdf:offer.annual_salary",
+     "doc": "offer_letter.pdf",
+     "page": 1,
+     "cite": "[offer_letter.pdf p1]"
+    },
+    {
+     "name": "offer.pay_frequency",
+     "plan": null,
+     "coverage_tier": null,
+     "value": "biweekly",
+     "unit": "enum",
+     "field_id": "offer_letter.pdf:offer.pay_frequency",
+     "doc": "offer_letter.pdf",
+     "page": 1,
+     "cite": "[offer_letter.pdf p1]"
+    },
+    {
+     "name": "espp.discount_percent",
+     "plan": null,
+     "coverage_tier": null,
+     "value": 15,
+     "unit": "percent",
+     "field_id": "benefits_guide.pdf:espp.discount_percent",
+     "doc": "benefits_guide.pdf",
+     "page": 8,
+     "cite": "[benefits_guide.pdf p8]"
+    },
+    {
+     "name": "espp.offering_period_months",
+     "plan": null,
+     "coverage_tier": null,
+     "value": 6,
+     "unit": "months",
+     "field_id": "benefits_guide.pdf:espp.offering_period_months",
+     "doc": "benefits_guide.pdf",
+     "page": 8,
+     "cite": "[benefits_guide.pdf p8]"
+    },
+    {
+     "name": "espp.lookback",
+     "plan": null,
+     "coverage_tier": null,
+     "value": true,
+     "unit": "boolean",
+     "field_id": "benefits_guide.pdf:espp.lookback",
+     "doc": "benefits_guide.pdf",
+     "page": 8,
+     "cite": "[benefits_guide.pdf p8]"
+    },
+    {
+     "name": "espp.holding_period_months",
+     "plan": null,
+     "coverage_tier": null,
+     "value": 6,
+     "unit": "months",
+     "field_id": "benefits_guide.pdf:espp.holding_period_months",
+     "doc": "benefits_guide.pdf",
+     "page": 8,
+     "cite": "[benefits_guide.pdf p8]"
+    },
+    {
+     "name": "espp.max_contribution_percent",
+     "plan": null,
+     "coverage_tier": null,
+     "value": 15,
+     "unit": "percent",
+     "field_id": "benefits_guide.pdf:espp.max_contribution_percent",
+     "doc": "benefits_guide.pdf",
+     "page": 8,
+     "cite": "[benefits_guide.pdf p8]"
+    },
+    {
+     "name": "espp.months_until_eligible",
+     "plan": null,
+     "coverage_tier": null,
+     "value": 0,
+     "unit": "months",
+     "field_id": "benefits_guide.pdf:espp.months_until_eligible",
+     "doc": "benefits_guide.pdf",
+     "page": 8,
+     "cite": "[benefits_guide.pdf p8]"
+    }
+   ],
+   "args": {
+    "annual_salary": 90000,
+    "pay_frequency": "biweekly",
+    "contribution_percent": 0.0,
+    "discount_percent": 15,
+    "offering_period_months": 6,
+    "lookback": true,
+    "holding_period_months": 6,
+    "max_contribution_percent": 15,
+    "emergency_fund_months": 3.0,
+    "months_until_eligible": 0
+   },
+   "example": {
+    "tax_year": 2026,
+    "contribution_percent": 10,
+    "per_check": 346.15,
+    "per_offering_period": 4500.0,
+    "offering_period_months": 6,
+    "built_in_gain_per_period": 794.12,
+    "built_in_return_percent": 17.65,
+    "lookback": true,
+    "holding_period_months": 6,
+    "months_until_eligible": 0,
+    "section_423_limit": {
+     "annual_limit": 25000,
+     "stock_value_per_year_at_flat_price": 10588.24,
+     "over_limit": false
+    },
+    "cautions": [
+     {
+      "id": "holding_period",
+      "message": "Shares can't be sold for 6 months after purchase, so the price can fall more than the 15% discount before you can sell."
+     },
+     {
+      "id": "employer_concentration",
+      "message": "Your paycheck and these savings would both depend on one company."
+     },
+     {
+      "id": "after_tax",
+      "message": "ESPP money comes out after tax and is not a retirement account; the discount is taxed as income when you sell."
+     }
+    ],
+    "hard_case_triggers": [
+     "holding_period"
+    ],
+    "rule_of_thumb": "Get the full 401(k) match and an emergency fund first. Sell shares once you are allowed to, and keep employer stock to about 10% or less of your investments.",
+    "sources": [
+     {
+      "source": "https://www.irs.gov/taxtopics/tc427",
+      "tax_year": 2026
+     }
+    ]
+   }
+  },
+  "split": {
+   "status": "ok",
+   "calculator": "paycheck_split",
+   "result": {
+    "pay_frequency": "biweekly",
+    "periods_per_year": 26,
+    "net_pay": 2446.18,
+    "buckets": [
+     {
+      "id": "debt",
+      "label": "Debt",
+      "per_check": 119.58,
+      "percent_of_net_pay": 4.9,
+      "items": [
+       {
+        "id": "student_loan_1",
+        "label": "Student loan minimum payment (4.5%)",
+        "per_check": 119.58,
+        "per_month": 259.1
+       }
+      ]
+     },
+     {
+      "id": "savings",
+      "label": "Savings",
+      "per_check": 0.0,
+      "percent_of_net_pay": 0.0,
+      "items": []
+     },
+     {
+      "id": "investing",
+      "label": "Investing",
+      "per_check": 242.31,
+      "percent_of_net_pay": 9.9,
+      "items": [
+       {
+        "id": "roth_ira",
+        "label": "Roth IRA (opened outside work)",
+        "per_check": 242.31
+       }
+      ]
+     },
+     {
+      "id": "bills",
+      "label": "Bills and everything else",
+      "per_check": 2084.29,
+      "percent_of_net_pay": 85.2,
+      "items": [
+       {
+        "id": "bills",
+        "label": "Bills and everything else",
+        "per_check": 2084.29
+       }
+      ]
+     }
+    ],
+    "total": 2446.18,
+    "saved_before_net_pay": [
+     {
+      "id": "401k_traditional",
+      "label": "401(k) 6% pre-tax",
+      "per_check": 207.69
+     }
+    ],
+    "loans": [
+     {
+      "balance": 25000.0,
+      "rate_percent": 4.5,
+      "term_years": 10.0,
+      "payment_per_month": 259.1,
+      "payment_per_check": 119.58
+     }
+    ],
+    "notes": [
+     "Bills and everything else is what is left after the minimum loan payments and the savings steps; it is not a budget.",
+     "401(k), HSA and ESPP money leaves before net pay, so it is listed apart from the split."
+    ],
+    "warnings": []
+   },
+   "inputs": [
+    {
+     "name": "offer.annual_salary",
+     "plan": null,
+     "coverage_tier": null,
+     "value": 90000,
+     "unit": "usd_per_year",
+     "field_id": "offer_letter.pdf:offer.annual_salary",
+     "doc": "offer_letter.pdf",
+     "page": 1,
+     "cite": "[offer_letter.pdf p1]"
+    },
+    {
+     "name": "offer.pay_frequency",
+     "plan": null,
+     "coverage_tier": null,
+     "value": "biweekly",
+     "unit": "enum",
+     "field_id": "offer_letter.pdf:offer.pay_frequency",
+     "doc": "offer_letter.pdf",
+     "page": 1,
+     "cite": "[offer_letter.pdf p1]"
+    },
+    {
+     "name": "health.premium",
+     "plan": "HDHP with HSA",
+     "coverage_tier": "employee_only",
+     "value": 18.0,
+     "unit": "usd_per_paycheck",
+     "field_id": "benefits_guide.pdf:health.premium:HDHP with HSA:employee_only",
+     "doc": "benefits_guide.pdf",
+     "page": 4,
+     "cite": "[benefits_guide.pdf p4]"
+    }
+   ],
+   "args": {
+    "net_pay": 2446.18,
+    "pay_frequency": "biweekly",
+    "contribution_steps": [
+     {
+      "step": 1,
+      "id": "401k_to_match",
+      "label": "401(k) at 6% of pay for the full match",
+      "per_check": 207.69,
+      "per_year": 5400.0
+     },
+     {
+      "step": 2,
+      "id": "hsa",
+      "label": "HSA (your own money, through payroll)",
+      "per_check": 150.0,
+      "per_year": 3900.0
+     },
+     {
+      "step": 3,
+      "id": "roth_ira",
+      "label": "Roth IRA (opened outside work)",
+      "per_check": 242.31,
+      "per_year": 6300.06,
+      "note": "Not a payroll deduction: set this aside each payday."
+     },
+     {
+      "step": 4,
+      "id": "extra_401k",
+      "label": "Extra 401(k)",
+      "per_check": 0.0,
+      "per_year": 0.0
+     }
+    ],
+    "student_loans": [
+     {
+      "balance": 25000.0,
+      "rate_percent": 4.5,
+      "term_years": 10.0,
+      "type": "federal"
+     }
+    ],
+    "payroll_lines": [
+     {
+      "id": "401k_traditional",
+      "label": "401(k) 6% pre-tax",
+      "amount": 207.69,
+      "kind": "pretax"
+     },
+     {
+      "id": "medical",
+      "label": "Medical, pre-tax (Section 125)",
+      "amount": 18.0,
+      "kind": "pretax"
+     },
+     {
+      "id": "federal_withholding",
+      "label": "Federal income tax withholding",
+      "amount": 372.27,
+      "kind": "tax"
+     },
+     {
+      "id": "social_security",
+      "label": "Social Security",
+      "amount": 213.5,
+      "kind": "tax"
+     },
+     {
+      "id": "medicare",
+      "label": "Medicare",
+      "amount": 49.93,
+      "kind": "tax"
+     },
+     {
+      "id": "colorado_withholding",
+      "label": "Colorado income tax withholding",
+      "amount": 133.07,
+      "kind": "tax"
+     },
+     {
+      "id": "colorado_famli",
+      "label": "Colorado FAMLI",
+      "amount": 15.15,
+      "kind": "tax"
+     },
+     {
+      "id": "local_occupational_tax",
+      "label": "Denver occupational privilege tax",
+      "amount": 5.75,
+      "kind": "tax"
+     }
+    ]
+   }
+  },
+  "timeline": {
+   "status": "ok",
+   "calculator": "timeline",
+   "result": {
+    "start_date": "2027-01-04",
+    "end_date": "2031-01-04",
+    "months": 48,
+    "first_paycheck": "2027-01-18",
+    "events": [
+     {
+      "date": "2027-01-18",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2027-02-01",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2027-02-15",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2027-03-01",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2027-03-15",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2027-03-29",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2027-04-12",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2027-04-26",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2027-05-10",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2027-05-24",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2027-06-07",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2027-06-21",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2027-07-05",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2027-07-19",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2027-08-02",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2027-08-16",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2027-08-30",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2027-09-13",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2027-09-27",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2027-10-11",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2027-10-25",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2027-11-08",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2027-11-22",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2027-12-06",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2027-12-20",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2028-01-03",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2028-01-17",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2028-01-31",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2028-02-14",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2028-02-28",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2028-03-13",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2028-03-27",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2028-04-10",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2028-04-24",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2028-05-08",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2028-05-22",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2028-06-05",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2028-06-19",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2028-07-03",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2028-07-17",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2028-07-31",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2028-08-14",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2028-08-28",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2028-09-11",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2028-09-25",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2028-10-09",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2028-10-23",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2028-11-06",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2028-11-20",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2028-12-04",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2028-12-18",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2029-01-01",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2029-01-15",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2029-01-29",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2029-02-12",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2029-02-26",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2029-03-12",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2029-03-26",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2029-04-09",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2029-04-23",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2029-05-07",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2029-05-21",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2029-06-04",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2029-06-18",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2029-07-02",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2029-07-16",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2029-07-30",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2029-08-13",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2029-08-27",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2029-09-10",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2029-09-24",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2029-10-08",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2029-10-22",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2029-11-05",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2029-11-19",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2029-12-03",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2029-12-17",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2029-12-31",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2030-01-14",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2030-01-28",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2030-02-11",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2030-02-25",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2030-03-11",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2030-03-25",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2030-04-08",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2030-04-22",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2030-05-06",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2030-05-20",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2030-06-03",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2030-06-17",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2030-07-01",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2030-07-15",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2030-07-29",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2030-08-12",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2030-08-26",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2030-09-09",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2030-09-23",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2030-10-07",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2030-10-21",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2030-11-04",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2030-11-18",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2030-12-02",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2030-12-16",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     },
+     {
+      "date": "2030-12-30",
+      "kind": "paycheck",
+      "name": "Paycheck",
+      "amount": null,
+      "net": 2446.18
+     }
+    ],
+    "by_month": [
+     {
+      "month": "2027-01",
+      "paychecks": 2446.18,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 2446.18,
+      "so_far": {
+       "paychecks": 2446.18,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 2446.18
+      },
+      "checks": 1
+     },
+     {
+      "month": "2027-02",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 7338.54,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 7338.54
+      },
+      "checks": 2
+     },
+     {
+      "month": "2027-03",
+      "paychecks": 7338.54,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 7338.54,
+      "so_far": {
+       "paychecks": 14677.08,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 14677.08
+      },
+      "checks": 3
+     },
+     {
+      "month": "2027-04",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 19569.44,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 19569.44
+      },
+      "checks": 2
+     },
+     {
+      "month": "2027-05",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 24461.8,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 24461.8
+      },
+      "checks": 2
+     },
+     {
+      "month": "2027-06",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 29354.16,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 29354.16
+      },
+      "checks": 2
+     },
+     {
+      "month": "2027-07",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 34246.52,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 34246.52
+      },
+      "checks": 2
+     },
+     {
+      "month": "2027-08",
+      "paychecks": 7338.54,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 7338.54,
+      "so_far": {
+       "paychecks": 41585.06,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 41585.06
+      },
+      "checks": 3
+     },
+     {
+      "month": "2027-09",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 46477.42,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 46477.42
+      },
+      "checks": 2
+     },
+     {
+      "month": "2027-10",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 51369.78,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 51369.78
+      },
+      "checks": 2
+     },
+     {
+      "month": "2027-11",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 56262.14,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 56262.14
+      },
+      "checks": 2
+     },
+     {
+      "month": "2027-12",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 61154.5,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 61154.5
+      },
+      "checks": 2
+     },
+     {
+      "month": "2028-01",
+      "paychecks": 7338.54,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 7338.54,
+      "so_far": {
+       "paychecks": 68493.04,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 68493.04
+      },
+      "checks": 3
+     },
+     {
+      "month": "2028-02",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 73385.4,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 73385.4
+      },
+      "checks": 2
+     },
+     {
+      "month": "2028-03",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 78277.76,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 78277.76
+      },
+      "checks": 2
+     },
+     {
+      "month": "2028-04",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 83170.12,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 83170.12
+      },
+      "checks": 2
+     },
+     {
+      "month": "2028-05",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 88062.48,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 88062.48
+      },
+      "checks": 2
+     },
+     {
+      "month": "2028-06",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 92954.84,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 92954.84
+      },
+      "checks": 2
+     },
+     {
+      "month": "2028-07",
+      "paychecks": 7338.54,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 7338.54,
+      "so_far": {
+       "paychecks": 100293.38,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 100293.38
+      },
+      "checks": 3
+     },
+     {
+      "month": "2028-08",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 105185.74,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 105185.74
+      },
+      "checks": 2
+     },
+     {
+      "month": "2028-09",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 110078.1,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 110078.1
+      },
+      "checks": 2
+     },
+     {
+      "month": "2028-10",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 114970.46,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 114970.46
+      },
+      "checks": 2
+     },
+     {
+      "month": "2028-11",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 119862.82,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 119862.82
+      },
+      "checks": 2
+     },
+     {
+      "month": "2028-12",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 124755.18,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 124755.18
+      },
+      "checks": 2
+     },
+     {
+      "month": "2029-01",
+      "paychecks": 7338.54,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 7338.54,
+      "so_far": {
+       "paychecks": 132093.72,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 132093.72
+      },
+      "checks": 3
+     },
+     {
+      "month": "2029-02",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 136986.08,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 136986.08
+      },
+      "checks": 2
+     },
+     {
+      "month": "2029-03",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 141878.44,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 141878.44
+      },
+      "checks": 2
+     },
+     {
+      "month": "2029-04",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 146770.8,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 146770.8
+      },
+      "checks": 2
+     },
+     {
+      "month": "2029-05",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 151663.16,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 151663.16
+      },
+      "checks": 2
+     },
+     {
+      "month": "2029-06",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 156555.52,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 156555.52
+      },
+      "checks": 2
+     },
+     {
+      "month": "2029-07",
+      "paychecks": 7338.54,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 7338.54,
+      "so_far": {
+       "paychecks": 163894.06,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 163894.06
+      },
+      "checks": 3
+     },
+     {
+      "month": "2029-08",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 168786.42,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 168786.42
+      },
+      "checks": 2
+     },
+     {
+      "month": "2029-09",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 173678.78,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 173678.78
+      },
+      "checks": 2
+     },
+     {
+      "month": "2029-10",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 178571.14,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 178571.14
+      },
+      "checks": 2
+     },
+     {
+      "month": "2029-11",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 183463.5,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 183463.5
+      },
+      "checks": 2
+     },
+     {
+      "month": "2029-12",
+      "paychecks": 7338.54,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 7338.54,
+      "so_far": {
+       "paychecks": 190802.04,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 190802.04
+      },
+      "checks": 3
+     },
+     {
+      "month": "2030-01",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 195694.4,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 195694.4
+      },
+      "checks": 2
+     },
+     {
+      "month": "2030-02",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 200586.76,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 200586.76
+      },
+      "checks": 2
+     },
+     {
+      "month": "2030-03",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 205479.12,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 205479.12
+      },
+      "checks": 2
+     },
+     {
+      "month": "2030-04",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 210371.48,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 210371.48
+      },
+      "checks": 2
+     },
+     {
+      "month": "2030-05",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 215263.84,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 215263.84
+      },
+      "checks": 2
+     },
+     {
+      "month": "2030-06",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 220156.2,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 220156.2
+      },
+      "checks": 2
+     },
+     {
+      "month": "2030-07",
+      "paychecks": 7338.54,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 7338.54,
+      "so_far": {
+       "paychecks": 227494.74,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 227494.74
+      },
+      "checks": 3
+     },
+     {
+      "month": "2030-08",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 232387.1,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 232387.1
+      },
+      "checks": 2
+     },
+     {
+      "month": "2030-09",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 237279.46,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 237279.46
+      },
+      "checks": 2
+     },
+     {
+      "month": "2030-10",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 242171.82,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 242171.82
+      },
+      "checks": 2
+     },
+     {
+      "month": "2030-11",
+      "paychecks": 4892.36,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 4892.36,
+      "so_far": {
+       "paychecks": 247064.18,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 247064.18
+      },
+      "checks": 2
+     },
+     {
+      "month": "2030-12",
+      "paychecks": 7338.54,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 7338.54,
+      "so_far": {
+       "paychecks": 254402.72,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 254402.72
+      },
+      "checks": 3
+     },
+     {
+      "month": "2031-01",
+      "paychecks": 0.0,
+      "bonuses": 0.0,
+      "stock": 0.0,
+      "total": 0.0,
+      "so_far": {
+       "paychecks": 254402.72,
+       "bonuses": 0.0,
+       "stock": 0.0,
+       "total": 254402.72
+      },
+      "checks": 0
+     }
+    ],
+    "totals": {
+     "paychecks": 254402.72,
+     "bonuses": 0.0,
+     "stock": 0.0,
+     "cash": 254402.72,
+     "total": 254402.72
+    },
+    "notes": [
+     "Dates are estimates from your start date. Your employer's pay calendar and bonus dates decide the real ones.",
+     "Every amount is after withholding. A first paycheck often covers less than a full period.",
+     "Stock is share value at the grant price, not cash; it arrives as shares."
+    ]
+   },
+   "inputs": [
+    {
+     "name": "offer.start_date",
+     "plan": null,
+     "coverage_tier": null,
+     "value": "2027-01-04",
+     "unit": "date",
+     "field_id": "offer_letter.pdf:offer.start_date",
+     "doc": "offer_letter.pdf",
+     "page": 1,
+     "cite": "[offer_letter.pdf p1]"
+    },
+    {
+     "name": "offer.annual_salary",
+     "plan": null,
+     "coverage_tier": null,
+     "value": 90000,
+     "unit": "usd_per_year",
+     "field_id": "offer_letter.pdf:offer.annual_salary",
+     "doc": "offer_letter.pdf",
+     "page": 1,
+     "cite": "[offer_letter.pdf p1]"
+    },
+    {
+     "name": "offer.pay_frequency",
+     "plan": null,
+     "coverage_tier": null,
+     "value": "biweekly",
+     "unit": "enum",
+     "field_id": "offer_letter.pdf:offer.pay_frequency",
+     "doc": "offer_letter.pdf",
+     "page": 1,
+     "cite": "[offer_letter.pdf p1]"
+    },
+    {
+     "name": "health.premium",
+     "plan": "HDHP with HSA",
+     "coverage_tier": "employee_only",
+     "value": 18.0,
+     "unit": "usd_per_paycheck",
+     "field_id": "benefits_guide.pdf:health.premium:HDHP with HSA:employee_only",
+     "doc": "benefits_guide.pdf",
+     "page": 4,
+     "cite": "[benefits_guide.pdf p4]"
+    }
+   ],
+   "args": {
+    "start_date": "2027-01-04",
+    "pay_frequency": "biweekly",
+    "net_pay": 2446.18,
+    "bonuses": [],
+    "stock": null,
+    "months": 48
+   }
+  }
+ },
+ "checklist": {
+  "deadline": {
+   "name": "enrollment.deadline",
+   "plan": null,
+   "coverage_tier": null,
+   "value": "2027-02-03",
+   "unit": "date",
+   "field_id": "benefits_guide.pdf:enrollment.deadline",
+   "doc": "benefits_guide.pdf",
+   "page": 2,
+   "cite": "[benefits_guide.pdf p2]",
+   "status": "confirmed"
+  },
+  "start_date": {
+   "name": "offer.start_date",
+   "plan": null,
+   "coverage_tier": null,
+   "value": "2027-01-04",
+   "unit": "date",
+   "field_id": "offer_letter.pdf:offer.start_date",
+   "doc": "offer_letter.pdf",
+   "page": 1,
+   "cite": "[offer_letter.pdf p1]",
+   "status": "confirmed"
+  },
+  "items": [
+   {
+    "id": "upload",
+    "auto": true,
+    "done": true,
+    "label": "Upload your documents"
+   },
+   {
+    "id": "confirm",
+    "auto": true,
+    "done": true,
+    "label": "Confirm their values"
+   },
+   {
+    "id": "quiz",
+    "auto": true,
+    "done": true,
+    "label": "Answer the quiz"
+   },
+   {
+    "id": "health_plan",
+    "auto": false,
+    "done": false,
+    "label": "Enroll in a health plan",
+    "plan": "HDHP with HSA",
+    "cite": "[benefits_guide.pdf p2]"
+   },
+   {
+    "id": "401k",
+    "auto": false,
+    "done": false,
+    "label": "Set your 401(k) contribution",
+    "cite": "[benefits_guide.pdf p7]",
+    "full_match_per_year": 5400.0
+   },
+   {
+    "id": "hsa",
+    "auto": false,
+    "done": false,
+    "label": "Choose your HSA contribution",
+    "cite": "[benefits_guide.pdf p3]"
+   },
+   {
+    "id": "espp",
+    "auto": false,
+    "done": false,
+    "label": "Decide on the stock plan",
+    "cite": "[benefits_guide.pdf p8]"
+   },
+   {
+    "id": "w4",
+    "auto": false,
+    "done": false,
+    "label": "Turn in Form W-4"
+   },
+   {
+    "id": "roth_ira",
+    "auto": false,
+    "done": false,
+    "label": "Open a Roth IRA"
+   }
+  ]
+ }
+}

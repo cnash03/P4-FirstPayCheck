@@ -1,0 +1,15 @@
+{
+ "tax_year": 2026,
+ "cities_with_local_tax": [
+  "Denver",
+  "Glendale",
+  "Greenwood Village",
+  "Sheridan"
+ ],
+ "pay_frequencies": [
+  "weekly",
+  "biweekly",
+  "semimonthly",
+  "monthly"
+ ]
+}

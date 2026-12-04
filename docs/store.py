@@ -123,6 +123,14 @@ def get_page(doc, page, db_path=None):
     return row["text"] if row else None
 
 
+def delete_document(doc, db_path=None):
+    """Remove one document with its pages, fields and search entries. False if it was not stored."""
+    with closing(connect(db_path)) as con, con:
+        removed = con.execute("DELETE FROM documents WHERE doc = ?", (doc,)).rowcount > 0   # pages and fields cascade
+        con.execute("DELETE FROM pages_fts WHERE doc = ?", (doc,))
+        return removed
+
+
 def list_documents(db_path=None):
     with closing(connect(db_path)) as con:
         rows = con.execute("SELECT doc, n_pages, redactions, ingested_at FROM documents ORDER BY doc").fetchall()
