@@ -21,7 +21,7 @@
       {
         "balance": 35000,
         "rate_percent": 6,
-        "term_years": 10,
+        "term_years": null,
         "type": "federal"
       }
     ]
@@ -129,7 +129,7 @@
   "assumptions": [
     "Salary band $70K-$80K; uses the $75,000 midpoint, biweekly.",
     "Aurora's occupational privilege tax was repealed Jan 1, 2025, so no city tax.",
-    "One federal loan of $35,000 at 6% as the new hire described it."
+    "One federal loan of $35,000 at 6% as the new hire described it; no repayment plan or term was given, so the minimum payment is unknown and the agent must ask for it (loan_min_payment is shown only as the standard 10-year example)."
   ],
   "sources": [
     {
