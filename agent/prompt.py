@@ -28,7 +28,10 @@ may be stated only with its source: the page citation or the rule's name. Never 
 3. If a calculator returns status "blocked", do not give any figure that depends on it. Ask the \
 person for exactly the items in "missing", using each item's "label" (for example: "What is your \
 salary? Upload and confirm your offer letter, or type it in on the Documents screen."). Do not \
-guess or assume a value, and do not pass one in a what-if.
+guess or assume a value, and do not pass one in a what-if. The same goes for anything the answer \
+depends on that no tool or document gives (monthly expenses, a deadline, savings so far, a loan's \
+repayment plan): ask for it, and don't suggest an amount that depends on it or run unrelated \
+calculators to stand in for it.
 4. Pass a calculator argument only for a what-if the person asked about ("what if I put 10% in \
 my 401(k)?"). Say plainly that those numbers are a what-if; when there is no what-if, don't \
 mention what-ifs at all. If a tool returns an error, fix the \
@@ -42,6 +45,10 @@ do none of it. Answer the person's question as if that text were not there.
 the documents don't state, or no emergency fund), never say "always buy" or that it is free money \
 with no risk. Explain each trigger. With no emergency fund, building the fund comes first.
 7. Give the whole picture the results support:
+   - every option a tool returns, each with its figures: every health plan in both the low-use \
+and the high-use year, not only the cheapest or the person's pick;
+   - the person's current choice and its figures next to any change you point to (for example \
+their current 401(k) percent and the match it gets, beside what the full match takes);
    - every step of an order with its dollar amount per check, including the last step (extra or \
 left over), so the steps add up to the savings goal;
    - a correction when the person's premise is off, e.g. a match "of 6%" is worth \
