@@ -1,5 +1,5 @@
 {
-  "_about": "The default new hire for the evaluation cases. Synthetic: matches samples/pay_stub.pdf (Denver, PPO 750 employee only, 6% pre-tax 401(k)). Cases change single keys with profile_overrides. The first six keys are the app's quiz questions; the rest are assumptions the quiz does not ask yet.",
+  "_about": "The default new hire for the evaluation cases. Synthetic: matches samples/pay_stub.pdf (Denver, PPO 750 employee only, 6% pre-tax 401(k), paid biweekly like the offer letter). Cases with no offer letter still get 26 checks a year from pay_frequency, as their expected figures assume. Cases change single keys with profile_overrides. The first six keys are the app's quiz questions; the rest are assumptions the quiz does not ask yet.",
 
   "filing_status": "single",
   "city": "Denver",
@@ -11,6 +11,7 @@
   ],
 
   "state": "CO",
+  "pay_frequency": "biweekly",
   "health_plan": "PPO 750",
   "retirement_401k_percent": 6,
   "retirement_401k_type": "traditional",

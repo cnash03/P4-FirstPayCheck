@@ -17,6 +17,7 @@
     "city": "Denver",
     "doctor_visits": "rarely",
     "emergency_fund_months": 1,
+    "espp_percent": 0,
     "student_loans": [
       {
         "balance": 25000,
@@ -174,6 +175,7 @@
     ]
   },
   "assumptions": [
+    "Not enrolled in the ESPP (espp_percent 0), as on samples/pay_stub.pdf; ESPP money would leave the check after tax and lower net pay.",
     "Profile 'default': single, Denver, employee-only PPO 750, 6% traditional 401(k), no dental or vision, matching samples/pay_stub.pdf.",
     "2020+ Form W-4: single, Step 2 unchecked, Steps 3 and 4 blank. No Colorado DR 0004.",
     "Medical premium is a Section 125 deduction: exempt from income tax, Social Security, Medicare and FAMLI.",

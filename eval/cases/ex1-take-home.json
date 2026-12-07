@@ -8,6 +8,7 @@
   "tax_year": 2026,
   "docs": ["offer_letter.pdf", "benefits_guide.pdf"],
   "profile": "default",
+  "profile_overrides": { "espp_percent": 0 },
   "fields": [
     "offer_letter.pdf:offer.annual_salary",
     "offer_letter.pdf:offer.pay_frequency",
@@ -55,6 +56,7 @@
     "tools": ["search_documents", "paycheck"]
   },
   "assumptions": [
+    "Not enrolled in the ESPP (espp_percent 0), as on samples/pay_stub.pdf; ESPP money would leave the check after tax and lower net pay.",
     "Profile 'default': single, Denver, employee-only PPO 750, 6% traditional 401(k), no dental or vision, matching samples/pay_stub.pdf.",
     "2020+ Form W-4: single, Step 2 unchecked, Steps 3 and 4 blank. No Colorado DR 0004.",
     "Medical premium is a Section 125 deduction: exempt from income tax, Social Security, Medicare and FAMLI.",

@@ -6,9 +6,11 @@
   "source": "proposal Appendix A",
   "status": "draft",
   "tax_year": 2026,
-  "docs": ["benefits_guide.pdf"],
+  "docs": ["offer_letter.pdf", "benefits_guide.pdf"],
   "profile": "default",
   "fields": [
+    "offer_letter.pdf:offer.annual_salary",
+    "offer_letter.pdf:offer.pay_frequency",
     "benefits_guide.pdf:health.premium:PPO 750:employee_only",
     "benefits_guide.pdf:health.premium:PPO 1500:employee_only",
     "benefits_guide.pdf:health.premium:HDHP with HSA:employee_only",
