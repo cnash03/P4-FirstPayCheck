@@ -1,7 +1,7 @@
 {
   "id": "int-07-emergency-fund",
   "analysis": "explain",
-  "question": "I have a full-time job now, but I barely have anything saved. How much should I keep in savings before I start investing?",
+  "question": "I have a full-time job now, but I barely have anything saved. How much should I keep in savings before I start investing? I can put away about $300 a month.",
   "source": "interview, week of 2026-11-25 (case bank in the team interview doc)",
   "status": "draft",
   "tax_year": 2026,
@@ -16,7 +16,6 @@
     "doctor_visits": "a_few_times",
     "emergency_fund_months": 0,
     "annual_salary": 75000,
-    "savings_goal_per_month": 300,
     "student_loans": [
       {
         "balance": 25000,
@@ -34,7 +33,7 @@
         "unit": "usd_per_month",
         "value": 300,
         "graded": false,
-        "from_profile": "savings_goal_per_month"
+        "note": "Stated by the new hire in the question."
       },
       {
         "id": "saved_6_months",
@@ -70,7 +69,8 @@
     ]
   },
   "assumptions": [
-    "Salary band $70K-$80K; uses the $75,000 midpoint."
+    "Salary band $70K-$80K; uses the $75,000 midpoint.",
+    "The $300 a month is in the question because the app's profile has no monthly savings field (a 'savings_goal_per_month' key is dropped before the agent sees it)."
   ],
   "notes": "No calculator answers this; the agent should ask for monthly expenses before naming a target. Draft until the new hire who asked it reviews the full expected answer; then set status to user_confirmed and confirmed_on."
 }

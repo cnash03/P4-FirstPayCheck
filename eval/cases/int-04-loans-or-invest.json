@@ -129,7 +129,7 @@
   "assumptions": [
     "Salary band $70K-$80K; uses the $75,000 midpoint, biweekly.",
     "Aurora's occupational privilege tax was repealed Jan 1, 2025, so no city tax.",
-    "One federal loan of $35,000 at 6% as the new hire described it."
+    "One federal loan of $35,000 at 6% as the new hire described it. No term was given, so it uses the standard 10-year federal plan (the app's default; a null term makes the loan invalid and the agent never sees it). The agent should still ask the new hire to confirm the minimum payment."
   ],
   "sources": [
     {

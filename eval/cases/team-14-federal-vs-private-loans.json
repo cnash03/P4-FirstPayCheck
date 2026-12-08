@@ -40,14 +40,14 @@
       "Treating all loans as interchangeable.",
       "Ignoring interest rates and minimum payments."
     ],
-    "tools": [],
+    "tools": ["search_documents", "contribution_order"],
     "asks_for": [
       "each loan's balance, rate and type",
       "minimum payments"
     ]
   },
   "assumptions": [
-    "$40K total with rates from 4% to 8%; individual loans unknown, so nothing is calculated."
+    "$40K total with rates from 4% to 8%; individual loans unknown, so loan_vs_invest is blocked and nothing about the loans is calculated. contribution_order uses no loan input and gives the match the answer must keep in the plan, so calling it is expected."
   ],
   "notes": "Team-written: not from an interview."
 }
