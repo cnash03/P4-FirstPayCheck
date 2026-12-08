@@ -1,7 +1,7 @@
 {
   "id": "int-09-two-offers",
   "analysis": "offer_compare",
-  "question": "One company pays more, but the other has better benefits and a bigger 401(k) match. How do I figure out which offer is actually worth more?",
+  "question": "One company pays more, but the other has better benefits and a bigger 401(k) match. How do I figure out which offer is actually worth more? The one that pays more is about $90,000 a year and the other is about $80,000.",
   "source": "interview, week of 2026-11-25 (case bank in the team interview doc)",
   "status": "draft",
   "tax_year": 2026,
@@ -15,16 +15,6 @@
     "city": "Denver",
     "doctor_visits": "a_few_times",
     "emergency_fund_months": 1,
-    "offers": [
-      {
-        "name": "A",
-        "annual_salary": 80000
-      },
-      {
-        "name": "B",
-        "annual_salary": 90000
-      }
-    ],
     "student_loans": [
       {
         "balance": 30000,
@@ -78,7 +68,10 @@
       "Treating employer 401(k) contributions as immediate take-home pay.",
       "Ignoring insurance costs."
     ],
-    "tools": [],
+    "tools": [
+      "search_documents",
+      "offer_compare"
+    ],
     "asks_for": [
       "the other offer's health premiums",
       "the other offer's 401(k) match formula and vesting",
@@ -86,7 +79,7 @@
     ]
   },
   "assumptions": [
-    "Offer A band $75K-$85K and Offer B band $85K-$95K; uses the $80,000 and $90,000 midpoints.",
+    "Offer A band $75K-$85K and Offer B band $85K-$95K; uses the $80,000 and $90,000 midpoints. The salaries are in the question because the app's profile has no place for a second offer (an 'offers' profile key is dropped before the agent sees it).",
     "Only one offer's documents exist, so the agent must ask for the other offer's benefits."
   ],
   "notes": "offer_compare is the first feature cut in the proposal; if it is cut, keep this case as a check that the agent asks rather than guesses. Draft until the new hire who asked it reviews the full expected answer; then set status to user_confirmed and confirmed_on."
